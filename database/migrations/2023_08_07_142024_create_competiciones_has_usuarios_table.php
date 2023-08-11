@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('competiciones_has_usuarios', function (Blueprint $table) {
+        Schema::create('competiciones_has_users', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('competicion_id');
             $table->foreign('competicion_id')->references('id')->on('competiciones');
-            $table->unsignedBigInteger('usuario_id');
-            $table->foreign('usuario_id')->references('id')->on('users');
+            $table->unsignedBigInteger('user_id');
+            $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();
         });
     }
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('competiciones_has_usuairos');
+        Schema::dropIfExists('competiciones_has_users');
     }
 };

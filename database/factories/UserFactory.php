@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Piloto;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -17,12 +18,19 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        //obtener un piloto aleatorio de la base de datos y que no se repita
+        $piloto = Piloto::inRandomOrder()->first();
+        
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
+            'name' => $piloto->nombre,
+            'piloto_id' => $piloto->id,
+            'es_admin' => false,
+            'dorsal' => $piloto->dorsal,
+            'email' => $this->faker->unique()->safeEmail,
             'email_verified_at' => now(),
-            'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
+            'password' => bcrypt('password'),
             'remember_token' => Str::random(10),
+
         ];
     }
 

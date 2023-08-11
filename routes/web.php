@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CompeticionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
@@ -39,6 +40,15 @@ Route::group( [], function () {
         Route::post('/store', 'UserController@store')->name('users.store');
         Route::get('/delete/{id}', 'UserController@delete')->name('users.delete');
     });
+
+    //competiciones
+    Route::prefix('competiciones')->group(function(){
+        Route::get('/', [CompeticionController::class , 'index'])->name('competiciones.index');
+        Route::get('{id}/participantes', [CompeticionController::class , 'participantes'])->name('competiciones.participantes');
+        Route::get('{id}', [CompeticionController::class , 'show'])->name('competiciones.show');
+        Route::get('{id}/edit', [CompeticionController::class , 'edit'])->name('competiciones.edit');
+    });
+
 })->middleware('auth');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

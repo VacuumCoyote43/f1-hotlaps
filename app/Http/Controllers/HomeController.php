@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Competicion;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -23,6 +24,11 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $mis_competiciones = Competicion::where('user_id', auth()->user()->id)->get();
+        $competiciones_participacion = Competicion::whereHas('participantes', function ($query) {
+            $query->where('user_id', auth()->user()->id);
+        })->get();
+
+        return view('home', compact('mis_competiciones', 'competiciones_participacion'));
     }
 }

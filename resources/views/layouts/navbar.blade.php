@@ -3,7 +3,7 @@
         <div class="d-flex flex-wrap align-items-center justify-content-center">
             <ul class="nav col-12 col-lg-auto my-2 justify-content-center my-md-0 text-small">
                 <li>
-                    <a href="#" class="nav-link d-flex flex-column align-items-center">
+                    <a href="{{route('home')}}" class="nav-link d-flex flex-column align-items-center">
                         <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home-2" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#ff4500" fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                             <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
