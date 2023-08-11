@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+//login routes
+Auth::routes();
+
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+Route::get('/csrf-token', function() {
+    return response()->json([
+        'csrfToken' => csrf_token()
+    ]);
+});
+
+Route::get('/login', 'App\Http\Controllers\Auth\LoginController@showLoginForm')->name('login');
+Route::post('/change-password', [App\Http\Controllers\Auth\LoginController::class, 'updatePassword'])->name('update-password');
+
+Route::group( [], function () {
+    Route::prefix('user')->group(function () {
+        Route::get('/', [UserController::class, 'index'])->name('users.index');
+        Route::post('/update',[UserController::class, 'update'])->name('users.update');
+        Route::get('/create', 'UserController@create')->name('users.create');
+        Route::post('/store', 'UserController@store')->name('users.store');
+        Route::get('/delete/{id}', 'UserController@delete')->name('users.delete');
+    });
+})->middleware('auth');
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+

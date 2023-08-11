@@ -1,0 +1,36 @@
+@extends('layouts.app')
+@vite(['resources/sass/login.scss'])
+
+@section('content')
+
+{{-- login.css is in resources --}}
+
+<div id="root">
+    <div class="bg-cover flex-center">
+        <!-- login container -->
+        <div class="login-contain">
+            <form method="POST" action="{{ route('login') }}">
+                @csrf
+                <h2>Log In</h2>
+                <div class="login-form">
+                    <div class="form-element">
+                        <span class="login-label">Username</span>
+                        <input id="email" type="text" name="email" type="text"
+                            class="form-input text"/>
+                    </div>
+                    <div class="form-element">
+                        <span class="login-label">Password</span>
+                        <input id="password" type="password" @error('password') is-invalid @enderror name="password"
+                            class="form-input text" />
+                    </div>
+                    <div class="form-element">
+                        <button type="submit" class="form-input button">
+                            {{ __('Login') }}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endsection
