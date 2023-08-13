@@ -13,7 +13,7 @@ return new class extends Migration
     {
         //columna team en pilotos
         Schema::table('pilotos', function (Blueprint $table) {
-            $table->string('team')->nullable();
+            // $table->string('team')->nullable();
         });
     }
 
@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('pilotos', function (Blueprint $table) {
-            $table->dropColumn('team');
+            // $table->dropColumn('team');
         });
     }
 };

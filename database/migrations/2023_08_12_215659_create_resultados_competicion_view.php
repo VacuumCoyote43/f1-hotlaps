@@ -18,7 +18,7 @@ return new class extends Migration
             FROM resultados
             JOIN users ON users.id = user_id
             JOIN pilotos ON pilotos.id = users.piloto_id
-            GROUP BY user_id, competicion_id;'
+            GROUP BY user_id, competicion_id, users.name;'
         );
     }
 
