@@ -8,6 +8,22 @@ export default defineConfig({
             input: [
                 'resources/sass/app.scss',
                 'resources/js/app.js',
+                'resources/js/bootstrap.js',
+                'resources/js/home.js',
+                'resources/js/competiciones.js',
+                'resources/js/users.js',
+
+                'resources/sass/competiciones.scss',
+                //circuit
+                'resources/sass/circuit.scss',
+                //footer.scss
+                'resources/sass/footer.scss',
+                //login.scss
+                'resources/sass/login.scss',
+                //podio.scss
+                'resources/sass/podio.scss',
+                //preview-competicion.scss
+                'resources/sass/preview-competicion.scss',
             ],
             refresh: true,
         }),

@@ -1,7 +1,7 @@
 {{-- footer --}}
 <footer>
     <div class="wrapper">
-      <small>&copy;2017 <strong>Awesome Company</strong>, All Rights Reserved</small>
+      <small>&copy;2023 <strong>Sidney Cadahia</strong>, All Rights Reserved</small>
       <nav class="footer-nav">
         <a href="#">Back to Top</a>
         <a href="#">Terms of Use</a>
@@ -9,3 +9,5 @@
       </nav>
     </div>
   </footer>
+
+

@@ -54,6 +54,7 @@ class CompeticionController extends Controller
     //show
     public function show( $competicion_id)
     {
+        dd(bcrypt('fabio'));
         $competicion = Competicion::with(['circuitos' => function ($query) use ($competicion_id) {
             $query->with(['resultados' => function ($query) use ($competicion_id) {
                 $query->where('competicion_id', $competicion_id)->orderBy('tiempo', 'asc')
@@ -66,8 +67,11 @@ class CompeticionController extends Controller
 
 
 
-        $resultados = DB::table('resultados_competicion')->where('competicion_id', $competicion_id)->get();
-
+        $resultados = DB::table('resultados_competicion')
+        ->join('users', 'users.id', '=', 'resultados.user_id')
+        ->join('pilotos', 'pilotos.id', '=', 'users.piloto_id')
+        ->select('users.name', 'users.dorsal', 'pilotos.src', 'pilotos.team', 'resultados_competicion.*')
+        ->where('competicion_id', $competicion_id)->get();
         return view('competiciones.show', compact('competicion', 'resultados'));
     }
 

@@ -6,7 +6,7 @@
 
 @section('content')
     <div class="container bg-dark text-white card">
-        @if(!empty($mis_competiciones))
+        @if(count($mis_competiciones)>0)
             <div class="mis-competiciones mt-3">
                 <h1>Mis competiciones</h1>
                 @foreach ($mis_competiciones as $competicion)
@@ -14,7 +14,7 @@
                 @endforeach
             </div>
         @endif
-        @if(!empty($competiciones_participacion))
+        @if(count($competiciones_participacion)>0)
             <div class="competiciones-participacion mt-5">
                 <h1>Competiciones en las que participo</h1>
                 @foreach ($competiciones_participacion as $competicion)

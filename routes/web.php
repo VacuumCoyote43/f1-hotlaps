@@ -30,6 +30,8 @@ Route::get('/csrf-token', function() {
 });
 
 Route::get('/login', 'App\Http\Controllers\Auth\LoginController@showLoginForm')->name('login');
+//logout
+Route::get('/logout', 'App\Http\Controllers\Auth\LoginController@logout')->name('logout');
 Route::post('/change-password', [App\Http\Controllers\Auth\LoginController::class, 'updatePassword'])->name('update-password');
 
 Route::group( [], function () {
