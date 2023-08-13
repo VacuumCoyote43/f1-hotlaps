@@ -1,0 +1,215 @@
+// @import url("https://fonts.googleapis.com/css2?family=Titillium+Web&display=swap");
+
+body,
+html {
+    //   font-family: "Titillium Web", sans-serif;
+}
+
+/* VARIABLES */
+
+:root {
+    --mercedes-color: #00d2be;
+    --redbull-color: #0600ef;
+    --ferrari-color: #dc0000;
+    --mclaren-color: #ff8700;
+    --aston-martin-color: #006f62;
+    --alpine-color: #0090ff;
+    --alphatauri-color: #2b4562;
+    --alfa-romeo-color: #900000;
+    --haas-color: #ffffff;
+    --williams-color: #005aff;
+    --hover-color: #38383f;
+
+}
+
+.table-container {
+    width: 60%;
+    min-width: 21rem;
+    /* border: 1px solid black; */
+    margin: 0 auto;
+}
+
+.table-container th {
+    display: none;
+}
+
+.table-container tr {
+    display: flex;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.table-container tr.table-content {
+    justify-content: space-between;
+    padding: 0;
+    // min-height: 8rem;
+}
+
+.table-container tr.table-content td {
+    //   margin: 0 20px 0 10px;
+    font-size: 1.4rem;
+    // text-align: center;
+    padding: 10px;
+    display: flex;
+}
+
+.table-container tr.table-content td .position {
+    //   border-right: 5px solid var(--mercedes-color);
+    padding-right: 10px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    height: fit-content;
+}
+
+.table-container tr.table-content td .driver-name {
+    margin-left: 10px;
+}
+
+.table-container tr.table-content td img {
+    max-width: fit-content;
+    height: 9rem;
+    margin-right: 10px;
+    float: left;
+}
+
+.table-container tr.table-content td .driver-surname {
+    font-weight: bolder;
+    text-transform: uppercase;
+}
+
+.table-container tr.table-content td .team {
+    font-size: 1rem;
+    color: #d3d2d2;
+    text-transform: uppercase;
+}
+
+.table-container tr.table-content td .points {
+    background-color: #291f1f;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    padding: 0 10px;
+}
+
+.table-container tr.table-content td i {
+    margin-left: 20px;
+    color: #e10600;
+    font-size: 18px;
+}
+
+/* HOVER */
+
+.table-container tr:hover {
+    background-color: var(--hover-color);
+    color: #ffffff;
+}
+
+.table-container tr:hover .points {
+    color: black;
+}
+
+// /* DRIVER 2 */
+//
+.red_bull {
+    border-right: 5px solid var(--redbull-color);
+}
+
+.mercedes {
+    border-right: 5px solid var(--mercedes-color);
+}
+
+.ferrari {
+    border-right: 5px solid var(--ferrari-color);
+}
+
+.mclaren {
+    border-right: 5px solid var(--mclaren-color);
+}
+
+.aston_martin {
+    border-right: 5px solid var(--aston-martin-color);
+}
+
+.alpine {
+    border-right: 5px solid var(--alpine-color);
+}
+
+.haas {
+    border-right: 5px solid var(--haas-color);
+}
+
+.williams {
+    border-right: 5px solid var(--williams-color);
+}
+
+.alfa_romeo {
+    border-right: 5px solid var(--alfa-romeo-color);
+}
+
+.alpha_tauri {
+    border-right: 5px solid var(--alphatauri-color);
+}
+
+.table-container .table-content.driver10 td {
+    margin-left: 0;
+}
+
+.first {
+    //bg color gold
+    background-color: #ffd700 !important;
+    color: black !important
+}
+
+.second {
+    //bg color silver
+    background-color: #c0c0c0 !important;
+    color: #000000 !important;
+}
+
+.third {
+    //bg color bronze
+    background-color: #cd7f32 !important;
+    color: #000000 !important;
+}
+
+.driver-info {
+    display: flex;
+    position: relative;
+    align-items: center;
+    &-text{
+        display: flex;
+        align-items: center;
+        text-shadow: 0px 0px 5px #000000;
+
+        span{
+            margin: 0 0.5rem;
+        }
+    }
+}
+
+//cuando sean pantallas moviles se oculta la imagen del piloto
+@media (max-width: 900px) {
+    .driver-info {
+        flex-direction: column;
+        &-text{
+            position: relative;
+            bottom: 0rem;
+            width: 15rem;
+            flex-direction: column;
+            position: absolute;
+        }
+    }
+
+    .table-container tr.table-content {
+        justify-content: space-between;
+        padding: 0;
+    }
+
+    .table-container tr.table-content td img {
+        max-width: fit-content;
+        height: 7rem;
+        margin-right: 10px;
+    }
+}

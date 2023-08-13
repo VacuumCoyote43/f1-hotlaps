@@ -1,0 +1,110 @@
+.circuit-map{
+    width: 40rem;
+
+    img{
+        width: 100%;
+    }
+}
+
+.info-circuito{
+    width: 40rem;
+    padding: 1rem;
+    background-color: #222;
+    color: #fff;
+    border-radius: 1rem;
+    box-shadow: 1px 1px 3px #000;
+
+    .nombre{
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+
+    .pais{
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .winner{
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .best-lap{
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .info{
+        width: 80%;
+    }
+
+    .opt-circuito{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        a{
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+.content-circuit{
+    display: flex;
+    border-radius: 1rem;
+    box-shadow: 1px 1px 3px #000;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+#listado-circuitos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    table{
+        width: 60%;
+    }
+}
+
+//media 900px
+
+@media (max-width: 900px) {
+    .circuit-map{
+        width: 100%;
+    }
+
+    .info-circuito{
+        width: 100%;
+        flex-direction: column;
+        margin: 1rem;
+
+        .info{
+            width: 100%;
+        }
+
+        .opt-circuito{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+
+            a{
+                width: 40%;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .content-circuit{
+        flex-direction: column;
+    }
+
+    #listado-circuitos{
+        table{
+            width: 100%;
+        }
+    }
+}

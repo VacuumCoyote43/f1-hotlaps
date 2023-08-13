@@ -1,0 +1,30 @@
+<div id="listado-circuitos" class="row mx-1">
+    <table>
+    @foreach ($competicion->circuitos as $circuito)
+
+        <tr class="content-circuit mb-2 px-3">
+            <td class="align-items-center circuit-map">
+                <img src="/storage/circuitos/{{$circuito->mapa}}" alt="">
+            </td>
+            <td class="d-flex text-center align-items-center info-circuito">
+                <div class="info">
+                    <p class="nombre">{{$circuito->nombre}}</p>
+                    <p class="pais">{{$circuito->pais}}</p>
+                    @if (count($circuito->resultados) == 0)
+                        <p class="estado">Abierto</p>
+                    @else
+                        <p class="winner"><strong>Ganador:</strong> {{$circuito->resultados[0]->name}}</p>
+                        <p class="best-lap"><strong>Mejor vuelta:</strong> {{substr($circuito->resultados[0]->tiempo,3)}}</p>
+                    @endif
+                </div>
+                <div class="opt-circuito">
+                    @if (count($circuito->resultados) == 0)
+                        <a href="" class="btn btn-sm btn-secondary">@include('icons.road', ['color' => '#ff2825'])</a>
+                    @endif
+                    <a href="" class="btn btn-sm btn-success">@include('icons.results', ['color' => '#ffffff'])</a>
+                </div>
+            </td>
+        </tr>
+    @endforeach
+    </table>
+</div>

@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@section('vite-css')
+    @vite('resources/sass/preview-competicion.scss')
+@endsection
+
 @section('content')
     <div class="container bg-dark text-white card">
         @if(!empty($mis_competiciones))

@@ -47,6 +47,7 @@ Route::group( [], function () {
         Route::get('{id}/participantes', [CompeticionController::class , 'participantes'])->name('competiciones.participantes');
         Route::get('{id}', [CompeticionController::class , 'show'])->name('competiciones.show');
         Route::get('{id}/edit', [CompeticionController::class , 'edit'])->name('competiciones.edit');
+        Route::post('/update', [CompeticionController::class , 'update'])->name('competiciones.update');
     });
 
 })->middleware('auth');

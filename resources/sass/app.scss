@@ -1,5 +1,24 @@
 // Fonts
-@import url('https://fonts.bunny.net/css?family=Nunito');
+// @import url('https://fonts.bunny.net/css?family=Nunito');
+// @font-face {
+//     font-family: F1;
+//     src: url('/public/fonts/Formula1-Bold_web_0.ttf') format('truetype');
+// }
+
+@font-face {
+    font-family: F1;
+    src: url('/public/fonts/Formula1-Regular_web_0.ttf') format('truetype');
+
+}
+
+// @font-face {
+//     font-family: F1;
+//     src: url('/public/fonts/Formula1-Wide_web_0.ttf') format('truetype');
+//
+// }
+
+
+
 
 // Variables
 @import 'variables';
@@ -9,10 +28,11 @@
 
 body {
     background-color: black;
+    font-family: 'F1';
 }
 
 .app-content{
-    max-width: 80%;
+    max-width: 95%;
     margin: auto;
 }
 

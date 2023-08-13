@@ -13,7 +13,7 @@
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
-
+    @vite(['resources/sass/app.scss', 'resources/sass/footer.scss'])
     @yield('vite-css')
 </head>
 <body>
@@ -30,11 +30,12 @@
             </div>
         </main>
     </div>
+    @include('layouts.footer')
 </body>
 </html>
 {{-- jquery --}}
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-@vite(['resources/sass/app.scss', 'resources/js/app.js'])
+@vite(['resources/js/app.js'])
 @yield('vite-script')

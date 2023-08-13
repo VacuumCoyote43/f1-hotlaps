@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('nombre');
             $table->string('src');
             $table->integer('dorsal');
+            $table->string('team');
             $table->timestamps();
         });
     }

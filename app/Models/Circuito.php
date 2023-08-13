@@ -8,4 +8,30 @@ use Illuminate\Database\Eloquent\Model;
 class Circuito extends Model
 {
     use HasFactory;
+
+    protected $table = 'circuitos';
+
+    protected $fillable = ['nombre', 'mapa', 'pais', 'competicion_id'];
+
+    public function competicion()
+    {
+        return $this->belongsTo(Competicion::class);
+    }
+
+    public function resultados()
+    {
+        return $this->hasMany(Resultado::class);
+    }
+
+    public function vueltas()
+    {
+        return $this->hasMany(Vuelta::class);
+    }
+
+    //make a scope to get the best time result of a circuit in the table resultados the time is in a string format like 00:00:00.000
+    public function scopeBestTime($query, $competicion_id)
+    {
+        return $query->where('competicion_id', $competicion_id)->orderBy('tiempo', 'asc')->first();
+    }
+
 }

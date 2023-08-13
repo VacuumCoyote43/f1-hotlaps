@@ -8,8 +8,31 @@
 .multicolumn-list {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(5, 1fr);
+    grid-template-rows: repeat(5, minmax(0, 1fr));
     grid-column-gap: 0px;
     grid-row-gap: 0px;
+}
+
+.circuito-element{
+    font-size: medium;
+}
+
+.display-info{
+    display: flex;
+    justify-content: space-between;
+}
+
+.titulo{
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+
+//media 900px
+@media (max-width: 900px) {
+    .display-info{
+        flex-direction: column;
+    }
 }
 

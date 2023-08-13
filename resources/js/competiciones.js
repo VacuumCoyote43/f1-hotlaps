@@ -3,12 +3,30 @@ $(document).ready(function () {
         let participantes = $(this).val();
         generarListadoPuntos(participantes);
     });
+
+    $('#save').click(function () {
+        let data = $('#form-competicion').serializeArray();
+
+        $.ajax({
+            url: '/competiciones/update',
+            type: 'POST',
+            data: data,
+            success: function (response) {
+                toastr.success('Competicion actualizada correctamente');
+            },
+            error: function (response) {
+                console.log(response);
+            }
+        });
+
+    });
 });
 
 
 function generarListadoPuntos(total){
     let html = '';
     for (let i = 1; i <= total; i++) {
+        console.log(i);
         html += htmlPt(i);
     }
     $('#listado-puntos').html(html);
