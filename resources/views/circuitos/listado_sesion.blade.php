@@ -26,7 +26,7 @@
                             @endphp
                         @endif
 
-                        <span id="{{$target}}" class="lap my-1 w-100 text-center {{$vuelta->id == $fastter_lap->id ? 'ab_fastter' : ''}} {{$vuelta->dnf ? 'dnf' : ''}} {{$vuelta->offtrack ? 'of' : ''}}">{{$vuelta->tiempo}}</span>
+                        <span id="{{$target}}" class="lap my-1 w-100 text-center {{!is_null($fastter_lap) && $vuelta->id == $fastter_lap->id ? 'ab_fastter' : ''}} {{$vuelta->dnf ? 'dnf' : ''}} {{$vuelta->offtrack ? 'of' : ''}}">{{$vuelta->tiempo}}</span>
                     @endforeach
                 </td>
             </tr>

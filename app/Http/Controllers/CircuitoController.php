@@ -71,7 +71,7 @@ class CircuitoController extends Controller
             $tanda_actual['tanda']= 0;
         }
 
-        $fastter_lap = $circuito->vueltas()->with(['user' => function($query){ $query->with('piloto');}])->orderBy('tiempo', 'asc')->first();
+        $fastter_lap = $circuito->vueltas()->with(['user' => function($query){ $query->with('piloto');}])->where('es_libre', 0)->orderBy('tiempo', 'asc')->first();
 
         return view('circuitos.sesion', compact('circuito', 'son_libres', 'tanda_actual', 'fastter_lap'));
     }
@@ -145,7 +145,7 @@ class CircuitoController extends Controller
             $query->with('piloto');
         }])
         ->where('tanda', $tanda)
-        ->where('es_libre', $es_libre == false ? 1 : 0)->orderBy('tiempo','asc')->get();
+        ->where('es_libre', $es_libre == 'true' ? 1 : 0)->orderBy('tiempo','asc')->get();
 
         $competicion = Circuito::find($circuito_id)->competicion;
 
@@ -166,7 +166,7 @@ class CircuitoController extends Controller
                     return $vuelta != null;
                 });
         }
-        $fastter_lap = Vuelta::where('circuito_id', $circuito_id)->with(['user' => function($query){ $query->with('piloto');}])->orderBy('tiempo', 'asc')->first();
+        $fastter_lap = Vuelta::where('circuito_id', $circuito_id)->with(['user' => function($query){ $query->with('piloto');}])->where('es_libre', 0)->orderBy('tiempo', 'asc')->first();
 
         $view = view('circuitos.listado_sesion', compact('resultados', 'fastter_lap'))->render();
 
