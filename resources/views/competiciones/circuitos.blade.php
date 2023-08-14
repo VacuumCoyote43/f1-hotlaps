@@ -1,4 +1,4 @@
-<div id="listado-circuitos" class="row mx-1">
+<div id="listado-circuitos" class="mx-1">
     <table>
     @foreach ($competicion->circuitos as $circuito)
 

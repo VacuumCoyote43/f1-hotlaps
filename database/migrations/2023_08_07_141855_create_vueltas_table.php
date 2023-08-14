@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('tiempo');
             $table->boolean('dnf');
             $table->boolean('offtrack');
+            $table->boolean('es_libre');
             $table->timestamps();
         });
     }
