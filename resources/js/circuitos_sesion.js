@@ -88,6 +88,7 @@ function cargarLeaderBoard(circuito,tanda,es_libre){
         success: function (response) {
             $('#fastter_lap_sesion_name').html(response.fastter_lap.user.name);
             $('#fastter_lap_sesion_time').html(response.fastter_lap.tiempo);
+            $('#fastter_lap_sesion').removeClass('d-none');
             $('#leaderboard').html(response.html);
         },
         error: function (response) {

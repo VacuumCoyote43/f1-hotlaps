@@ -44,16 +44,16 @@
                         </button>
                     </div>
                     <hr>
-                    <div class="d-flex flex-column justify-content-center">
+                    <div class="d-flex flex-column justify-content-center {{isset($fastter_lap) ? '' : 'd-none'}}"  id="fastter_lap_sesion">
                         <h3>V. rápida de la sesión</h3>
-                        <div class="w-100 fastter-content" id="fastter_lap_sesion">
+                        <div class="w-100 fastter-content">
                             <table class="table-container">
-                                <tr class="table-content my-2 {{$fastter_lap->user->piloto->team}}">
+                                <tr class="table-content my-2 {{@$fastter_lap->user->piloto->team}}">
                                     <td>
-                                        <span id="fastter_lap_sesion_name" class="driver-surname">{{$fastter_lap->user->name}}</span>
+                                        <span id="fastter_lap_sesion_name" class="driver-surname">{{@$fastter_lap->user->name}}</span>
                                     </td>
                                     <td class="d-flex flex-column align-items-center">
-                                        <span id="fastter_lap_sesion_time" class="lap my-1 w-100 text-center ab_fastter">{{$fastter_lap->tiempo}}</span>
+                                        <span id="fastter_lap_sesion_time" class="lap my-1 w-100 text-center ab_fastter">{{@$fastter_lap->tiempo}}</span>
                                     </td>
                                 </tr>
                             </table>
