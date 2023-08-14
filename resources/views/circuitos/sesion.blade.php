@@ -38,6 +38,11 @@
                             @endfor
                         </div>
                     </div>
+                    <div class="col-12">
+                        <button class="btn btn-success btn-sm ms-1 mt-2 ver-resultados" data-circuito="{{$circuito->id}}" data-competicion="{{$circuito->competicion_id}}" type="button">
+                            Ver tiempos @include('icons.results', ['color' => '#ffffff', 'width' => '20', 'height' => '20'])
+                        </button>
+                    </div>
                     <hr>
                     <div class="d-flex flex-column justify-content-center">
                         <h3>V. rápida de la sesión</h3>
@@ -56,15 +61,16 @@
                     </div>
                     <div class="registros mb-5 mt-2">
                         <div class="d-flex justify-content-start">
-                            <button class="btn btn-success {{!$tanda_actual && !$son_libres ? 'd-none' : ''}}" type="button" id="add_time">
+                            <button class="btn btn-success btn-sm {{!$tanda_actual && !$son_libres ? 'd-none' : ''}}" type="button" id="add_time">
                                 Añadir registro
                             </button>
-                            <button class="btn btn-danger ms-2 {{!$tanda_actual && !$son_libres ? 'd-none' : ''}}" type="button" id="end_sesion" data-tanda="{{isset($tanda_actual->tanda) ? $tanda_actual->tanda+1 : 1}}" data-es_libre="{{$son_libres}}" data-circuito="{{$circuito->id}}">
+                            <button class="btn btn-danger ms-2 btn-sm {{!$tanda_actual && !$son_libres ? 'd-none' : ''}}" type="button" id="end_sesion" data-tanda="{{isset($tanda_actual->tanda) ? $tanda_actual->tanda+1 : 1}}" data-es_libre="{{$son_libres}}" data-circuito="{{$circuito->id}}">
                                 Finalizar sesión
                             </button>
-                            <button class="btn btn-info ms-2 {{!$tanda_actual && !$son_libres ? '' : 'd-none'}}" type="button" id="save_sesion" data-tanda="{{$son_libres}}" data-es_libre="true" data-circuito="{{$circuito->id}}">
+                            <button class="btn btn-info ms-2 btn-sm {{!$tanda_actual && !$son_libres ? '' : 'd-none'}}" type="button" id="save_sesion" data-tanda="{{$son_libres}}" data-es_libre="true" data-circuito="{{$circuito->id}}">
                                 Guardar resultados
                             </button>
+
                         </div>
 
                         <div class="content-registros" id="leaderboard">
@@ -88,9 +94,9 @@
         </div>
     </div>
     @include('circuitos.modal_registro', ['circuito_id' => $circuito->id, 'competicion_id' => $circuito->competicion_id, 'users' => $circuito->competicion->users, 'tanda' => !$tanda_actual ? -1 : $tanda_actual['tanda']+1 , 'es_libre' => !$son_libres ? 0 : $son_libres])
-
+    @include('competiciones.modal_result')
 @endsection
 
 @section('vite-script')
-    @vite(['resources/js/circuitos_sesion.js'])
+    @vite(['resources/js/circuitos_sesion.js', 'resources/js/competiciones_show.js'])
 @endsection
