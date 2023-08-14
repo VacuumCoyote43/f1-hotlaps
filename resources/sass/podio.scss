@@ -9,7 +9,7 @@ html {
 
 :root {
     --mercedes-color: #00d2be;
-    --redbull-color: #0600ef;
+    --redbull-color: #3671C6;
     --ferrari-color: #dc0000;
     --mclaren-color: #ff8700;
     --aston-martin-color: #006f62;
@@ -116,40 +116,120 @@ html {
     border-right: 5px solid var(--redbull-color);
 }
 
+.red_bull-color {
+    color: var(--redbull-color);
+}
+
+.red_bull-bg {
+    background-color: var(--redbull-color);
+}
+
 .mercedes {
     border-right: 5px solid var(--mercedes-color);
+}
+
+.mercedes-color {
+    color: var(--mercedes-color);
+}
+
+.mercedes-bg {
+    background-color: var(--mercedes-color);
 }
 
 .ferrari {
     border-right: 5px solid var(--ferrari-color);
 }
 
+.ferrari-color {
+    color: var(--ferrari-color);
+}
+
+.ferrari-bg {
+    background-color: var(--ferrari-color);
+}
+
 .mclaren {
     border-right: 5px solid var(--mclaren-color);
+}
+
+.mclaren-color {
+    color: var(--mclaren-color);
+}
+
+.mclaren-bg {
+    background-color: var(--mclaren-color);
 }
 
 .aston_martin {
     border-right: 5px solid var(--aston-martin-color);
 }
 
+.aston_martin-color {
+    color: var(--aston-martin-color);
+}
+
+.aston_martin-bg {
+    background-color: var(--aston-martin-color);
+}
+
 .alpine {
     border-right: 5px solid var(--alpine-color);
+}
+
+.alpine-color {
+    color: var(--alpine-color);
+}
+
+.alpine-bg {
+    background-color: var(--alpine-color);
 }
 
 .haas {
     border-right: 5px solid var(--haas-color);
 }
 
+.haas-color {
+    color: var(--haas-color);
+}
+
+.haas-bg {
+    background-color: var(--haas-color);
+}
+
 .williams {
     border-right: 5px solid var(--williams-color);
+}
+
+.williams-color {
+    color: var(--williams-color);
+}
+
+.williams-bg {
+    background-color: var(--williams-color);
 }
 
 .alfa_romeo {
     border-right: 5px solid var(--alfa-romeo-color);
 }
 
+.alfa_romeo-color {
+    color: var(--alfa-romeo-color);
+}
+
+.alfa_romeo-bg {
+    background-color: var(--alfa-romeo-color);
+}
+
 .alpha_tauri {
     border-right: 5px solid var(--alphatauri-color);
+}
+
+.alpha_tauri-color {
+    color: var(--alphatauri-color);
+}
+
+.alpha_tauri-bg {
+    background-color: var(--alphatauri-color);
 }
 
 .table-container .table-content.driver10 td {
@@ -235,9 +315,13 @@ html {
         &-text{
             position: relative;
             bottom: 0rem;
-            width: 15rem;
+            // width: 15rem;
             flex-direction: column;
-            position: absolute;
+            // position: absolute;
+
+            .team{
+                font-size: 0.8rem !important;
+            }
         }
     }
 
@@ -253,3 +337,8 @@ html {
     }
 }
 
+.f1-podium--top-positions{
+    max-width: 86rem;
+    align-items: center;
+    margin: 5rem auto 2rem;
+}

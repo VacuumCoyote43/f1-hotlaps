@@ -4,6 +4,7 @@
     @vite('resources/sass/competiciones.scss')
     @vite('resources/sass/podio.scss')
     @vite('resources/sass/circuit.scss')
+
 @endsection
 
 @section('content')

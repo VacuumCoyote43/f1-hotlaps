@@ -86,7 +86,7 @@ function cargarLeaderBoard(circuito,tanda,es_libre){
         url: '/circuitos/leaderboard/'+circuito+'/'+tanda+'/'+es_libre,
         type: 'GET',
         success: function (response) {
-            if(response.fastter_lap == null){
+            if(response.fastter_lap != null){
                 $('#fastter_lap_sesion_name').html(response.fastter_lap.user.name);
                 $('#fastter_lap_sesion_time').html(response.fastter_lap.tiempo);
                 $('#fastter_lap_sesion').removeClass('d-none');

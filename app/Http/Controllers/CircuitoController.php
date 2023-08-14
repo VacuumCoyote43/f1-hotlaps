@@ -206,11 +206,11 @@ class CircuitoController extends Controller
         $puntos = json_decode($circuito->competicion->puntos);
         $mejoresVueltas = Vuelta::select('users.id AS id', DB::raw('MIN(vueltas.tiempo) AS mejor_tiempo'))
         ->join('users', 'users.id', '=', 'vueltas.user_id')
-        ->where('vueltas.circuito_id', 7)
+        ->where('vueltas.circuito_id', $circuito_id)
         ->where('vueltas.dnf', 0)
         ->where('vueltas.es_libre', 0)
         ->where('vueltas.offtrack', 0)
-        ->groupBy('vueltas.user_id', 'vueltas.circuito_id')
+        ->groupBy('users.id', 'vueltas.circuito_id')
         ->orderBy('users.id', 'asc')
         ->orderBy('mejor_tiempo', 'asc')
         ->get();

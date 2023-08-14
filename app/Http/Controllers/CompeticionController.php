@@ -71,6 +71,9 @@ class CompeticionController extends Controller
         ->join('pilotos', 'pilotos.id', '=', 'users.piloto_id')
         ->select('users.name', 'users.dorsal', 'pilotos.src', 'pilotos.team', 'resultados_competicion.*')
         ->where('competicion_id', $competicion_id)->get();
+
+
+
         return view('competiciones.show', compact('competicion', 'resultados'));
     }
 
