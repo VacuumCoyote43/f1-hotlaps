@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CircuitoController;
 use App\Http\Controllers\CompeticionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -51,6 +52,22 @@ Route::group( [], function () {
         Route::get('{id}/edit', [CompeticionController::class , 'edit'])->name('competiciones.edit');
         Route::post('/update', [CompeticionController::class , 'update'])->name('competiciones.update');
         Route::get('/resultados/{circuito_id}/{competicion_id}', [CompeticionController::class , 'ver_resultados'])->name('competiciones.resultados');
+    });
+
+
+    //circuitos
+    Route::prefix('circuitos')->group(function(){
+        // Route::get('/', 'CircuitoController@index')->name('circuitos.index');
+        // Route::get('/create', 'CircuitoController@create')->name('circuitos.create');
+        Route::post('/store', [CircuitoController::class , 'store'])->name('circuitos.store');
+        Route::get('/sesion/{id}', [CircuitoController::class , 'sesion'])->name('circuitos.sesion');
+        Route::post('/{id}/registro', [CircuitoController::class , 'save_registro'])->name('circuitos.save_registro');
+        Route::get('/leaderboard/{circuito_id}/{tanda}/{es_libre}', [CircuitoController::class , 'get_leaderboard'])->name('circuitos.get_leaderboard');
+        Route::post('/end_sesion/{circuito_id}', [CircuitoController::class , 'end_sesion'])->name('circuitos.end_sesion');
+        Route::post('/save_sesion/{circuito_id}', [CircuitoController::class , 'save_sesion'])->name('circuitos.save_sesion');
+        // Route::get('/edit/{id}', 'CircuitoController@edit')->name('circuitos.edit');
+        // Route::post('/update', 'CircuitoController@update')->name('circuitos.update');
+        // Route::get('/delete/{id}', 'CircuitoController@delete')->name('circuitos.delete');
     });
 
 })->middleware('auth');

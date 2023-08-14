@@ -20,6 +20,8 @@ $(document).ready(function () {
             }
         });
     });
+
+
 });
 
 function generarComportamientoTabs(){
@@ -32,4 +34,13 @@ function generarComportamientoTabs(){
 
         activeTab = tab;
     });
+
+    $('.btn-leyenda').click(function () {
+        $('#leyenda').toggleClass('d-none');
+        $('#text-leyenda').toggleClass('d-none');
+        $('#text-leyenda-hide').toggleClass('d-none');
+
+
+    });
+
 }

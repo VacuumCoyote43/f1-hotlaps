@@ -26,35 +26,35 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-lg-3 col-6">
+                <div class="col-lg-4 col-md-8 col-12 mb-3">
                     <div class="form-group">
                         <label for="nombre">Nombre de La competicion</label>
                         <input id="nombre" name="nombre" type="text"class=" form-control form-control-sm" placeholder="Nombre" value="{{@$competicion->nombre}}">
                     </div>
                 </div>
                 {{-- intentos en libres --}}
-                <div class="col-3 col-md-2">
+                <div class="col-6 col-sm-4 col-md-2 col-lg-3">
                     <div class="form-group">
-                        <label for="intentos_libres">Intentos en libres</label>
+                        <label for="intentos_libres">Int. en libres</label>
                         <input id="intentos_libres" name="intentos_libres" type="text"class=" form-control form-control-sm" placeholder="Intentos en libres" value="{{@$competicion->intentos_libres}}">
                     </div>
                 </div>
                 {{-- Tandas --}}
-                <div class="col-3 col-md-2">
+                <div class="col-6 col-sm-4 col-md-3 col-lg-3">
                     <div class="form-group">
-                        <label for="tandas">Número de tandas</label>
+                        <label for="tandas">Nº de tandas</label>
                         <input id="tandas" name="tandas" type="text"class=" form-control form-control-sm" placeholder="Tandas" value="{{@$competicion->tandas}}">
                     </div>
                 </div>
                 {{-- intentos en tandas --}}
-                <div class="col-1">
+                <div class="col-3 col-sm-4 col-md-2 col-lg-2">
                     <div class="form-group">
-                        <label for="intentos">Intentos</label>
+                        <label for="intentos">Int.</label>
                         <input id="intentos" name="intentos" type="text"class=" form-control form-control-sm" placeholder="Intentos" value="{{@$competicion->intentos}}">
                     </div>
                 </div>
                 {{-- participantes --}}
-                <div class="col-1">
+                <div class="col-3 col-sm-4 col-md-2 col-lg-2">
                     <div class="form-group">
                         <label for="participantes">Participantes</label>
                         <input id="participantes" name="participantes" type="text"class=" form-control form-control-sm" placeholder="participantes" value="{{@$competicion->participantes}}">
@@ -63,20 +63,29 @@
             </div>
             <div class="mt-5 ">
                 <h3>Sistema de puntuación</h3>
-                <div class="multicolumn-list" id="listado-puntos">
+                <div class="row" id="listado-puntos">
                     @include('competiciones.puntos', ['puntos' => json_decode($competicion->puntos) , 'participantes' => false])
                 </div>
             </div>
-            <div>
+            <div class="mt-5">
                 <button type="button" class="btn btn-primary" id="save">Guardar</button>
             </div>
+            <hr>
+
             <div class="mt-5">
-                <h3>Listado de circuitos</h3>
+                <div class="d-flex mb-3">
+                    <h3>Listado de circuitos</h3>
+                    <button type="button" class="btn btn-sm "  data-bs-toggle="tooltip" data-bs-placement="top" title="Añadir circuito" id="add_circuito">
+                        @include('icons.circle-plus', ['color' => '#00b341'])
+                    </button>
+                </div>
                 @include('competiciones.circuitos', ['circuitos' => $competicion->circuitos])
             </div>
         </form>
     </div>
 </div>
+
+@include('competiciones.modal_crear_circuito', ['competicion_id' => $competicion->id])
 
 @endsection
 

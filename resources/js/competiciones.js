@@ -20,6 +20,34 @@ $(document).ready(function () {
         });
 
     });
+
+    $('#add_circuito').click(function () {
+        $('#modal_circuito').modal('show');
+    });
+
+    $('#form-circuito').submit(function (e) {
+        e.preventDefault();
+        let data = new FormData(this);
+        console.log(data);
+
+
+        $.ajax({
+            url: '/circuitos/store',
+            type: 'POST',
+            data: data,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                toastr.success('Circuito añadido correctamente');
+                $('#modal_circuito').modal('hide');
+                $('#form-circuito')[0].reset();
+            },
+            error: function (response) {
+                console.log(response);
+            }
+        });
+
+    });
 });
 
 

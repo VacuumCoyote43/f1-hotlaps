@@ -189,6 +189,45 @@ html {
     }
 }
 
+.fastter{
+    //yellow bg
+    background-color: #008000 !important;
+    color: #ffffff !important;
+}
+
+.ab_fastter{
+    //purple
+    background-color: #800080 !important;
+    color: #ffffff !important;
+}
+
+.personal_best{
+    background-color: #008000 !important;
+    color: #ffffff !important;
+}
+
+.lap{
+    //green
+    border-radius: 50px;
+    font-size: 1.1rem;
+    padding: 0 10px;
+    //bg yellow
+    background-color: #fdf900;
+    color: #000000;
+}
+
+.dnf{
+    //red
+    background-color: #750000 !important;
+    color: #ffffff !important;
+}
+
+.of{
+    //red
+    background-color: #727272 !important;
+    color: #750000 !important;
+}
+
 //cuando sean pantallas moviles se oculta la imagen del piloto
 @media (max-width: 900px) {
     .driver-info {
@@ -213,3 +252,4 @@ html {
         margin-right: 10px;
     }
 }
+

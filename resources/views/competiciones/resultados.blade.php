@@ -102,8 +102,24 @@
                 }
             });
         </script>
+        {{-- ver leyenda --}}
+    <div class="d-flex justify-content-center w-100">
+        <a class="btn btn-sm text-white my-auto mb-1 btn-leyenda" data-content="leyenda">
+            @include('icons.help-hexagon', ['color' => '#ffffff'])
+            <span id="text-leyenda">Ver leyenda</span>
+            <span id="text-leyenda-hide" class="d-none">Ocultar leyenda</span>
 
-
+        </a>
+    </div>
+    <div class="d-flex justify-content-center w-100 d-none leyenda" id="leyenda">
+        <div class="leyenda d-flex flex-column text-center">
+            <span class="mb-1 lap dnf">DNF</span>
+            <span class="mb-1 lap of">Límites de pista</span>
+            <span class="mb-1 lap">Tiempo anterior</span>
+            <span class="mb-1 lap ab_fastter">Vuelta Rápida de sesión</span>
+            <span class="lap personal_best">Vuelta Rápida personal</span>
+        </div>
+    </div>
     </div>
 </div>
 

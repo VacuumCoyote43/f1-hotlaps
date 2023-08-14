@@ -90,9 +90,10 @@ body {
 }
 
 .icono-app{
-    width: 100%;
+    height: 5rem;
     display: flex;
     justify-content: center;
+    float: left;
 
     img{
         width: 100%;
@@ -103,3 +104,8 @@ body {
     --bs-modal-width: 90%;
 }
 
+@media (max-width: 900px) {
+    .icono-app{
+        display: none;
+    }
+}

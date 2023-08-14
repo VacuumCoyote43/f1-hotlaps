@@ -34,4 +34,9 @@ class Circuito extends Model
         return $query->where('competicion_id', $competicion_id)->orderBy('tiempo', 'asc')->first();
     }
 
+    public function tandas()
+    {
+        return $this->hasMany(CircuitoTanda::class);
+    }
+
 }

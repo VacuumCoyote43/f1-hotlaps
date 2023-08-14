@@ -13,7 +13,7 @@
             <h1>{{$competicion->nombre}}</h1>
         </div>
         <div class="">
-            <h3 class="titulo">Clasificaión</h3>
+            <h3 class="titulo">Clasificación</h3>
             @include('competiciones.podio', ['resultados' => $resultados])
         </div>
         <div class="mt-5">
