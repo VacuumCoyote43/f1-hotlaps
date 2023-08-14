@@ -22,4 +22,9 @@
         </div>
     </div>
 </div>
+@include('competiciones.modal_result')
+@endsection
+
+@section('vite-script')
+    @vite(['resources/js/competiciones_show.js'])
 @endsection

@@ -42,7 +42,7 @@ body {
 }
 
 #app{
-    min-height: calc(100% - 3.35rem);
+    min-height: calc(100% - 8rem);
 }
 
 .nav-link{
@@ -87,5 +87,19 @@ body {
 .competicion-element{
     border-color: #ff4500;
     border-width: 2px;
+}
+
+.icono-app{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    img{
+        width: 100%;
+    }
+}
+
+.modal-completo{
+    --bs-modal-width: 90%;
 }
 

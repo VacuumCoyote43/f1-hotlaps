@@ -16,7 +16,7 @@
 
   .bg-cover {
     width: 100%;
-    height: 100vh;
+
     background: rgba(0,0,0,0.2);
   }
 
@@ -90,6 +90,24 @@
       background: #222;
     }
     100% {
-      background: #FFC107;
+      background: #380000;
     }
   }
+
+  .icon{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    img{
+      width: 100%;
+    }
+  }
+
+body{
+    height: auto !important;
+}
+
+#app{
+    min-height: calc(100% - 10rem) !important;
+}

@@ -25,7 +25,7 @@ class HomeController extends Controller
     public function index()
     {
         $mis_competiciones = Competicion::where('user_id', auth()->user()->id)->get();
-        $competiciones_participacion = Competicion::whereHas('participantes', function ($query) {
+        $competiciones_participacion = Competicion::whereHas('users', function ($query) {
             $query->where('user_id', auth()->user()->id);
         })->get();
 

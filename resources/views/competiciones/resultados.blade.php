@@ -1,0 +1,109 @@
+<div>
+    <div class="btn-options-libres">
+        @for ($i = 1 ; $i <= $competicion->intentos_libres; $i++)
+            <a class="btn btn-warning btn-sm my-auto mb-1 btn-tab" data-content="practice-{{$i}}">
+                @include('icons.arrow-right', ['color' => '#000000'])
+                P {{$i}}
+            </a>
+        @endfor
+    </div>
+    <div class="btn-options-competicion">
+        @for ($i = 1 ; $i <= $competicion->tandas; $i++)
+            <a class="btn btn-success btn-sm my-auto mb-1 btn-tab" data-content="tanda-{{$i}}">
+                @include('icons.arrow-right', ['color' => '#ffffff'])
+                R {{$i}}
+            </a>
+        @endfor
+    </div>
+
+    <div class="contenido">
+        @php
+            $ab_fastter = null;
+            $ab_fastter_target = null;
+            $personal_fastter = [];
+        @endphp
+        @for ($i = 1 ; $i <= $competicion->tandas; $i++)
+            <div class="tanda my-5 d-none" id="tanda-{{$i}}">
+                <table class="table-container">
+                    @foreach ($resultados as $resultado)
+                        @php
+                            if(!isset($personal_fastter[$resultado['user']->id])) {
+                                $personal_fastter[$resultado['user']->id]['lap'] = null;
+                                $personal_fastter[$resultado['user']->id]['target'] = null;
+                            }
+                        @endphp
+                        <tr class="table-content my-2 {{$resultado['user']->piloto->team}}">
+                            <td>
+                                <span class="driver-surname">{{$resultado['user']->name}}</span>
+                            </td>
+                            <td class="d-flex flex-column align-items-center">
+                                @foreach ($resultado['laps'][$i] as $vuelta)
+                                    @php
+                                        $target = 'lap-'.$resultado['user']->id.$i.$vuelta->id;
+                                    @endphp
+                                    @if ($vuelta->tiempo < $personal_fastter[$resultado['user']->id]['lap'] || $personal_fastter[$resultado['user']->id]['lap'] == null && $vuelta->tiempo != 'DNF' && !$vuelta->dnf && !$vuelta->offtrack)
+                                        @php
+                                            $personal_fastter[$resultado['user']->id]['lap'] = $vuelta->tiempo;
+                                            $personal_fastter[$resultado['user']->id]['target'] = $target;
+                                        @endphp
+                                        @if($ab_fastter == null || $ab_fastter > $vuelta->tiempo)
+                                            @php
+                                                $ab_fastter = $vuelta->tiempo;
+                                                $ab_fastter_target = $target;
+                                            @endphp
+                                        @endif
+                                    @endif
+
+                                    <span id="{{$target}}" class="lap my-1 w-100 text-center {{$vuelta->dnf ? 'dnf' : ''}} {{$vuelta->offtrack ? 'of' : ''}}">{{$vuelta->tiempo}}</span>
+                                @endforeach
+                            </td>
+                        </tr>
+                    @endforeach
+                </table>
+            </div>
+
+        @endfor
+        @for ($i = 1 ; $i <= $competicion->intentos_libres; $i++)
+            <div class="tanda my-5 {{$i == 1 ? '' : 'd-none'}}" id="practice-{{$i}}">
+                <table class="table-container my-2">
+                        @foreach ($vueltas_libres as $resultado)
+                            <tr class="table-content my-2 {{$resultado->user->piloto->team}}">
+                                <td>
+                                    <span class="driver-surname">{{$resultado->user->name}}</span>
+                                </td>
+                                <td>
+                                    <span id="{{$target}}" class="lap {{$resultado->dnf ? 'dnf' : ''}} {{$resultado->offtrack ? 'of' : ''}}">{{$resultado->tiempo}}</span>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </table>
+            </div>
+        @endfor
+        <input type="hidden" id="personals" value="{{json_encode($personal_fastter)}}">
+        <input type="hidden" id="ab_fastter" value="{{$ab_fastter_target}}">
+        <script>
+            $(document).ready(function() {
+                var ab_fastter = $('#ab_fastter').val();
+                if (ab_fastter != null) {
+                    $('.lap').each(function() {
+
+                        if ($(this).attr('id') == ab_fastter) {
+                            $(this).addClass('ab_fastter');
+                        }
+                    });
+                }
+
+                var personals = JSON.parse($('#personals').val());
+
+                for (const [key, value] of Object.entries(personals)) {
+                    if(!$('#'+value.target).hasClass('ab_fastter')){
+                        $('#'+value.target).addClass('personal_best');
+                    }
+                }
+            });
+        </script>
+
+
+    </div>
+</div>
+

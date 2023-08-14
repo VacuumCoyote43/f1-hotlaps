@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Competicion;
 use App\Models\User;
+use App\Models\Vuelta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+
+use function PHPSTORM_META\map;
 
 class CompeticionController extends Controller
 {
@@ -54,7 +57,6 @@ class CompeticionController extends Controller
     //show
     public function show( $competicion_id)
     {
-        dd(bcrypt('fabio'));
         $competicion = Competicion::with(['circuitos' => function ($query) use ($competicion_id) {
             $query->with(['resultados' => function ($query) use ($competicion_id) {
                 $query->where('competicion_id', $competicion_id)->orderBy('tiempo', 'asc')
@@ -64,11 +66,8 @@ class CompeticionController extends Controller
             }])->orderBy('circuitos.id', 'desc');
         }])->find($competicion_id);
 
-
-
-
         $resultados = DB::table('resultados_competicion')
-        ->join('users', 'users.id', '=', 'resultados.user_id')
+        ->join('users', 'users.id', '=', 'user_id')
         ->join('pilotos', 'pilotos.id', '=', 'users.piloto_id')
         ->select('users.name', 'users.dorsal', 'pilotos.src', 'pilotos.team', 'resultados_competicion.*')
         ->where('competicion_id', $competicion_id)->get();
@@ -84,6 +83,44 @@ class CompeticionController extends Controller
 
         $view = view('competiciones.participantes', compact('users'))->render();
         return response()->json(['html'=>$view]);
+    }
+
+    public function ver_resultados($circuito_id, $competicion_id)
+    {
+        $vueltas_libres = Vuelta::where('circuito_id', $circuito_id)->where('competicion_id', $competicion_id)->where('es_libre', 1)->orderBy('tiempo','asc')->get();
+        $vueltas = Vuelta::where('circuito_id', $circuito_id)
+        ->where('competicion_id', $competicion_id)
+        ->with(['user' => function ($query) {
+            $query->with('piloto');
+        }])
+        ->where('es_libre', 0)->orderBy('tiempo','asc')->get();
+
+        $competicion = Competicion::with('users')->where('id',$competicion_id)->first();
+
+        //map
+        $resultados = [];
+        foreach($competicion->users as $participante){
+            $resultados[$participante->id]['laps'] = [];
+            $resultados[$participante->id]['user'] = $participante;
+
+            for($i=1; $i<=$competicion->tandas; $i++){
+
+                $resultados[$participante->id]['laps'][$i] = $vueltas->map(function ($vuelta) use($i, $participante){
+                    if($vuelta->tanda == $i && $participante->id == $vuelta->user_id){
+                        return $vuelta;
+                    }else{
+                        return null;
+                    }
+                });
+                $resultados[$participante->id]['laps'][$i] = $resultados[$participante->id]['laps'][$i]->filter(function ($vuelta) {
+                    return $vuelta != null;
+                });
+            }
+        }
+
+        $view = view('competiciones.resultados', compact('resultados', 'vueltas_libres', 'competicion'))->render();
+
+        return $view;
     }
 
 }

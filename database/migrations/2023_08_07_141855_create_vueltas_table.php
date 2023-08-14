@@ -21,7 +21,7 @@ return new class extends Migration
             $table->foreign('circuito_id')->references('id')->on('circuitos');
             $table->integer('tanda');
             $table->integer('vuelta');
-            $table->integer('tiempo');
+            $table->string('tiempo');
             $table->boolean('dnf');
             $table->boolean('offtrack');
             $table->timestamps();

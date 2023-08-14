@@ -21,7 +21,7 @@ class Competicion extends Model
         return $this->hasMany(Vuelta::class);
     }
 
-    public function participantes()
+    public function users()
     {
         return $this->belongsToMany(User::class, 'competiciones_has_users', 'competicion_id', 'user_id');
     }

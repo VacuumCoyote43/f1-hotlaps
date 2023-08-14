@@ -16,6 +16,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            VueltasSeeder::class
+        ]);
+        return;
+
+        $this->call([
             PilotosSeeder::class,
         ]);
 
@@ -57,7 +62,7 @@ class DatabaseSeeder extends Seeder
         $competiciones = Competicion::all();
         $users = User::all();
         foreach ($competiciones as $competicion) {
-            $competicion->participantes()->attach($users->random(5));
+            $competicion->users()->attach($users->random(5));
         }
 
         User::factory()->create([

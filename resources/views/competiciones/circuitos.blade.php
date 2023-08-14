@@ -19,9 +19,9 @@
                 </div>
                 <div class="opt-circuito">
                     @if (count($circuito->resultados) == 0)
-                        <a href="" class="btn btn-sm btn-secondary">@include('icons.road', ['color' => '#ff2825'])</a>
+                        <a class="btn btn-sm btn-secondary">@include('icons.road', ['color' => '#ff2825'])</a>
                     @endif
-                    <a href="" class="btn btn-sm btn-success">@include('icons.results', ['color' => '#ffffff'])</a>
+                    <a class="btn btn-sm btn-success ver-resultados" data-circuito="{{$circuito->id}}" data-competicion="{{$circuito->competicion_id}}">@include('icons.results', ['color' => '#ffffff'])</a>
                 </div>
             </td>
         </tr>

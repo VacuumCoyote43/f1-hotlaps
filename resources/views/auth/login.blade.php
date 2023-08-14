@@ -4,14 +4,17 @@
 @section('content')
 
 {{-- login.css is in resources --}}
-
+<div class="icon">
+    <img src="{{asset('img/logo.png')}}" alt="">
+</div>
 <div id="root">
+
     <div class="bg-cover flex-center">
         <!-- login container -->
         <div class="login-contain">
+
             <form method="POST" action="{{ route('login') }}">
                 @csrf
-                <h2>Log In</h2>
                 <div class="login-form">
                     <div class="form-element">
                         <span class="login-label">Username</span>
