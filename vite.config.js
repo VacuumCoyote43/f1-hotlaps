@@ -12,6 +12,7 @@ export default defineConfig({
                 'resources/js/home.js',
                 'resources/js/competiciones.js',
                 'resources/js/users.js',
+                'resources/js/competiciones_show.js',
 
                 'resources/sass/competiciones.scss',
                 //circuit
