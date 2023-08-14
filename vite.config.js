@@ -13,10 +13,12 @@ export default defineConfig({
                 'resources/js/competiciones.js',
                 'resources/js/users.js',
                 'resources/js/competiciones_show.js',
+                'resources/js/circuitos_sesion.js',
 
                 'resources/sass/competiciones.scss',
                 //circuit
                 'resources/sass/circuit.scss',
+                'resources/sass/circuito.scss',
                 //footer.scss
                 'resources/sass/footer.scss',
                 //login.scss
