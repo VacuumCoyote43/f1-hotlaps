@@ -34,9 +34,14 @@
         </main>
     </div>
     @include('layouts.footer')
+    {{-- <div class="d-none">
+        <audio controls autoplay>
+            <source src="{{asset('sounds/f1_theme.mp3')}}" type="audio/mp3">
+                Tu navegador no soporta audio HTML5.
+        </audio>
+    </div> --}}
 </body>
 </html>
-{{-- jquery --}}
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>

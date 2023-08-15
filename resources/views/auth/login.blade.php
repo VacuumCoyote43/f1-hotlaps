@@ -3,8 +3,12 @@
 
 @section('content')
 
+<video autoplay loop id="video-background">
+    <source src="{{asset('video/f1_bg.mp4')}}" type="video/mp4">
+    Tu navegador no soporta la reproducción de video.
+</video>
 {{-- login.css is in resources --}}
-<div class="icon">
+<div class="icon-img">
     <img src="{{asset('img/logo.png')}}" alt="">
 </div>
 <div id="root">
@@ -36,4 +40,13 @@
         </div>
     </div>
 </div>
+@endsection
+
+@section('vite-script')
+
+<script>
+    $('#video-background').attr('volume', '0.23');
+</script>
+
+
 @endsection

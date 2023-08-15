@@ -308,6 +308,13 @@ html {
     color: #750000 !important;
 }
 
+
+.f1-podium--top-positions{
+    max-width: 86rem;
+    align-items: center;
+    margin: 14rem auto 2rem;
+}
+
 //cuando sean pantallas moviles se oculta la imagen del piloto
 @media (max-width: 900px) {
     .driver-info {
@@ -335,10 +342,9 @@ html {
         height: 7rem;
         margin-right: 10px;
     }
+
+    .f1-podium--top-positions{
+        margin: 5rem auto 2rem;
+    }
 }
 
-.f1-podium--top-positions{
-    max-width: 86rem;
-    align-items: center;
-    margin: 5rem auto 2rem;
-}
