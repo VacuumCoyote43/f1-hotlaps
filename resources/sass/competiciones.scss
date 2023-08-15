@@ -67,10 +67,19 @@
     color: #750000 !important;
 }
 
+.btn-competicion{
+    display: flex;
+    justify-content: space-around;
+}
+
 
 //media 900px
 @media (max-width: 900px) {
     .display-info{
+        flex-direction: column;
+    }
+
+    .btn-competicion{
         flex-direction: column;
     }
 }

@@ -38,7 +38,9 @@ Route::post('/change-password', [App\Http\Controllers\Auth\LoginController::clas
 Route::group( [], function () {
     Route::prefix('user')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('users.index');
-        Route::post('/update',[UserController::class, 'update'])->name('users.update');
+        Route::get('/listado', [UserController::class, 'listado'])->name('users.listado');
+        Route::get('/edit/{id}', [UserController::class, 'index'])->name('users.edit');
+        Route::post('/update/{id?}',[UserController::class, 'update'])->name('users.update');
         Route::get('/create', 'UserController@create')->name('users.create');
         Route::post('/store', 'UserController@store')->name('users.store');
         Route::get('/delete/{id}', 'UserController@delete')->name('users.delete');

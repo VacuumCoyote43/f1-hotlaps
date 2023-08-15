@@ -48,6 +48,33 @@ $(document).ready(function () {
         });
 
     });
+
+    $('#heading-search').on('click', function() {
+        // Toggle del contenido colapsable con slideToggle
+        $('#collapse-content').slideToggle();
+    });
+
+    $('#search').click(function () {
+        $('.loading-overlay').fadeIn();
+        let tipo = $(this).data('tipo');
+        $.ajax({
+            url: '/competiciones?tipo='+tipo,
+            type: 'GET',
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              },
+            data: {
+                'nombre': $('#nombre').val(),
+                'user.name': $('#user.name').val(),
+            },
+            success: function(response){
+                $('.loading-overlay').fadeOut();
+            },
+            finally: function(){
+                $('.loading-overlay').fadeOut();
+            }
+        });
+    });
 });
 
 
@@ -69,4 +96,8 @@ function htmlPt(puesto) {
     `;
 
     return html;
+}
+
+function buscar(tipo = 1){
+
 }

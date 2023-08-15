@@ -57,9 +57,18 @@ class User extends Authenticatable
     /**
      * Get the competiciones for the user.
      */
-    public function competiciones()
+    public function participaciones()
     {
         return $this->belongsToMany(Competicion::class, 'competiciones_has_users', 'user_id', 'competicion_id');
+    }
+
+    /**
+     * Get the inscripciones for the user.
+     */
+
+    public function competiciones()
+    {
+        return $this->hasMany(Competicion::class);
     }
 
     /**

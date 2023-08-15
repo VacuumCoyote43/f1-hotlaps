@@ -104,12 +104,6 @@ body {
     --bs-modal-width: 90%;
 }
 
-@media (max-width: 900px) {
-    .icono-app{
-        display: none;
-    }
-}
-
 .icon-tabler{
     width: inherit !important;
     height: inherit !important;
@@ -118,3 +112,44 @@ body {
 a{
     text-decoration: none;
 }
+
+.paginador{
+    .active{
+        .page-link{
+            color: #b1b1b1;
+            background-color: #ff4500;
+            border-color: #1a1a1a;
+        }
+    }
+
+    .page-link{
+        color: #b1b1b1;
+        background-color: #1a1a1a;
+        border-color: #1a1a1a;
+
+
+
+        &:hover{
+            color: #b1b1b1;
+            background-color: #1a1a1a;
+            border-color: #1a1a1a;
+        }
+    }
+}
+
+.btn-acciones{
+    display: flex;
+    justify-content: space-around;
+}
+
+@media (max-width: 900px) {
+    .icono-app{
+        display: none;
+    }
+
+    .btn-acciones{
+        flex-direction: column;
+    }
+}
+
+

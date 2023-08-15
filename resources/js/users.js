@@ -85,4 +85,8 @@ $(document).ready(function() {
         });
     });
 
+    $('#heading-search').on('click', function() {
+        // Toggle del contenido colapsable con slideToggle
+        $('#collapse-content').slideToggle();
+    });
 });

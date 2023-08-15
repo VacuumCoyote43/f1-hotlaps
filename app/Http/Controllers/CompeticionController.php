@@ -14,9 +14,40 @@ class CompeticionController extends Controller
 {
 
     //index
-    public function index()
+    public function index(Request $request)
     {
-        $competiciones = Competicion::all();
+        // coger los datos nombre y user.name para meterlos en la consulta
+
+
+        $competiciones = Competicion::with('users');
+
+        if(!empty($request->input('nombre'))){
+            $nombre = $request->input('nombre');
+            $competiciones = $competiciones->where('nombre', 'like', '%'.$nombre.'%');
+        }else{
+            $nombre = '';
+        }
+
+        if(!empty($request->input('user.name'))){
+            $user_name = $request->input('user.name');
+            $competiciones = $competiciones->whereHas('users', function ($query) use ($user_name) {
+                $query->where('name', 'like', '%'.$user_name.'%');
+            });
+        }else{
+            $user_name = '';
+        }
+
+
+        if($request->tipo == 1){
+            $user = auth()->user();
+            $competiciones = $competiciones->where('user_id', $user->id)->paginate(10)->appends(['tipo' => 1]);
+        }else{
+            $user = auth()->user();
+            $competiciones = $competiciones->whereHas('users', function ($query) use ($user) {
+                $query->where('user_id', $user->id);
+            })->paginate(10)->appends(['tipo' => 0]);
+        }
+
         return view('competiciones.index', compact('competiciones'));
     }
 

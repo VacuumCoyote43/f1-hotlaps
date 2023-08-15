@@ -60,7 +60,7 @@ class CompeticionFactory extends Factory
         $puntos = json_encode($puntos);
 
         return [
-            'nombre' => $this->faker->unique()->randomElement($nombres),
+            'nombre' => $this->faker->randomElement($nombres),
             'publica' => $this->faker->boolean(),
             'user_id' => 1,
             'tandas' => $this->faker->numberBetween(1, 10),

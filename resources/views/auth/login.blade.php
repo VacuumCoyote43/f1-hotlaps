@@ -3,10 +3,12 @@
 
 @section('content')
 
-<video autoplay loop id="video-background">
-    <source src="{{asset('video/f1_bg.mp4')}}" type="video/mp4">
-    Tu navegador no soporta la reproducción de video.
-</video>
+@if(!$isMobile)
+    <video autoplay loop id="video-background">
+        <source src="{{asset('video/f1_bg.mp4')}}" type="video/mp4">
+        Tu navegador no soporta la reproducción de video.
+    </video>
+@endif
 {{-- login.css is in resources --}}
 <div class="icon-img">
     <img src="{{asset('img/logo.png')}}" alt="">
