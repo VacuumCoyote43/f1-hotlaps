@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-road" width="2.5rem" height="2.5rem" viewBox="0 0 24 24" stroke-width="1.5" stroke="{{$color}}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-road" width="{{isset($width) ? $width : 44}}" height="{{isset($height) ? $height : 44}}" viewBox="0 0 24 24" stroke-width="1.5" stroke="{{$color}}" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
     <path d="M4 19l4 -14" />
     <path d="M16 5l4 14" />

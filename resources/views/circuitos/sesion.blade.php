@@ -40,7 +40,7 @@
                     </div>
                     <div class="col-12">
                         <button class="btn btn-success btn-sm ms-1 mt-2 ver-resultados" data-circuito="{{$circuito->id}}" data-competicion="{{$circuito->competicion_id}}" type="button">
-                            Ver tiempos @include('icons.results', ['color' => '#ffffff', 'width' => '20', 'height' => '20'])
+                            Ver tiempos @include('icons.results', ['color' => '#ffffff', 'width' => '44', 'height' => '44'])
                         </button>
                     </div>
                     <hr>
