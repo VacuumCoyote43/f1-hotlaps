@@ -310,10 +310,19 @@ html {
 
 
 .f1-podium--top-positions{
-    max-width: 86rem;
+    max-width: 70rem;
     align-items: center;
-    margin: 14rem auto 2rem;
+    margin: 10rem auto 2rem;
 }
+
+@media (max-width: 1200px) {
+    .f1-podium--top-positions{
+        max-width: 55rem;
+        align-items: center;
+        margin: 4rem auto 2rem;
+    }
+}
+
 
 //cuando sean pantallas moviles se oculta la imagen del piloto
 @media (max-width: 900px) {
@@ -346,5 +355,12 @@ html {
     .f1-podium--top-positions{
         margin: 5rem auto 2rem;
     }
+
+    .f1-podium--top-positions{
+        max-width: 20rem;
+        align-items: center;
+        margin: 4rem auto 2rem;
+    }
+
 }
 

@@ -1,5 +1,5 @@
 <div class="leaderboard">
-    <div class="f1-podium--top-positions" style="width:70%; @if(!isset($resultados[0])) display:none; @endif">
+    <div class="f1-podium--top-positions" style="@if(!isset($resultados[0])) display:none; @endif">
         <a class="f1-podium--position pos--2 d-none d-md-inline-block">
             <div class="driver-rank f1-bg--white">
                 <i class="icon icon-slash-2 {{@$resultados[1]->team}}-color"></i>

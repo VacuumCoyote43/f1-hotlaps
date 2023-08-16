@@ -1,5 +1,6 @@
 .circuit-map{
-    width: 40rem;
+    max-width: 40rem;
+    min-width: 26rem;
 
     img{
         width: 100%;
@@ -70,15 +71,45 @@
 
 //media 900px
 
+@media(max-width: 1200px){
+    .info-circuito{
+        min-width: 20rem;
+        width: inherit;
+
+        .nombre{
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .pais{
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .winner{
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .best-lap{
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+
 @media (max-width: 900px) {
     .circuit-map{
-        width: 100%;
+        min-width: 20rem;
     }
 
     .info-circuito{
-        width: 100%;
+        min-width: 20rem;
+        width: inherit;
         flex-direction: column;
-        margin: 1rem;
+        margin: 1rem 0rem;
 
         .info{
             width: 100%;

@@ -2,7 +2,7 @@
     <table>
     @foreach ($competicion->circuitos as $circuito)
 
-        <tr class="content-circuit mb-2 px-3">
+        <tr class="content-circuit mb-2 p-3">
             <td class="align-items-center circuit-map">
                 <img src="/storage/circuitos/{{$circuito->mapa}}" alt="">
             </td>
