@@ -24,6 +24,12 @@
                         Competiciones
                     </a>
                 </li>
+                <li>
+                    <a href="{{route('circuitos.index')}}" class="nav-link d-flex flex-column align-items-center">
+                        @include('icons.road', ['color' => '#ff4500', 'width' => '44', 'height' => '44'])
+                        Circuitos
+                    </a>
+                </li>
                 @if($user_admin->es_admin)
                     <li>
                         <a href="{{route('users.listado')}}" class="nav-link d-flex flex-column align-items-center">

@@ -23,13 +23,30 @@ class UserController extends Controller
     //update
     public function update(Request $request, $id = null)
     {
-        if(is_null($id)){
-            $user = auth()->user();
-        }else{
-            $user = User::find($id);
+
+        DB::beginTransaction();
+        try {
+            $request->validate([
+                'name' => 'required|unique:users,name,'.$id,
+                'email' => 'required|unique:users,email,'.$id,
+                'dorsal' => 'required|unique:users,dorsal,'.$id,
+                'piloto_id' => 'required',
+            ]);
+
+            if(is_null($id)){
+                $user = auth()->user();
+            }else{
+                $user = User::find($id);
+            }
+
+            $user->update($request->all());
+            DB::commit();
+
+            return response()->json(['mensaje' => 'El usuario ha sido modificado correctamente'], 200);
+        } catch (\Exception $e) {
+            DB::rollback();
+            return response()->json($e->getMessage(), 500);
         }
-        $user->update($request->all());
-        return response()->json($user, 200);
     }
 
     //create
@@ -45,7 +62,7 @@ class UserController extends Controller
     {
         DB::beginTransaction();
         try {
-            $validate = $request->validate([
+            $request->validate([
                 'name' => 'required|unique:users',
                 'email' => 'required|unique:users',
                 'password' => 'required',
@@ -61,14 +78,11 @@ class UserController extends Controller
 
             $user = User::create($request->all());
             DB::commit();
-            
+            return response()->json(['mensaje' => 'Usuario creado correctamente'], 200);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json($e->getMessage(), 500);
         }
-
-        $user = User::create($request->all());
-        return response()->json($user, 200);
     }
 
     //listado

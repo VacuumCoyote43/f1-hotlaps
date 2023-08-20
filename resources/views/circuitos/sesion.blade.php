@@ -11,7 +11,7 @@
         <div class="card-body">
             <div class="d-flex justify-content-center">
                 <div class="text-center">
-                    <h1>{{$circuito->competicion->nombre}} - Ronda {{$circuito->id}}</h1>
+                    <h1>{{$circuito->competicion[0]->nombre}} - Ronda {{$circuito->id}}</h1>
                     <h1>{{$circuito->nombre}}</h1>
                 </div>
             </div>
@@ -20,8 +20,8 @@
                     <div class="index-sesion">
                         <div class="libres">
                             <h3 class="titulo">Libres</h3>
-                            @for($i = 1 ; $i <= $circuito->competicion->intentos_libres ; $i++)
-                                <a class="btn btn-warning btn-sm my-auto mb-1 btn-tab {{!$son_libres ? 'disabled' : ''}}" data-content="libres-{{$i}}" data-tanda="{{$son_libres}}" data-es_libre="true" data-circuito="{{$circuito->id}}">
+                            @for($i = 1 ; $i <= $circuito->competicion[0]->intentos_libres ; $i++)
+                                <a class="btn btn-warning btn-sm my-auto mb-1 btn-tab {{!$son_libres ? 'disabled' : ''}}" data-content="libres-{{$i}}" data-tanda="{{$son_libres}}" data-es_libre="true" data-circuito="{{$circuito->id}}" data-competicion="{{$circuito->competicion[0]->id}}" >
                                     @include('icons.arrow-right', ['color' => '#000000'])
                                     L {{$i}}
                                 </a>
@@ -29,9 +29,8 @@
                         </div>
                         <div class="tandas {{$son_libres ? 'd-none' : ''}}">
                             <h3 class="titulo">Tandas</h3>
-                            @for($i = 1 ; $i <= $circuito->competicion->tandas ; $i++)
-
-                                <a class="btn btn-success btn-sm my-auto mb-1 btn-tab ms-1 {{($son_libres || ((isset($tanda_actual->tanda) ? $tanda_actual->tanda+1 : 1) && $tanda_actual) != $i) ? 'disabled' : ''}}" data-content="tanda-{{$i}}" data-es_libre="false" data-circuito="{{$circuito->id}}" data-tanda="{{isset($tanda_actual->tanda) ? $tanda_actual->tanda+1 : 1}}">
+                            @for($i = 1 ; $i <= $circuito->competicion[0]->tandas ; $i++)
+                                <a class="btn btn-success btn-sm my-auto mb-1 btn-tab ms-1 {{($son_libres || ((isset($tanda_actual->tanda) ? $tanda_actual->tanda+1 : 1)) != $i) ? 'disabled' : ''}}" data-content="tanda-{{$i}}" data-es_libre="false" data-competicion="{{$circuito->competicion[0]->id}}"  data-circuito="{{$circuito->id}}" data-tanda="{{isset($tanda_actual->tanda) ? $tanda_actual->tanda+1 : 1}}">
                                     @include('icons.arrow-right', ['color' => '#ffff'])
                                     T {{$i}}
                                 </a>
@@ -39,7 +38,7 @@
                         </div>
                     </div>
                     <div class="col-12">
-                        <button class="btn btn-success btn-sm ms-1 mt-2 ver-resultados" data-circuito="{{$circuito->id}}" data-competicion="{{$circuito->competicion_id}}" type="button">
+                        <button class="btn btn-success btn-sm ms-1 mt-2 ver-resultados" data-circuito="{{$circuito->id}}" data-competicion="{{$circuito->competicion[0]->id}}" type="button">
                             Ver tiempos @include('icons.results', ['color' => '#ffffff', 'width' => '44', 'height' => '44'])
                         </button>
                     </div>
@@ -64,10 +63,10 @@
                             <button class="btn btn-success btn-sm {{!$tanda_actual && !$son_libres ? 'd-none' : ''}}" type="button" id="add_time">
                                 Añadir registro
                             </button>
-                            <button class="btn btn-danger ms-2 btn-sm {{!$tanda_actual && !$son_libres ? 'd-none' : ''}}" type="button" id="end_sesion" data-tanda="{{isset($tanda_actual->tanda) ? $tanda_actual->tanda+1 : 1}}" data-es_libre="{{$son_libres}}" data-circuito="{{$circuito->id}}">
+                            <button class="btn btn-danger ms-2 btn-sm {{!$tanda_actual && !$son_libres ? 'd-none' : ''}}" type="button" id="end_sesion" data-competicion="{{$circuito->competicion[0]->id}}" data-tanda="{{isset($tanda_actual->tanda) ? $tanda_actual->tanda+1 : 1}}" data-es_libre="{{$son_libres}}" data-circuito="{{$circuito->id}}">
                                 Finalizar sesión
                             </button>
-                            <button class="btn btn-info ms-2 btn-sm {{!$tanda_actual && !$son_libres ? '' : 'd-none'}}" type="button" id="save_sesion" data-tanda="{{$son_libres}}" data-es_libre="true" data-circuito="{{$circuito->id}}">
+                            <button class="btn btn-info ms-2 btn-sm {{!$tanda_actual && !$son_libres ? '' : 'd-none'}}" type="button" id="save_sesion" data-competicion="{{$circuito->competicion[0]->id}}" data-tanda="{{$son_libres}}" data-es_libre="true" data-circuito="{{$circuito->id}}">
                                 Guardar resultados
                             </button>
 
@@ -93,7 +92,7 @@
             </div>
         </div>
     </div>
-    @include('circuitos.modal_registro', ['circuito_id' => $circuito->id, 'competicion_id' => $circuito->competicion_id, 'users' => $circuito->competicion->users, 'tanda' => !$tanda_actual ? -1 : $tanda_actual['tanda']+1 , 'es_libre' => !$son_libres ? 0 : $son_libres])
+    @include('circuitos.modal_registro', ['circuito_id' => $circuito->id, 'competicion_id' => $circuito->competicion[0]->id, 'users' => $circuito->competicion[0]->users, 'tanda' => !$tanda_actual ? -1 : $tanda_actual['tanda']+1 , 'es_libre' => !$son_libres ? 0 : $son_libres])
     @include('competiciones.modal_result')
 @endsection
 

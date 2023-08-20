@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Circuito;
 use App\Models\Competicion;
 use App\Models\User;
 use App\Models\Vuelta;
@@ -46,9 +47,12 @@ class CompeticionController extends Controller
             $competiciones = $competiciones->whereHas('users', function ($query) use ($user) {
                 $query->where('user_id', $user->id);
             })->paginate(10)->appends(['tipo' => 0]);
+        }else if($request->tipo == 3){
+            $competiciones = $competiciones->where('publica', 1)->paginate(10)->appends(['tipo' => 3]);
         }else{
             $competiciones = $competiciones->paginate(10)->appends(['tipo' => 2]);
         }
+
         return view('competiciones.index', compact('competiciones'));
     }
 
@@ -65,7 +69,12 @@ class CompeticionController extends Controller
             }]);
         }])->find($competicion_id);
 
-        return view('competiciones.edit', compact('competicion'));
+        //obtener los circuitos que no estan en la competicion
+        $circuitos = Circuito::whereDoesntHave('competicion', function ($query) use ($competicion_id) {
+            $query->where('competicion_id', $competicion_id);
+        })->get();
+
+        return view('competiciones.edit', compact('competicion', 'circuitos'));
     }
 
     //update
@@ -158,4 +167,17 @@ class CompeticionController extends Controller
         return $view;
     }
 
+
+    //add_circuito
+    public function add_circuito(Request $request)
+    {
+        $competicion_id = $request->input('competicion');
+        $circuito_id = $request->input('circuito');
+
+        $competicion = Competicion::find($competicion_id);
+
+        $competicion->circuitos()->attach($circuito_id);
+
+        return response()->json(['success' => 'Circuito añadido correctamente']);
+    }
 }

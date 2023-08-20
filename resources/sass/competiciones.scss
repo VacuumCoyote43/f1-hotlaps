@@ -17,6 +17,10 @@
     font-size: medium;
 }
 
+.select-circuitos{
+    max-width: 16rem;
+}
+
 .display-info{
     display: flex;
     justify-content: space-between;
@@ -65,6 +69,12 @@
     //red
     background-color: #727272 !important;
     color: #750000 !important;
+}
+
+.dsq{
+    //red
+    background-color: #000000 !important;
+    color: #ffffff !important;
 }
 
 .btn-competicion{

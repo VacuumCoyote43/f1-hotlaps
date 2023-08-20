@@ -19,7 +19,9 @@ class CircuitoController extends Controller
         DB::beginTransaction();
         try {
             $request->validate([
-                        'mapa' => 'required|file|mimes:jpeg,png,jpg,gif,avif|max:2048', // Ajusta las reglas de validación según tus necesidades
+                'mapa' => 'required|file|mimes:jpeg,png,jpg,gif,avif|max:2048', // Ajusta las reglas de validación según tus necesidades
+                'nombre' => 'required|unique:circuitos,nombre',
+                'pais' => 'required',
             ]);
 
             $circuito = new Circuito();
@@ -27,45 +29,51 @@ class CircuitoController extends Controller
             if ($request->file('mapa')->isValid()) {
                 $originalName = $request->file('mapa')->getClientOriginalName();
                 $path = $request->file('mapa')->storeAs('public/circuitos', $originalName); // Almacenar el archivo con el nombre original
-                // $path = $request->file('mapa')->store('public/circuitos'); // Almacenar el archivo en la carpeta "storage/app/uploads"
                 $circuito->mapa = $originalName;
             }
             $circuito->nombre = $request->nombre;
             $circuito->pais = $request->pais;
-            $circuito->competicion_id = $request->competicion_id;
             $circuito->save();
 
+            if(!is_null($request->competicion_id)){
+                $competicion = Competicion::find($request->competicion_id);
+                $competicion->circuitos()->attach($circuito->id);
+            }
+
+
             DB::commit();
-            return response()->json(['success' => 'Circuito creado correctamente']);
+            return response()->json(['success' => 'Circuito creado correctamente'], 200);
 
         } catch (\Exception $e) {
             DB::rollback();
-            return response()->json(['error' => 'Error al crear el circuito']);
+            return response()->json(['error' => 'Error al crear el circuito'], 400);
         }
 
     }
 
     //sesion
-    public function sesion(Request $request, $id)
+    public function sesion(Request $request, $circuito_id, $competicion_id)
     {
-        $circuito = Circuito::with(['competicion' => function ($query) {
-            $query->with(['users' => function ($query) {
-                $query->with('piloto');
+        //de la relacion competiciones_has_circuitos coger el circuito con solo la competicion que le pasamos
+        $circuito = Circuito::with(['competicion' => function($query) use ($competicion_id){
+            $query->where('competicion_id', $competicion_id)
+            ->with(['users' => function ($query) {
+                    $query->with('piloto');
             }]);
-        }])->with('vueltas')->find($id);
-
-        $son_libres = CircuitoTanda::where('circuito_id', $id)->where('es_libre',1)->first();
+        }])->with('vueltas')->find($circuito_id);
 
 
-        if(!is_null($son_libres) && $son_libres->tanda == $circuito->competicion->intentos_libres){
+        $son_libres = CircuitoTanda::where('circuito_id', $circuito_id)->where('es_libre',1)->first();
+
+        if(!is_null($son_libres) && $son_libres->tanda == $circuito->competicion[0]->intentos_libres){
             $son_libres = false;
         }else{
             $son_libres= 1;
         }
 
-        $tanda_actual = CircuitoTanda::where('circuito_id', $id)->where('es_libre', 0)->orderBy('tanda', 'desc')->first();
+        $tanda_actual = CircuitoTanda::where('circuito_id', $circuito_id)->where('es_libre', 0)->orderBy('tanda', 'desc')->first();
 
-        if(!is_null($tanda_actual) && $tanda_actual->tanda == $circuito->competicion->tandas){
+        if(!is_null($tanda_actual) && $tanda_actual->tanda == $circuito->competicion[0]->tandas){
             $tanda_actual = false;
         }elseif(is_null($tanda_actual)){
             $tanda_actual['tanda']= 0;
@@ -92,7 +100,7 @@ class CircuitoController extends Controller
                 'es_libre' => 'required',
             ]);
 
-            $competicion = Circuito::find($circuito_id)->competicion;
+            $competicion = Competicion::find($request->competicion_id);
             if(!$request->es_libre){
                 if($competicion->tandas <= $request->tanda){
                     DB::rollback();
@@ -117,7 +125,7 @@ class CircuitoController extends Controller
             $vueltas = Vuelta::where('user_id', $request->user_id)->where('competicion_id', $request->competicion_id)->where('circuito_id', $circuito_id)->where('tanda', $request->tanda)->where('es_libre', $request->es_libre ? 1 : 0)->count();
 
             $vuelta = new Vuelta();
-            $vuelta->tiempo =$request->dnf ? 'DNF' : $request->tiempo;
+            $vuelta->tiempo =$request->dnf ? '99:99:998' : $request->tiempo;
             $vuelta->user_id = $request->user_id;
             $vuelta->competicion_id = $request->competicion_id;
             $vuelta->circuito_id = $circuito_id;
@@ -138,16 +146,17 @@ class CircuitoController extends Controller
 
     }
 
-    public function get_leaderboard(Request $request, $circuito_id, $tanda, $es_libre)
+    public function get_leaderboard(Request $request, $circuito_id, $competicion_id, $tanda, $es_libre)
     {
         $vueltas = Vuelta::where('circuito_id', $circuito_id)
+        ->where('competicion_id', $competicion_id)
         ->with(['user' => function ($query) {
             $query->with('piloto');
         }])
         ->where('tanda', $tanda)
         ->where('es_libre', $es_libre == 'true' ? 1 : 0)->orderBy('tiempo','asc')->get();
 
-        $competicion = Circuito::find($circuito_id)->competicion;
+        $competicion = Competicion::with('users')->where('id',$competicion_id)->first();
 
         //map
         $resultados = [];
@@ -174,11 +183,10 @@ class CircuitoController extends Controller
         return response()->json(['html'=>$view, 'fastter_lap' => $fastter_lap]);
     }
 
-    public function end_sesion(Request $request, $circuito_id)
+    public function end_sesion(Request $request, $circuito_id, $competicion_id)
     {
         DB::beginTransaction();
         try{
-            $competicion_id = Circuito::find($circuito_id)->competicion->id;
             $competicion = Competicion::find($competicion_id);
             $participantes = $competicion->users;
 
@@ -195,6 +203,7 @@ class CircuitoController extends Controller
             return response()->json(['success' => 'Tanda finalizada correctamente'], 200);
         }catch (\Exception $e) {
             DB::rollback();
+            dd($e);
             return response()->json(['error' => 'Error al finalizar la tanda'], 500);
         }
     }
@@ -263,5 +272,12 @@ class CircuitoController extends Controller
             }
 
         }
+    }
+
+    //index
+    public function index()
+    {
+        $circuitos = Circuito::paginate(10);
+        return view('circuitos.index', compact('circuitos'));
     }
 }

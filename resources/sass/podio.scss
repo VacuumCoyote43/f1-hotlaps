@@ -302,6 +302,12 @@ html {
     color: #ffffff !important;
 }
 
+.dsq{
+    //red
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
 .of{
     //red
     background-color: #727272 !important;
@@ -331,9 +337,9 @@ html {
         &-text{
             position: relative;
             bottom: 0rem;
-            // width: 15rem;
+            width: 15rem;
             flex-direction: column;
-            // position: absolute;
+            position: absolute;
 
             .team{
                 font-size: 0.8rem !important;

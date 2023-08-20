@@ -10,7 +10,7 @@
             <form id="form-circuito">
                 @csrf
                 <div class="row">
-                    <input type="hidden" name="competicion_id" value="{{$competicion_id}}">
+                    <input type="hidden" name="competicion_id" value="{{@$competicion_id}}">
                     <div class="col-lg-4 col-md-8 col-12 mb-3">
                         <div class="form-group">
                             <label for="nombre">Nombre del circuito</label>

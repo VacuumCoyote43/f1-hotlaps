@@ -9,7 +9,7 @@ class Competicion extends Model
 {
     use HasFactory;
     protected $table = 'competiciones';
-    protected $fillable = ['nombre', 'publica', 'user_id', 'tandas', 'intentos', 'intentos_libres', 'puntos', 'participantes'];
+    protected $fillable = ['id','nombre', 'publica', 'user_id', 'tandas', 'intentos', 'intentos_libres', 'puntos', 'participantes'];
 
     public function user()
     {
@@ -28,6 +28,7 @@ class Competicion extends Model
 
     public function circuitos()
     {
-        return $this->hasMany(Circuito::class);
+        return $this->belongsToMany(Circuito::class, 'competiciones_has_circuitos', 'competicion_id', 'circuito_id')
+        ->withTimestamps();
     }
 }

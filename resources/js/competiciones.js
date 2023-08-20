@@ -91,6 +91,35 @@ $(document).ready(function () {
             }
         });
     });
+
+    $('#add_circuito_exitente').click(function () {
+        $('.select-circuitos').removeClass('d-none');
+    });
+
+    $('.btn_add_circuito').click(function () {
+        let circuito = $('#circuitos_select').val();
+        let competicion = $('#id_competicion').val();
+
+        $.ajax({
+            url: '/competiciones/add_circuito',
+            type: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            data:{
+                'circuito': circuito,
+                'competicion': competicion
+            },
+            success: function(response){
+                toastr.success('Circuito añadido correctamente');
+                $('.select-circuitos').addClass('d-none');
+                window.location.reload();
+            },
+            error: function(response){
+                console.log(response);
+            }
+        });
+    });
 });
 
 

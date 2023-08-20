@@ -8,13 +8,15 @@ $(document).ready(function () {
         let circuito = $(this).data('circuito');
         let tanda = $(this).data('tanda');
         let es_libre = $(this).data('es_libre');
+        let competicion_id = $(this).data('competicion');
 
-        cargarLeaderBoard(circuito,tanda,es_libre);
+        cargarLeaderBoard(circuito,tanda,es_libre,competicion_id);
     });
 
     $('#save_registro').click(function () {
         let data = $('#form-registro').serializeArray();
         let circuito = $(this).data('circuito');
+        let competicion_id = $('#comp_id').val();
         console.log(data);
         $.ajax({
             url: '/circuitos/'+circuito+'/registro',
@@ -23,7 +25,7 @@ $(document).ready(function () {
             success: function (response) {
                 toastr.success('Registro añadido correctamente');
                 $('#modal_registro').modal('hide');
-                cargarLeaderBoard(circuito,response.tanda,response.es_libre ? true : false);
+                cargarLeaderBoard(circuito,response.tanda,response.es_libre ? true : false, competicion_id);
                 $('#form-registro')[0].reset();
             },
             error: function (response) {
@@ -36,9 +38,9 @@ $(document).ready(function () {
         let circuito = $(this).data('circuito');
         let tanda = $(this).data('tanda');
         let es_libre = $(this).data('es_libre');
-
+        let competicion_id = $(this).data('competicion');
         $.ajax({
-            url: '/circuitos/end_sesion/'+circuito,
+            url: '/circuitos/end_sesion/'+circuito+'/'+competicion_id,
             type: 'POST',
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -81,9 +83,9 @@ $(document).ready(function () {
 });
 
 
-function cargarLeaderBoard(circuito,tanda,es_libre){
+function cargarLeaderBoard(circuito,tanda,es_libre,competicion_id){
     $.ajax({
-        url: '/circuitos/leaderboard/'+circuito+'/'+tanda+'/'+es_libre,
+        url: '/circuitos/leaderboard/'+circuito+'/'+competicion_id+'/'+tanda+'/'+es_libre,
         type: 'GET',
         success: function (response) {
             if(response.fastter_lap != null){

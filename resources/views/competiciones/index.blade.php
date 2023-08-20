@@ -15,9 +15,11 @@
         <div>
             <a class="btn btn-warning" href="{{route('competiciones.index', ['tipo' => 0])}}">Inscrito</a>
             <a class="btn btn-success ms-2" href="{{route('competiciones.index', ['tipo' => 1])}}">Propias</a>
+            <a class="btn btn-success ms-2" href="{{route('competiciones.index', ['tipo' => 3])}}">Públicas</a>
             @if($user_admin->es_admin)
             <a class="btn btn-danger ms-2" href="{{route('competiciones.index', ['tipo' => 2])}}">Todas</a>
             @endif
+
         </div>
         <a class="btn btn-primary ms-2" href="{{route('competiciones.create')}}">Crear</a>
     </div>

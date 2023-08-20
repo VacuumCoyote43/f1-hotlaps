@@ -73,9 +73,11 @@ $(document).ready(function() {
             data: datos,
             success: function(response) {
                 //mostrar un mensaje de exito
-                toastr.success('Usuario modificado correctamente', 'Exito!');
+                toastr.success(response.mensaje, 'Exito!');
                 //recargar la tabla
                 $('.loading-overlay').fadeOut();
+
+                window.location.href = '/user/listado';
             },
             error: function(error) {
                 console.log(error);

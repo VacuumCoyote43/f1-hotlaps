@@ -54,7 +54,7 @@
                                         @endif
                                     @endif
 
-                                    <span id="{{$target}}" class="lap my-1 w-100 text-center {{$vuelta->dnf ? 'dnf' : ''}} {{$vuelta->offtrack ? 'of' : ''}}">{{$vuelta->tiempo}}</span>
+                                    <span id="{{$target}}" class="lap my-1 w-100 text-center {{$vuelta->tiempo == '99:99:999' ? 'dsq' : ''}}{{$vuelta->dnf ? 'dnf' : ''}} {{$vuelta->offtrack ? 'of' : ''}}">{{$vuelta->dnf ? 'DNF' : ($vuelta->tiempo == '99:99:999' ? 'DSQ' : $vuelta->tiempo)}}</span>
                                 @endforeach
                             </td>
                         </tr>
@@ -72,7 +72,7 @@
                                     <span class="driver-surname">{{$resultado->user->name}}</span>
                                 </td>
                                 <td>
-                                    <span class="lap {{$resultado->dnf ? 'dnf' : ''}} {{$resultado->offtrack ? 'of' : ''}}">{{$resultado->tiempo}}</span>
+                                    <span class="lap {{$resultado->tiempo == '99:99:999' ? 'dsq' : ''}}{{$resultado->dnf ? 'dnf' : ''}} {{$resultado->offtrack ? 'of' : ''}}">{{$resultado->dnf ? 'DNF' : ($resultado->tiempo == '99:99:999' ? 'DSQ' : $resultado->tiempo)}}</span>
                                 </td>
                             </tr>
                         @endforeach
@@ -114,6 +114,7 @@
     <div class="d-flex justify-content-center w-100 d-none leyenda" id="leyenda">
         <div class="leyenda d-flex flex-column text-center">
             <span class="mb-1 lap dnf">DNF</span>
+            <span class="mb-1 lap dsq">No participa</span>
             <span class="mb-1 lap of">Límites de pista</span>
             <span class="mb-1 lap">Tiempo anterior</span>
             <span class="mb-1 lap ab_fastter">Vuelta Rápida de sesión</span>

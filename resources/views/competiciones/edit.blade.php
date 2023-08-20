@@ -78,8 +78,26 @@
                     <button type="button" class="btn btn-sm "  data-bs-toggle="tooltip" data-bs-placement="top" title="Añadir circuito" id="add_circuito">
                         @include('icons.circle-plus', ['color' => '#00b341'])
                     </button>
+                    <button type="button" class="btn btn-sm @if(empty($circuitos)) d-none @endif"  data-bs-toggle="tooltip" data-bs-placement="top" title="Añadir circuito" id="add_circuito_exitente">
+                        @include('icons.circle-plus', ['color' => '#00abfb'])
+                    </button>
                 </div>
-                @include('competiciones.circuitos', ['circuitos' => $competicion->circuitos])
+                <div class="my-2 mb-3 select-circuitos d-none">
+                    <div class="">
+                        <label for="circuitos">Circuitos disponibles</label>
+                        <select class="form-select" id="circuitos_select">
+                            <option selected>Selecciona un circuito</option>
+                            @foreach ($circuitos as $circuito)
+                                <option value="{{$circuito->id}}">{{$circuito->nombre}}</option>
+                            @endforeach
+                        </select>
+                        <input type="hidden" id="id_competicion" value="{{$competicion->id}}">
+                    </div>
+                    <div class="mt-2">
+                        <button type="button" class="btn btn-success btn_add_circuito">Añadir circuito</button>
+                    </div>
+                </div>
+                @include('competiciones.circuitos', ['circuitos' => $competicion->circuitos, 'competicion' => $competicion])
             </div>
         </form>
     </div>

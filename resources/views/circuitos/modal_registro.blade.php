@@ -10,7 +10,7 @@
             <form id="form-registro">
                 @csrf
                 <div class="row">
-                    <input type="hidden" name="competicion_id" value="{{$competicion_id}}">
+                    <input type="hidden" name="competicion_id" value="{{$competicion_id}}" id="comp_id">
                     <input type="hidden" name="circuito_id" value="{{$circuito_id}}">
                     <input type="hidden" name="tanda" value="{{$tanda}}">
                     <input type="hidden" name="es_libre" value="{{$es_libre}}">

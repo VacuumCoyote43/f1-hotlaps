@@ -11,11 +11,11 @@ class Circuito extends Model
 
     protected $table = 'circuitos';
 
-    protected $fillable = ['nombre', 'mapa', 'pais', 'competicion_id'];
+    protected $fillable = ['nombre', 'mapa', 'pais'];
 
     public function competicion()
     {
-        return $this->belongsTo(Competicion::class);
+        return  $this->belongsToMany(Competicion::class, 'competiciones_has_circuitos', 'circuito_id', 'competicion_id')->withTimestamps();
     }
 
     public function resultados()

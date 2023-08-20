@@ -56,18 +56,19 @@ Route::group( [], function () {
         Route::get('/create', [CompeticionController::class , 'create_view'])->name('competiciones.create_view');
         Route::post('/store', [CompeticionController::class , 'create'])->name('competiciones.create');
         Route::get('/resultados/{circuito_id}/{competicion_id}', [CompeticionController::class , 'ver_resultados'])->name('competiciones.resultados');
+        Route::post('/add_circuito', [CompeticionController::class , 'add_circuito'])->name('competiciones.add_circuito');
     });
 
 
     //circuitos
     Route::prefix('circuitos')->group(function(){
-        // Route::get('/', 'CircuitoController@index')->name('circuitos.index');
+        Route::get('/', [CircuitoController::class , 'index'])->name('circuitos.index');
         // Route::get('/create', 'CircuitoController@create')->name('circuitos.create');
         Route::post('/store', [CircuitoController::class , 'store'])->name('circuitos.store');
-        Route::get('/sesion/{id}', [CircuitoController::class , 'sesion'])->name('circuitos.sesion');
+        Route::get('/sesion/{cicuito_id}/{competicion_id}', [CircuitoController::class , 'sesion'])->name('circuitos.sesion');
         Route::post('/{id}/registro', [CircuitoController::class , 'save_registro'])->name('circuitos.save_registro');
-        Route::get('/leaderboard/{circuito_id}/{tanda}/{es_libre}', [CircuitoController::class , 'get_leaderboard'])->name('circuitos.get_leaderboard');
-        Route::post('/end_sesion/{circuito_id}', [CircuitoController::class , 'end_sesion'])->name('circuitos.end_sesion');
+        Route::get('/leaderboard/{circuito_id}/{competicion_id}/{tanda}/{es_libre}', [CircuitoController::class , 'get_leaderboard'])->name('circuitos.get_leaderboard');
+        Route::post('/end_sesion/{circuito_id}/{competicion_id}', [CircuitoController::class , 'end_sesion'])->name('circuitos.end_sesion');
         Route::post('/save_sesion/{circuito_id}', [CircuitoController::class , 'save_sesion'])->name('circuitos.save_sesion');
         // Route::get('/edit/{id}', 'CircuitoController@edit')->name('circuitos.edit');
         // Route::post('/update', 'CircuitoController@update')->name('circuitos.update');
