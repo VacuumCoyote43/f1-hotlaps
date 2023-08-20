@@ -58,9 +58,17 @@ $(document).ready(function() {
     $('#save').click(function() {
         let datos = $('.form-user').serializeArray();
         datos.push({ name: 'piloto_id', value:$('#foto').find(":selected").data("id") });
+
+        let url ='';
+
+        if(typeof $('#password') == undefined){
+            url = '/user/update';
+        }else{
+            url = '/user/store';
+        }
         $('.loading-overlay').fadeIn();
         $.ajax({
-            url: '/user/update',
+            url: url,
             type: 'POST',
             data: datos,
             success: function(response) {
@@ -72,11 +80,7 @@ $(document).ready(function() {
             error: function(error) {
                 console.log(error);
                 //mostrar un mensaje de error
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Oops...',
-                    text: 'Algo salió mal!'
-                });
+                toastr.error(error.responseJSON, 'Error!');
                 $('.loading-overlay').fadeOut();
             },
             finally: function() {

@@ -4,6 +4,22 @@ $(document).ready(function () {
         generarListadoPuntos(participantes);
     });
 
+    $('.participante-input').change(function () {
+        let index = $(this).data('index');
+        let value = $(this).val();
+
+        let continuar = true;
+        while(continuar){
+            index++;
+            let input = $('#participante-'+index);
+            if(input.length > 0){
+                input.val(value);
+            }else{
+                continuar = false;
+            }
+        }
+    });
+
     $('#save').click(function () {
         let data = $('#form-competicion').serializeArray();
 
@@ -85,13 +101,29 @@ function generarListadoPuntos(total){
         html += htmlPt(i);
     }
     $('#listado-puntos').html(html);
+
+    $('.participante-input').change(function () {
+        let index = $(this).data('index');
+        let value = $(this).val();
+
+        let continuar = true;
+        while(continuar){
+            index++;
+            let input = $('#participante-'+index);
+            if(input.length > 0){
+                input.val(value);
+            }else{
+                continuar = false;
+            }
+        }
+    });
 }
 
 function htmlPt(puesto) {
     let html =`
-        <div class="d-flex p-1 participante list-item p-2">
+        <div class="col-lg-2 col-md-3 col-sm-4 col-12 d-flex p-1 participante list-item p-2">
             <label for="participante-${puesto}">${puesto < 10 ? '0'+puesto : puesto}º</label>
-            <input id="participante-${puesto}" name="participante-${puesto}" type="text"class=" form-control form-control-sm ms-4" placeholder="PT">
+            <input id="participante-${puesto}" name="participante-${puesto}" type="text" data-index="${puesto}" class="participante-input form-control form-control-sm ms-4" placeholder="PT">
         </div>
     `;
 

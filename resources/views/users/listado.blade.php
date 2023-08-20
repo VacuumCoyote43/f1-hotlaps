@@ -9,7 +9,11 @@
     <div class="mt-2">
         <h1>Usuarios</h1>
     </div>
-
+    <div class="btn-option my-2 d-flex justify-content-between">
+        <div>
+            <a class="btn btn-primary ms-2" href="{{route('users.create')}}">Crear</a>
+        </div>
+    </div>
     <div class="d-flex justify-content-between">
         <div id="heading-search" class="btn text-white mx-3 mt-1 px-3">
             Busqueda avanzada

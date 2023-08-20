@@ -72,7 +72,7 @@
                                     <span class="driver-surname">{{$resultado->user->name}}</span>
                                 </td>
                                 <td>
-                                    <span id="{{$target}}" class="lap {{$resultado->dnf ? 'dnf' : ''}} {{$resultado->offtrack ? 'of' : ''}}">{{$resultado->tiempo}}</span>
+                                    <span class="lap {{$resultado->dnf ? 'dnf' : ''}} {{$resultado->offtrack ? 'of' : ''}}">{{$resultado->tiempo}}</span>
                                 </td>
                             </tr>
                         @endforeach

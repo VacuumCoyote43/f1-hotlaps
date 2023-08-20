@@ -41,8 +41,8 @@ Route::group( [], function () {
         Route::get('/listado', [UserController::class, 'listado'])->name('users.listado');
         Route::get('/edit/{id}', [UserController::class, 'index'])->name('users.edit');
         Route::post('/update/{id?}',[UserController::class, 'update'])->name('users.update');
-        Route::get('/create', 'UserController@create')->name('users.create');
-        Route::post('/store', 'UserController@store')->name('users.store');
+        Route::get('/create', [UserController::class , 'create'])->name('users.create');
+        Route::post('/store', [UserController::class , 'store'])->name('users.store');
         Route::get('/delete/{id}', 'UserController@delete')->name('users.delete');
     });
 
@@ -53,6 +53,8 @@ Route::group( [], function () {
         Route::get('{id}', [CompeticionController::class , 'show'])->name('competiciones.show');
         Route::get('{id}/edit', [CompeticionController::class , 'edit'])->name('competiciones.edit');
         Route::post('/update', [CompeticionController::class , 'update'])->name('competiciones.update');
+        Route::get('/create', [CompeticionController::class , 'create_view'])->name('competiciones.create_view');
+        Route::post('/store', [CompeticionController::class , 'create'])->name('competiciones.create');
         Route::get('/resultados/{circuito_id}/{competicion_id}', [CompeticionController::class , 'ver_resultados'])->name('competiciones.resultados');
     });
 

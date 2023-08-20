@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Piloto;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -28,6 +29,45 @@ class UserController extends Controller
             $user = User::find($id);
         }
         $user->update($request->all());
+        return response()->json($user, 200);
+    }
+
+    //create
+    public function create(Request $request)
+    {
+        $crear = true;
+        $pilotos = Piloto::all();
+        return view('users.editar', compact('crear', 'pilotos'));
+    }
+
+    //store
+    public function store(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $validate = $request->validate([
+                'name' => 'required|unique:users',
+                'email' => 'required|unique:users',
+                'password' => 'required',
+                'dorsal' => 'required|unique:users',
+                'piloto_id' => 'required',
+            ]);
+
+            $request->merge([
+                'password' => bcrypt($request->input('password'))
+            ]);
+
+
+
+            $user = User::create($request->all());
+            DB::commit();
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return response()->json($e->getMessage(), 500);
+        }
+
+        $user = User::create($request->all());
         return response()->json($user, 200);
     }
 

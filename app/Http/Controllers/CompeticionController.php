@@ -41,13 +41,14 @@ class CompeticionController extends Controller
         if($request->tipo == 1){
             $user = auth()->user();
             $competiciones = $competiciones->where('user_id', $user->id)->paginate(10)->appends(['tipo' => 1]);
-        }else{
+        }else if($request->tipo == 0){
             $user = auth()->user();
             $competiciones = $competiciones->whereHas('users', function ($query) use ($user) {
                 $query->where('user_id', $user->id);
             })->paginate(10)->appends(['tipo' => 0]);
+        }else{
+            $competiciones = $competiciones->paginate(10)->appends(['tipo' => 2]);
         }
-
         return view('competiciones.index', compact('competiciones'));
     }
 

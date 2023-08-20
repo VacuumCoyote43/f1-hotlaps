@@ -62,7 +62,7 @@
                 </div>
             </div>
             <div class="mt-5 ">
-                <h3>Sistema de puntuación</h3>
+                <h3>Sistema de puntuación de pilotos</h3>
                 <div class="row" id="listado-puntos">
                     @include('competiciones.puntos', ['puntos' => json_decode($competicion->puntos) , 'participantes' => false])
                 </div>
