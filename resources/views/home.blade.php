@@ -17,6 +17,10 @@
                 {{-- ver todas --}}
                 <a href="{{ route('competiciones.index', ['tipo' => 1]) }}" class="btn btn-primary">Ver todas</a>
             </div>
+        @else
+            <div class="d-flex justify-content-center mt-3">
+                <h1>No tienes competiciones creadas</h1>
+            </div>
         @endif
         @if(count($competiciones_participacion)>0)
             <div class="competiciones-participacion mt-4">
@@ -28,6 +32,10 @@
             <div class="d-flex justify-content-center my-3">
                 {{-- ver todas --}}
                 <a href="{{ route('competiciones.index', ['tipo' => 0]) }}" class="btn btn-primary">Ver todas</a>
+            </div>
+        @else
+            <div class="d-flex justify-content-center mt-3">
+                <h1>No participas en ninguna competición</h1>
             </div>
         @endif
     </div>
