@@ -21,7 +21,11 @@ $(document).ready(function () {
         });
     });
 
-
+    if($('#mssg').length){
+        toastr.success($('#mssg').val());
+        //remove the message from the url
+        window.history.replaceState({}, document.title, "/" + "competiciones/show/"+$('#comp_id').val());
+    }
 });
 
 function generarComportamientoTabs(){

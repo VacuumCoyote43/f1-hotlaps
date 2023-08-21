@@ -21,6 +21,10 @@
             <h3 class="titulo">Listado de circuitos</h3>
             @include('competiciones.circuitos', ['circuitos' => $competicion->circuitos])
         </div>
+        @if(!empty($mensaje))
+            <input type="hidden" id="mssg" value="{{$mensaje}}">
+            <input type="hidden" id="comp_id" value="{{$competicion->id}}">
+        @endif
     </div>
 </div>
 @include('competiciones.modal_result')

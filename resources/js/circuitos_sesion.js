@@ -80,6 +80,11 @@ $(document).ready(function () {
 
         });
     });
+
+    $('#dnf').click(function () {
+        $('#tiempo').attr('disabled',$(this).is(':checked'));
+        $('#offtrack').attr('disabled',$(this).is(':checked'));
+    });
 });
 
 

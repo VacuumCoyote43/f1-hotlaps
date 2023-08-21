@@ -28,35 +28,29 @@
                     <div class="col-lg-4 col-md-8 col-12 mb-3">
                         <div class="form-group">
                             <label for="tiempo">Tiempo</label>
-                            <input id="tiempo" name="tiempo" type="text" class=" form-control form-control-sm" placeholder="tiempo">
+                            <input id="tiempo" name="tiempo" type="text" class=" form-control form-control-sm" placeholder="00:00:000">
                         </div>
                     </div>
                     {{-- es_dnf --}}
-                    <div class="col-lg-2 col-md-8 col-12 mb-3">
-                        <div class="form-group">
-                            <label for="dnf">DNF</label>
-                            <select name="dnf" id="dnf" class=" form-control form-control-sm">
-                                <option value="0" selected>No</option>
-                                <option value="1">Si</option>
-                            </select>
+                    <div class="col-lg-2 col-md-8 col-6 mb-3 d-flex flex-column justify-content-center">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="dnf" name="dnf">
+                            <label class="form-check-label" for="dnf">DNF</label>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-md-8 col-12 mb-3">
-                        <div class="form-group">
-                            <label for="offtrack">Offtrack</label>
-                            <select name="offtrack" id="offtrack" class=" form-control form-control-sm">
-                                <option value="0" selected>No</option>
-                                <option value="1">Si</option>
-                            </select>
+                    <div class="col-lg-2 col-md-8 col-6 mb-3 d-flex flex-column justify-content-center">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="offtrack" name="offtrack">
+                            <label class="form-check-label" for="offtrack">Offtrack</label>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <button type="button" class="btn btn-success" id="save_registro" data-circuito="{{$circuito_id}}">Guardar</button>
                 </div>
             </form>
         </div>
         <div class="modal-footer">
+            <button type="button" class="btn btn-success" id="save_registro" data-circuito="{{$circuito_id}}">Guardar</button>
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
         </div>
         </div>

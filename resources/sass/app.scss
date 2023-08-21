@@ -139,14 +139,41 @@ a{
     }
 }
 
+.table-view{
+    overflow-x: hidden;
+}
+
 .btn-acciones{
     display: flex;
     justify-content: space-around;
 }
 
+.btn-option{
+    display: flex;
+    justify-content: start;
+
+    a{
+        margin-right: 1rem;
+    }
+
+}
+
 @media (max-width: 900px) {
     .icono-app{
         display: none;
+    }
+
+    .btn-option{
+        display: flex;
+        justify-content: space-around;
+
+        a{
+            margin-right: 0rem;
+        }
+    }
+
+    .table-view{
+        overflow-x: scroll;
     }
 
     .btn-acciones{

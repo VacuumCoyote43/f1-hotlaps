@@ -7,21 +7,20 @@
 
 @section('content')
 <div class="bg-dark text-white card p-2">
-    <div class="mt-2">
+    <div class="mt-2 d-flex justify-content-between">
         <h1>Competiciones</h1>
+        <div class="">
+            <a class="btn btn-primary ms-2" href="{{route('competiciones.create_view')}}">Crear</a>
+        </div>
     </div>
 
-    <div class="btn-option my-2 d-flex justify-content-between">
-        <div>
-            <a class="btn btn-warning" href="{{route('competiciones.index', ['tipo' => 0])}}">Inscrito</a>
-            <a class="btn btn-success ms-2" href="{{route('competiciones.index', ['tipo' => 1])}}">Propias</a>
-            <a class="btn btn-success ms-2" href="{{route('competiciones.index', ['tipo' => 3])}}">Públicas</a>
-            @if($user_admin->es_admin)
-            <a class="btn btn-danger ms-2" href="{{route('competiciones.index', ['tipo' => 2])}}">Todas</a>
-            @endif
-
-        </div>
-        <a class="btn btn-primary ms-2" href="{{route('competiciones.create')}}">Crear</a>
+    <div class="btn-option my-2">
+        <a class="btn btn-warning" href="{{route('competiciones.index', ['tipo' => 0])}}">Inscrito</a>
+        <a class="btn btn-info" href="{{route('competiciones.index', ['tipo' => 1])}}">Propias</a>
+        @if($user_admin->es_admin)
+        <a class="btn btn-danger" href="{{route('competiciones.index', ['tipo' => 2])}}">Todas</a>
+        @endif
+        <a class="btn btn-success" href="{{route('competiciones.index', ['tipo' => 3])}}">Públicas</a>
     </div>
 
     <div class="d-flex justify-content-between">
@@ -41,7 +40,7 @@
                     <label for="user.name">Propietario</label>
                     <input type="text" class="form-control form-control-sm" id="user.name" name="user.name">
                 </div>
-                <div class="col-1 d-flex flex-column justify-content-end">
+                <div class="col-12 col-md-1 d-flex flex-column justify-content-end mt-3">
                     <button type="submit" class="btn btn-primary btn-sm text-white" data-tipo="{{request('tipo')}}">Buscar</button>
                 </div>
             </div>
@@ -49,44 +48,46 @@
     </div>
 
     {{-- datatable --}}
-    <table id="table" class="table table-striped table-bordered table-dark mt-3">
-        <thead>
-            <tr>
-                <th>Nombre</th>
-                <th>Participantes</th>
-                <th>Creador</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($competiciones as $competition)
-            <tr >
-                <td>{{ $competition->nombre }}</td>
-                <td class="text-center">{{ $competition->users()->count() .'/'. $competition->participantes }}</td>
-                <td>{{ $competition->user->name }}</td>
-                <td class="btn-acciones">
-                    <a class="btn btn-primary" href="{{route('competiciones.show', ['id' => $competition->id])}}">
-                        @include('icons.arrow-right', ['color' => '#ffffff'])
-                    </a>
-                    @if($user_admin->id == $competition->user_id)
-                        <a class="btn btn-warning" href="{{route('competiciones.edit', ['id' => $competition->id])}}">
-                            @include('icons.edit-circle', ['color' => '#000000'])
+    <div class="table-view">
+        <table id="table" class="table table-striped table-bordered table-dark mt-3">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Participantes</th>
+                    <th>Creador</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($competiciones as $competition)
+                <tr >
+                    <td>{{ $competition->nombre }}</td>
+                    <td class="text-center">{{ $competition->users()->count() .'/'. $competition->participantes }}</td>
+                    <td>{{ $competition->user->name }}</td>
+                    <td class="btn-acciones">
+                        <a class="btn btn-primary" href="{{route('competiciones.show', ['id' => $competition->id])}}">
+                            @include('icons.arrow-right', ['color' => '#ffffff'])
                         </a>
-                        <button type="submit" class="btn btn-danger">
-                            @include('icons.equis', ['color' => '#ffffff' , 'width' => '24', 'height' => '24'])
-                        </button>
-                    @endif
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
-    <div class="d-flex justify-content-center paginador">
-        @if($isMobile)
-            {{ $competiciones->links('pagination::simple-bootstrap-5') }}
-        @else
-            {{ $competiciones->links() }}
-        @endif
+                        @if($user_admin->id == $competition->user_id)
+                            <a class="btn btn-warning" href="{{route('competiciones.edit', ['id' => $competition->id])}}">
+                                @include('icons.edit-circle', ['color' => '#000000'])
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                @include('icons.equis', ['color' => '#ffffff' , 'width' => '24', 'height' => '24'])
+                            </button>
+                        @endif
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center paginador">
+            @if($isMobile)
+                {{ $competiciones->links('pagination::simple-bootstrap-5') }}
+            @else
+                {{ $competiciones->links() }}
+            @endif
+        </div>
     </div>
 </div>
 @endsection

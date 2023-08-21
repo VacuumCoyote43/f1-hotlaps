@@ -78,4 +78,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Resultado::class);
     }
+
+    //get resultados of view resultados_competicion
+    public function resultados_competicion()
+    {
+        return $this->hasMany(Resultado::class)->join('circuitos', 'circuitos.id', '=', 'resultados.circuito_id')
+            ->select('circuitos.nombre', 'circuitos.mapa', 'circuitos.pais', 'resultados.*');
+    }
 }

@@ -42,39 +42,41 @@
     </div>
 
     {{-- datatable --}}
-    <table id="table" class="table table-striped table-bordered table-dark mt-3">
-        <thead>
-            <tr>
-                <th>Nombre</th>
-                <th>Dorsal</th>
-                <th>Email</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($users as $user)
-            <tr >
-                <td>{{ $user->name }}</td>
-                <td>{{ $user->dorsal }}</td>
-                <td>{{ $user->email }}</td>
-                <td class="btn-acciones">
-                    <a class="btn btn-warning" href="{{route('users.edit', ['id' => $user->id])}}">
-                        @include('icons.edit-circle', ['color' => '#000000'])
-                    </a>
-                    <button type="submit" class="btn btn-danger">
-                        @include('icons.equis', ['color' => '#ffffff' , 'width' => '24', 'height' => '24'])
-                    </button>
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
-    <div class="d-flex justify-content-center paginador">
-        @if($isMobile)
-            {{ $users->links('pagination::simple-bootstrap-5') }}
-        @else
-            {{ $users->links() }}
-        @endif
+    <div class="table-view">
+        <table id="table" class="table table-striped table-bordered table-dark mt-3">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Dorsal</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($users as $user)
+                <tr >
+                    <td>{{ $user->name }}</td>
+                    <td>{{ $user->dorsal }}</td>
+                    <td>{{ $user->email }}</td>
+                    <td class="btn-acciones">
+                        <a class="btn btn-warning" href="{{route('users.edit', ['id' => $user->id])}}">
+                            @include('icons.edit-circle', ['color' => '#000000'])
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            @include('icons.equis', ['color' => '#ffffff' , 'width' => '24', 'height' => '24'])
+                        </button>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center paginador">
+            @if($isMobile)
+                {{ $users->links('pagination::simple-bootstrap-5') }}
+            @else
+                {{ $users->links() }}
+            @endif
+        </div>
     </div>
 </div>
 @endsection

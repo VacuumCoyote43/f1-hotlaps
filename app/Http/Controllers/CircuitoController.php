@@ -95,8 +95,6 @@ class CircuitoController extends Controller
                 'user_id' => 'required',
                 'competicion_id' => 'required',
                 'tanda' => 'required',
-                'dnf' => 'required',
-                'offtrack' => 'required',
                 'es_libre' => 'required',
             ]);
 
@@ -125,14 +123,14 @@ class CircuitoController extends Controller
             $vueltas = Vuelta::where('user_id', $request->user_id)->where('competicion_id', $request->competicion_id)->where('circuito_id', $circuito_id)->where('tanda', $request->tanda)->where('es_libre', $request->es_libre ? 1 : 0)->count();
 
             $vuelta = new Vuelta();
-            $vuelta->tiempo =$request->dnf ? '99:99:998' : $request->tiempo;
+            $vuelta->tiempo = $request->dnf ? '99:99:998' : $request->tiempo;
             $vuelta->user_id = $request->user_id;
             $vuelta->competicion_id = $request->competicion_id;
             $vuelta->circuito_id = $circuito_id;
             $vuelta->tanda = $request->tanda;
             $vuelta->vuelta = $vueltas + 1;
-            $vuelta->dnf = $request->dnf;
-            $vuelta->offtrack = $request->offtrack;
+            $vuelta->dnf = isset($request->dnf) ? 1 : 0;
+            $vuelta->offtrack = isset($request->offtrack) ? 1 : 0;
             $vuelta->es_libre = $request->es_libre;
             $vuelta->save();
 
@@ -141,6 +139,7 @@ class CircuitoController extends Controller
 
         } catch (\Exception $e) {
             DB::rollback();
+            dd($e);
             return response()->json(['error' => 'Error al guardar la vuelta'], 500);
         }
 

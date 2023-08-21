@@ -1,4 +1,27 @@
+let activeTab = 'practice-1';
+
 $(document).ready(function () {
+
+    $('.ver-resultados').click(function () {
+        let circuito = $(this).data('circuito');
+        let competicion = $(this).data('competicion');
+
+        $.ajax({
+            url: '/competiciones/resultados/'+ circuito + '/' + competicion,
+            type: 'GET',
+            success: function (response) {
+
+                $('#modal_resultados .modal-body').html();
+                $('#modal_resultados .modal-body').html(response);
+                generarComportamientoTabs();
+                $('#modal_resultados').modal('show');
+            },
+            error: function (response) {
+                console.log(response);
+            }
+        });
+    });
+
     $('#participantes').change(function () {
         let participantes = $(this).val();
         generarListadoPuntos(participantes);
@@ -22,16 +45,29 @@ $(document).ready(function () {
 
     $('#save').click(function () {
         let data = $('#form-competicion').serializeArray();
-
+        let url = '';
+        //si comp_id no tiene valor es que es una competicion nueva
+        if($('#comp_id').val() == ''){
+            url = '/competiciones/store';
+        }else{
+            url = '/competiciones/update';
+        }
+        $('.loading-overlay').fadeIn();
         $.ajax({
-            url: '/competiciones/update',
+            url: url,
             type: 'POST',
             data: data,
             success: function (response) {
                 toastr.success('Competicion actualizada correctamente');
+                if($('#comp_id').val() == ''){
+                    window.location.href = '/competiciones/'+response.competicion_id+'/edit';
+                }
+                $('.loading-overlay').fadeOut();
             },
             error: function (response) {
                 console.log(response);
+                toastr.error(response.responseJSON.error);
+                $('.loading-overlay').fadeOut();
             }
         });
 
@@ -46,6 +82,7 @@ $(document).ready(function () {
         let data = new FormData(this);
         console.log(data);
 
+        $('.loading-overlay').fadeIn();
 
         $.ajax({
             url: '/circuitos/store',
@@ -57,9 +94,11 @@ $(document).ready(function () {
                 toastr.success('Circuito añadido correctamente');
                 $('#modal_circuito').modal('hide');
                 $('#form-circuito')[0].reset();
+                $('.loading-overlay').fadeOut();
             },
             error: function (response) {
                 console.log(response);
+                $('.loading-overlay').fadeOut();
             }
         });
 
@@ -73,6 +112,7 @@ $(document).ready(function () {
     $('#search').click(function () {
         $('.loading-overlay').fadeIn();
         let tipo = $(this).data('tipo');
+
         $.ajax({
             url: '/competiciones?tipo='+tipo,
             type: 'GET',
@@ -99,7 +139,7 @@ $(document).ready(function () {
     $('.btn_add_circuito').click(function () {
         let circuito = $('#circuitos_select').val();
         let competicion = $('#id_competicion').val();
-
+        $('.loading-overlay').fadeIn();
         $.ajax({
             url: '/competiciones/add_circuito',
             type: 'POST',
@@ -117,9 +157,82 @@ $(document).ready(function () {
             },
             error: function(response){
                 console.log(response);
+                $('.loading-overlay').fadeOut();
             }
         });
     });
+
+    $('.btn_add_piloto').click(function () {
+        let piloto = $('#pilotos_select').val();
+        let competicion = $('#id_competicion').val();
+        $('.loading-overlay').fadeIn();
+        $.ajax({
+            url: '/competiciones/add_piloto',
+            type: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            data:{
+                'piloto': piloto,
+                'competicion': competicion
+            },
+            success: function(response){
+                toastr.success('Piloto añadido correctamente');
+                $('.select-pilotos').addClass('d-none');
+                window.location.reload();
+            },
+            error: function(response){
+                console.log(response);
+                $('.loading-overlay').fadeOut();
+            }
+        });
+    });
+
+    $('.btn-delete-piloto').click(function () {
+        let user = $(this).data('user');
+        let competicion = $(this).data('competicion');
+
+        Swal.fire({
+            title: '¿Estas seguro?',
+            text: "No podras revertir esta acción",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Si, eliminar',
+            cancelButtonText: 'Cancelar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                $('#loading-overlay').fadeIn();
+                $.ajax({
+                    url: '/competiciones/delete_user/'+competicion+'/'+user,
+                    type: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response){
+                        //add timer to toast then reload
+                        toastr.success('Piloto eliminado correctamente');
+                        window.location.reload();
+                    },
+                    error: function(response){
+                        console.log(response);
+                        $('.loading-overlay').fadeOut();
+                    }
+                });
+            }
+        });
+    });
+
+    $('#add_piloto').click(function () {
+        $('.select-pilotos').removeClass('d-none');
+    });
+
+    if($('#mssg').length){
+        toastr.success($('#mssg').val());
+        //remove the message from the url
+        window.history.replaceState({}, document.title, "/" + "competiciones/show/"+$('#comp_id').val());
+    }
 });
 
 
@@ -159,6 +272,23 @@ function htmlPt(puesto) {
     return html;
 }
 
-function buscar(tipo = 1){
+function generarComportamientoTabs(){
+    activeTab = 'practice-1';
+    $('.btn-tab').click(function () {
+        let tab = $(this).data('content');
+
+        $(`#${activeTab}`).addClass('d-none');
+        $(`#${tab}`).removeClass('d-none');
+
+        activeTab = tab;
+    });
+
+    $('.btn-leyenda').click(function () {
+        $('#leyenda').toggleClass('d-none');
+        $('#text-leyenda').toggleClass('d-none');
+        $('#text-leyenda-hide').toggleClass('d-none');
+
+
+    });
 
 }

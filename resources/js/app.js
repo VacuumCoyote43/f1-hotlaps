@@ -6,7 +6,10 @@
 
 import './bootstrap';
 import { createApp } from 'vue';
+import Swal from 'sweetalert2'
 
+// CommonJS
+window.Swal = Swal;
 /**
  * Next, we will create a fresh Vue application instance. You may then begin
  * registering components with the application instance so they are ready
@@ -37,3 +40,17 @@ import ExampleComponent from './components/ExampleComponent.vue';
 
 app.mount('#app');
 feather.replace()
+
+
+$('.copy-btn').click(function () {
+    let link = $(this).data('link');
+    var $temp = $("<input>");
+    $("body").append($temp);
+    $temp.val(link).select();
+    document.execCommand("copy");
+    $temp.remove();
+
+    toastr.success('Link copiado al portapapeles');
+});
+
+// $('.select-2').select2({ containerCssClass : "form-select" });

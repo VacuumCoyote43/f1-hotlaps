@@ -35,7 +35,7 @@ Route::get('/login', 'App\Http\Controllers\Auth\LoginController@showLoginForm')-
 Route::get('/logout', 'App\Http\Controllers\Auth\LoginController@logout')->name('logout');
 Route::post('/change-password', [App\Http\Controllers\Auth\LoginController::class, 'updatePassword'])->name('update-password');
 
-Route::group( [], function () {
+Route::group(['middleware' => ['auth']], function () {
     Route::prefix('user')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('users.index');
         Route::get('/listado', [UserController::class, 'listado'])->name('users.listado');
@@ -50,13 +50,15 @@ Route::group( [], function () {
     Route::prefix('competiciones')->group(function(){
         Route::get('/', [CompeticionController::class , 'index'])->name('competiciones.index');
         Route::get('{id}/participantes', [CompeticionController::class , 'participantes'])->name('competiciones.participantes');
-        Route::get('{id}', [CompeticionController::class , 'show'])->name('competiciones.show');
+        Route::get('/show/{id}', [CompeticionController::class , 'show'])->name('competiciones.show');
         Route::get('{id}/edit', [CompeticionController::class , 'edit'])->name('competiciones.edit');
         Route::post('/update', [CompeticionController::class , 'update'])->name('competiciones.update');
         Route::get('/create', [CompeticionController::class , 'create_view'])->name('competiciones.create_view');
         Route::post('/store', [CompeticionController::class , 'create'])->name('competiciones.create');
         Route::get('/resultados/{circuito_id}/{competicion_id}', [CompeticionController::class , 'ver_resultados'])->name('competiciones.resultados');
         Route::post('/add_circuito', [CompeticionController::class , 'add_circuito'])->name('competiciones.add_circuito');
+        Route::post('/add_piloto', [CompeticionController::class , 'add_piloto'])->name('competiciones.add_piloto');
+        Route::post('/delete_user/{competicion_id}/{user_id}', [CompeticionController::class , 'delete_user'])->name('competiciones.delete_user');
     });
 
 
@@ -75,7 +77,9 @@ Route::group( [], function () {
         // Route::get('/delete/{id}', 'CircuitoController@delete')->name('circuitos.delete');
     });
 
-})->middleware('auth');
+});
+
+
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
