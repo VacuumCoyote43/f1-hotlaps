@@ -6,27 +6,24 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-                'resources/sass/app.scss',
                 'resources/js/app.js',
                 'resources/js/bootstrap.js',
-                'resources/js/home.js',
-                'resources/js/competiciones.js',
-                'resources/js/users.js',
-                'resources/js/competiciones_show.js',
                 'resources/js/circuitos_sesion.js',
+                'resources/js/circuitos.js',
+                'resources/js/competiciones_show.js',
+                'resources/js/competiciones.js',
+                'resources/js/home.js',
+                'resources/js/users.js',
 
-                'resources/sass/competiciones.scss',
-                //circuit
+                'resources/sass/app.scss',
                 'resources/sass/circuit.scss',
                 'resources/sass/circuito.scss',
-                //footer.scss
+                'resources/sass/competiciones.scss',
                 'resources/sass/footer.scss',
-                //login.scss
                 'resources/sass/login.scss',
-                //podio.scss
                 'resources/sass/podio.scss',
-                //preview-competicion.scss
                 'resources/sass/preview-competicion.scss',
+
             ],
             refresh: true,
         }),
