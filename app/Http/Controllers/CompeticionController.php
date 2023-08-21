@@ -150,7 +150,7 @@ class CompeticionController extends Controller
         $resultados = DB::table('resultados_competicion')
         ->join('users', 'users.id', '=', 'user_id')
         ->join('pilotos', 'pilotos.id', '=', 'users.piloto_id')
-        ->select('users.name', 'users.dorsal', 'pilotos.src', 'pilotos.team', 'resultados_competicion.*')
+        ->select('resultados_competicion.*')
         ->where('competicion_id', $competicion_id)->get();
 
         return view('competiciones.show', compact('competicion', 'resultados', 'mensaje'));
