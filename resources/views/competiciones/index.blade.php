@@ -68,7 +68,7 @@
                         <a class="btn btn-primary" href="{{route('competiciones.show', ['id' => $competition->id])}}">
                             @include('icons.arrow-right', ['color' => '#ffffff'])
                         </a>
-                        @if($user_admin->id == $competition->user_id)
+                        @if($user_admin->id == $competition->user_id || $user_admin->es_admin)
                             <a class="btn btn-warning" href="{{route('competiciones.edit', ['id' => $competition->id])}}">
                                 @include('icons.edit-circle', ['color' => '#000000'])
                             </a>
