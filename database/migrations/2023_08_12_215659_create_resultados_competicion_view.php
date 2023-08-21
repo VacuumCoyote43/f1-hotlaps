@@ -14,7 +14,7 @@ return new class extends Migration
     {
         DB::statement('
             CREATE VIEW resultados_competicion AS
-            SELECT users.name, users.dorsal, pilotos.src,  user_id, SUM(puntos) AS puntos, competicion_id, pilotos.team as team
+            SELECT  user_id, SUM(puntos) AS puntos, competicion_id, pilotos.team as team
             FROM resultados
             JOIN users ON users.id = user_id
             JOIN pilotos ON pilotos.id = users.piloto_id
@@ -22,13 +22,12 @@ return new class extends Migration
 
             UNION ALL
 
-            SELECT `users`.`name` AS `name`,`users`.`dorsal` AS `dorsal`,`pilotos`.`src` AS `src`,`users`.`id` AS `user_id`,0 AS `puntos`,`chu`.`competicion_id` AS `competicion_id`,`pilotos`.`team` AS `team`
+            SELECT `users`.`id` AS `user_id`,0 AS `puntos`,`chu`.`competicion_id` AS `competicion_id`,`pilotos`.`team` AS `team`
             FROM users
             LEFT JOIN resultados r ON users.id = r.user_id
             JOIN competiciones_has_users AS chu ON users.id = chu.user_id
             JOIN pilotos  ON pilotos.id = users.piloto_id
-            WHERE r.user_id IS NULL;
-            '
+            WHERE r.user_id IS NULL; '
         );
     }
 
