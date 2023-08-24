@@ -1,4 +1,4 @@
-<div class="px-3 py-2 bg-dark text-white">
+<div class="px-3 py-2 bg-dark text-white navbar-element">
     <div class="icono-app">
         {{-- icon --}}
         <img src="{{asset('img/logo.png')}}" alt="">

@@ -16,7 +16,34 @@
 //     src: url('/public/fonts/Formula1-Wide_web_0.ttf') format('truetype');
 //
 // }
+  /* Establecer estilos básicos para el video de fondo */
+#video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Colocar el video detrás de otros elementos */
+    object-fit: cover;
+}
 
+.navbar-element{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    //añadir sobra al navbar
+    box-shadow: 0 0 0.5rem 0.2rem #000000;
+}
+
+main{
+    margin-top: 7rem;
+}
+
+.modal{
+    z-index: 9999;
+}
 
 img{
     width: 100%;
@@ -194,4 +221,10 @@ a{
     }
 }
 
+
+@media (min-width: 1024px) {
+    .modal-lg{
+        max-width: inherit !important;
+    }
+}
 
