@@ -62,7 +62,7 @@ html{
 body {
     background-color: black;
     font-family: 'F1';
-    height: 100%;
+    height: calc(100% - 7rem);
 }
 
 .app-content{
