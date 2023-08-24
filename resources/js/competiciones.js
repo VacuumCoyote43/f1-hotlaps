@@ -250,7 +250,7 @@ $(document).ready(function () {
             if (result.isConfirmed) {
                 $('#loading-overlay').fadeIn();
                 $.ajax({
-                    url: '/competiciones/delete/'+competicion,
+                    url: '/competiciones/delete_competicion/'+competicion,
                     type: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
