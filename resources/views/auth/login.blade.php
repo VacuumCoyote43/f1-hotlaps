@@ -26,10 +26,15 @@
                         <input id="password" type="password" @error('password') is-invalid @enderror name="password"
                             class="form-input text" />
                     </div>
-                    <div class="form-element">
+                    <div class="form-element d-flex flex-column">
                         <button type="submit" class="form-input button">
                             {{ __('Login') }}
                         </button>
+                        {{-- forgot password --}}
+                        <a href="{{ route('password.request') }}" class="form-input button">
+                            {{ __('Forgot Your Password?') }}
+                        </a>
+
                     </div>
                 </div>
             </form>

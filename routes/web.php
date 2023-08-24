@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VehiculoController;
+use App\Models\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,6 +38,14 @@ Route::get('/login', 'App\Http\Controllers\Auth\LoginController@showLoginForm')-
 //logout
 Route::get('/logout', 'App\Http\Controllers\Auth\LoginController@logout')->name('logout');
 Route::post('/change-password', [App\Http\Controllers\Auth\LoginController::class, 'updatePassword'])->name('update-password');
+
+Route::get('/test', function () {
+    //Send an email to the user.
+    $user = User::where('name', 'sidney')->first();
+
+    $user->notify(new \App\Notifications\PasswordReset($user));
+    echo 'hecho';
+});
 
 Route::group(['middleware' => ['auth']], function () {
     Route::prefix('user')->group(function () {
