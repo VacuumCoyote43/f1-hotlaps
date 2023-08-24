@@ -17,8 +17,8 @@ return new class extends Migration
 
             $table->unsignedBigInteger('vehiculo_id')->nullable();
             $table->foreign('vehiculo_id')->references('id')->on('vehiculos');
-            // $table->dropColumn('plataforma');
-            // $table->dropColumn('vehiculo');
+            $table->dropColumn('plataforma');
+            $table->dropColumn('vehiculo');
         });
 
     }
