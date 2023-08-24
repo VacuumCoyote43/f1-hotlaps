@@ -82,7 +82,7 @@
                 <div class="col-lg-2 col-md-8 col-12">
                     <div class="form-group">
                         <label for="juego">Juego:</label>
-                        <select id="juego" style="width: 100%;" name="plataforma" data-id="{{@$competicion->juego_id}}">
+                        <select id="juego" style="width: 100%;" name="juego_id" data-id="{{@$competicion->juego_id}}">
                             @if(isset($competicion->juego_id))
                             <option value="{{$competicion->juego_id}}" selected>{{$competicion->juego->nombre}}</option>
                             @endif

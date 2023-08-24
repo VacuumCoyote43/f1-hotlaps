@@ -122,7 +122,7 @@ class CompeticionController extends Controller
     {
 
         //revisar si el campo vehiculo_id existe o hay que crearlo
-        if(str_contains($request->input('vehiculo'), 'new:')){
+        if(str_contains($request->input('vehiculo_id'), 'new:')){
             $vehiculo_id = str_replace('new:', '', $request->input('vehiculo'));
             $vehiculo = Vehiculo::where('modelo', $vehiculo_id)->first();
 
@@ -138,7 +138,7 @@ class CompeticionController extends Controller
         }
 
         //revisar si el campo juego_id existe o hay que crearlo
-        if(str_contains($request->input('juego'), 'new:')){
+        if(str_contains($request->input('juego_id'), 'new:')){
             $juego_id = str_replace('new:', '', $request->input('juego'));
             $juego = Juego::where('nombre', $juego_id)->first();
 
