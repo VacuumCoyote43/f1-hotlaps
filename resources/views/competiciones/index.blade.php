@@ -107,9 +107,11 @@
                             <a class="btn btn-warning" href="{{route('competiciones.edit', ['id' => $competition->id])}}">
                                 @include('icons.edit-circle', ['color' => '#000000'])
                             </a>
-                            <a class="btn btn-danger" href="{{route('competiciones.delete_competicion', ['id' => $competition->id])}}">
-                                @include('icons.equis', ['color' => '#ffffff' , 'width' => '24', 'height' => '24'])
-                            </a>
+                            <form action="{{route('competiciones.delete_competicion', ['id' => $competition->id])}}">
+                                <button type="submit" class="btn btn-danger">
+                                    @include('icons.equis', ['color' => '#ffffff' , 'width' => '24', 'height' => '24'])
+                                </button>
+                            </form>
                         @endif
                         </div>
                     </td>
