@@ -258,7 +258,7 @@ $(document).ready(function () {
                     success: function(response){
                         //add timer to toast then reload
                         toastr.success('Competicion eliminada correctamente');
-                        window.location.href = '/competiciones';
+                        window.location.reload();
                     },
                     error: function(response){
                         console.log(response);
