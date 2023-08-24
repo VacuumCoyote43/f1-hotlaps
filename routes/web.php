@@ -62,7 +62,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/add_circuito', [CompeticionController::class , 'add_circuito'])->name('competiciones.add_circuito');
         Route::post('/add_piloto', [CompeticionController::class , 'add_piloto'])->name('competiciones.add_piloto');
         Route::post('/delete_user/{competicion_id}/{user_id}', [CompeticionController::class , 'delete_user'])->name('competiciones.delete_user');
-        Route::post('/delete_competicion/{id}', [CompeticionController::class , 'delete_competicion'])->name('competiciones.delete_competicion');
+        Route::delete('/delete_competicion/{id}', [CompeticionController::class , 'delete_competicion'])->name('competiciones.delete_competicion');
     });
 
 
