@@ -234,6 +234,41 @@ $(document).ready(function () {
         window.history.replaceState({}, document.title, "/" + "competiciones/show/"+$('#comp_id').val());
     }
 
+    $('#delete_competicion').click(function () {
+        let competicion = $(this).data('id');
+
+        Swal.fire({
+            title: '¿Estas seguro?',
+            text: "No podras revertir esta acción",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Si, eliminar',
+            cancelButtonText: 'Cancelar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                $('#loading-overlay').fadeIn();
+                $.ajax({
+                    url: '/competiciones/delete/'+competicion,
+                    type: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response){
+                        //add timer to toast then reload
+                        toastr.success('Competicion eliminada correctamente');
+                        window.location.href = '/competiciones';
+                    },
+                    error: function(response){
+                        console.log(response);
+                        $('.loading-overlay').fadeOut();
+                    }
+                });
+            }
+        });
+    });
+
 
     initSelect2();
 });
