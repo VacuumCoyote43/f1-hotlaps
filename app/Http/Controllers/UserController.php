@@ -27,9 +27,9 @@ class UserController extends Controller
         DB::beginTransaction();
         try {
             $request->validate([
-                'name' => 'required|unique:users,name,'.\Illuminate\Validation\Rule::unique('users')->ignore($id),
-                'email' => 'required|unique:users,email,'.\Illuminate\Validation\Rule::unique('users')->ignore($id),
-                'dorsal' => 'required|unique:users,dorsal,'.\Illuminate\Validation\Rule::unique('users')->ignore($id),
+                'name' => 'required|unique:users,name,id,'.$id,
+                'email' => 'required|unique:users,email,id,'.$id,
+                'dorsal' => 'required|unique:users,dorsal,id,'.$id,
                 'piloto_id' => 'required',
             ]);
 
