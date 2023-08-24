@@ -35,10 +35,10 @@
             </a>
         @endforeach
         <a href="{{route('competiciones.index', ['tipo' => 3, 'vehiculos_id' => [$competicion->vehiculo_id]])}}">
-            <span class="badge tag vehiculo">{{$competicion->vehiculo->modelo}}</span>
+            <span class="badge tag vehiculo">{{@$competicion->vehiculo->modelo}}</span>
         </a>
         <a href="{{route('competiciones.index', ['tipo' => 3, 'juegos_id' => [$competicion->juego_id]])}}">
-            <span class="badge tag vehiculo">{{$competicion->juego->nombre}}</span>
+            <span class="badge tag vehiculo">{{@$competicion->juego->nombre}}</span>
         </a>
     </div>
 </div>
