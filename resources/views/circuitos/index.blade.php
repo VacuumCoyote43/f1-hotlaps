@@ -26,7 +26,7 @@
                     <label for="pais">Pais</label>
                     <input type="text" class="form-control form-control-sm" id="pais" name="pais">
                 </div>
-                <div class="col-1 d-flex flex-column justify-content-end">
+                <div class="col-12 col-md-1 d-flex flex-column justify-content-end mt-3">
                     <button type="submit" class="btn btn-primary btn-sm text-white" >Buscar</button>
                 </div>
             </div>
