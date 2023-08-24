@@ -120,5 +120,13 @@
   }
 
 #app{
-    min-height: calc(100% - 10rem) !important;
+    min-height: calc(100% - 6rem) !important;
+
+    main{
+        margin-top: 0;
+    }
+}
+
+body{
+    height: 90% !important;
 }
