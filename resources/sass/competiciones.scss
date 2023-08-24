@@ -82,6 +82,32 @@
     justify-content: space-around;
 }
 
+.tags-list{
+
+    //cuando no tenga -table en la clase usar display: flex
+    justify-content: flex-start;
+    margin: 1rem 0;
+    height: 100%;
+
+    .tag{
+        
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+        // background-color: var(--mercedes-color);
+        color: white;
+        border-color: inherit;
+        box-shadow: inherit;
+
+        &:hover{
+            // background-color: var(--mercedes-color);
+            background: 0 0;
+            color: white;
+            border-color: #ff4500;
+            box-shadow: 0 0 0 2rem #ff4500 inset;
+        }
+    }
+
+}
 
 //media 900px
 @media (max-width: 900px) {

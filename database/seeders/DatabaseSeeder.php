@@ -15,14 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        Competicion::factory(300)->create();
+        // Competicion::factory(300)->create();
+        $this->call([
+            VehiculoSeeder::class,
+            JuegoSeeder::class,
+        ]);
     }
 
     //iniciar
 
     public function iniciar()
     {
-                $this->call([
+        $this->call([
             VueltasSeeder::class
         ]);
         return;

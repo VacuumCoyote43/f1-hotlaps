@@ -4,10 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Circuito;
 use App\Models\Competicion;
+use App\Models\Juego;
+use App\Models\Tag;
 use App\Models\User;
+use App\Models\Vehiculo;
 use App\Models\Vuelta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 use function PHPSTORM_META\map;
 
@@ -25,8 +29,6 @@ class CompeticionController extends Controller
         if(!empty($request->input('nombre'))){
             $nombre = $request->input('nombre');
             $competiciones = $competiciones->where('nombre', 'like', '%'.$nombre.'%');
-        }else{
-            $nombre = '';
         }
 
         if(!empty($request->input('user.name'))){
@@ -34,8 +36,23 @@ class CompeticionController extends Controller
             $competiciones = $competiciones->whereHas('users', function ($query) use ($user_name) {
                 $query->where('name', 'like', '%'.$user_name.'%');
             });
-        }else{
-            $user_name = '';
+        }
+
+        if(!empty($request->input('vehiculos_id'))){
+            $vehiculos_id = $request->input('vehiculos_id');
+            $competiciones = $competiciones->whereIn('vehiculo_id', $vehiculos_id);
+        }
+
+        if(!empty($request->input('juegos_id'))){
+            $juego_id = $request->input('juegos_id');
+            $competiciones = $competiciones->whereIn('juego_id', $juego_id);
+        }
+
+        if(!empty($request->input('tags'))){
+            $tags = $request->input('tags');
+            $competiciones = $competiciones->whereHas('tags', function ($query) use ($tags) {
+                $query->whereIn('tag_id', $tags);
+            });
         }
 
 
@@ -78,7 +95,9 @@ class CompeticionController extends Controller
         }])->with(['users' => function($query){
             $query->with('piloto')
             ->with('resultados_competicion');
-        }])->find($competicion_id);
+        }])->with('vehiculo')
+        ->with('tags')
+        ->find($competicion_id);
 
         //obtener los circuitos que no estan en la competicion
         $circuitos = Circuito::whereDoesntHave('competicion', function ($query) use ($competicion_id) {
@@ -101,8 +120,48 @@ class CompeticionController extends Controller
     //update
     public function update(Request $request)
     {
+
+        //revisar si el campo vehiculo_id existe o hay que crearlo
+        if(str_contains($request->input('vehiculo'), 'new:')){
+            $vehiculo_id = str_replace('new:', '', $request->input('vehiculo'));
+            $vehiculo = Vehiculo::where('modelo', $vehiculo_id)->first();
+
+            if(!$vehiculo){
+                $vehiculo = Vehiculo::create([
+                    'modelo' => $vehiculo_id,
+                ]);
+            }
+
+            $request->merge([
+                'vehiculo_id' => $vehiculo->id,
+            ]);
+        }
+
+        //revisar si el campo juego_id existe o hay que crearlo
+        if(str_contains($request->input('juego'), 'new:')){
+            $juego_id = str_replace('new:', '', $request->input('juego'));
+            $juego = Juego::where('nombre', $juego_id)->first();
+
+            if(!$juego){
+                $juego = Juego::create([
+                    'nombre' => $juego_id,
+                    'slug' => Str::str_slug($juego_id),
+                ]);
+            }
+
+            $request->merge([
+                'juego_id' => $juego->id,
+            ]);
+        }
+
+        //revisar si el campo tags existe o hay que crearlo
+        $tags = $this->check_tags($request->input('tags'));
+
         $competicion_id = $request->input('id');
         $competicion = Competicion::find($competicion_id);
+
+        //sync tags
+        $competicion->tags()->sync($tags);
         //montar un json con los puntos
         $puntos = [];
         for($i=1; $i<=$request->input('participantes'); $i++){
@@ -114,6 +173,31 @@ class CompeticionController extends Controller
 
         $competicion->update($request->all());
         return response()->json(['success' => 'Competicion actualizada correctamente']);
+    }
+
+    //check_tags
+    public function check_tags($tags)
+    {
+        $tags = array_map(function ($tag) {
+            if(str_contains($tag, 'new:')){
+                $tag = str_replace('new:', '', $tag);
+                if(!Tag::where('name', $tag)->first()){
+                    $tag = Tag::create([
+                        'name' => $tag,
+                        'slug' => Str::slug($tag),
+                    ]);
+                }else{
+                    $tag = Tag::where('name', $tag)->first();
+                }
+
+                $tag_id = $tag->id;
+            }else{
+                $tag_id = $tag;
+            }
+            return $tag_id;
+        }, $tags);
+
+        return $tags;
     }
 
     //show

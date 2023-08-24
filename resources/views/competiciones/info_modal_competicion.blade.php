@@ -51,7 +51,7 @@
                 Número de tandas (Nº de tandas)
             </h3>
             <p>
-                El número de tandas es el número de rondas que se realizarán en la competición.
+                El número de tandas es el número de rondas que se realizarán en cada circuito.
             </p>
 
             <h3>
@@ -69,11 +69,31 @@
             </p>
 
             <h3>
+                Vehiculo
+            </h3>
+            <p>
+                El vehiculo es el vehiculo que se utilizará en la competición.
+            </p>
+
+            <h3>
+                Juego
+            </h3>
+            <p>
+                El juego es el juego que se utilizará en la competición.
+            </p>
+
+            <h3>
+                Tags
+            </h3>
+            <p>
+                Los tags son palabras clave que se utilizarán para buscar la competición.
+            </p>
+            <h3>
                 Sistema de puntuación de pilotos
             </h3>
             <ul>
                 <li>
-                    El sistema de puntuación de pilotos es el sistema que se utilizará para puntuar a los pilotos en cada tanda.
+                    El sistema de puntuación de pilotos es el sistema que se utilizará para puntuar a los pilotos en cada circuito.
                 </li>
                 <li>
                     El sistema cogerá el número de pilotos que se haya configurado y mostrara un campo de texto para cada uno de ellos.

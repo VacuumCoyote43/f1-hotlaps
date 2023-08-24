@@ -31,4 +31,22 @@ class Competicion extends Model
         return $this->belongsToMany(Circuito::class, 'competiciones_has_circuitos', 'competicion_id', 'circuito_id')
         ->withTimestamps();
     }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class, 'tags_has_competiciones', 'competicion_id', 'tag_id')
+        ->withTimestamps();
+    }
+
+    //vehiculo
+    public function vehiculo()
+    {
+        return $this->belongsTo(Vehiculo::class);
+    }
+
+    //juego
+    public function juego()
+    {
+        return $this->belongsTo(Juego::class);
+    }
 }

@@ -176,8 +176,21 @@ a{
         overflow-x: scroll;
     }
 
+    .nav-link{
+        font-size: 0rem;
+
+        .icon-tabler{
+            width: 2rem !important;
+            height: 2rem !important;
+        }
+    }
+
     .btn-acciones{
         flex-direction: column;
+    }
+
+    .btn-option a{
+        font-size: 0.6rem;
     }
 }
 

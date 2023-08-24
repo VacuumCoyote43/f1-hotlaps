@@ -7,20 +7,7 @@ html {
 
 /* VARIABLES */
 
-:root {
-    --mercedes-color: #00d2be;
-    --redbull-color: #3671C6;
-    --ferrari-color: #dc0000;
-    --mclaren-color: #ff8700;
-    --aston-martin-color: #006f62;
-    --alpine-color: #0090ff;
-    --alphatauri-color: #2b4562;
-    --alfa-romeo-color: #900000;
-    --haas-color: #ffffff;
-    --williams-color: #005aff;
-    --hover-color: #38383f;
 
-}
 
 .table-container {
     width: 60%;
@@ -337,9 +324,9 @@ html {
         &-text{
             position: relative;
             bottom: 0rem;
-            width: 15rem;
+            // width: 15rem;
             flex-direction: column;
-            position: absolute;
+            // position: absolute;
 
             .team{
                 font-size: 0.8rem !important;
