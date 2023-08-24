@@ -28,6 +28,8 @@
             <source src="{{asset('video/f1_bg.mp4')}}" type="video/mp4">
             Tu navegador no soporta la reproducción de video.
         </video>
+    @else
+        <img src="{{asset('img/screen-bg.jpg')}}" alt="" class="image-background">
     @endif
     <div class="loading-overlay" style="display: none;">
         <div class="loading-spinner"></div>
