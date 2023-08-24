@@ -9,7 +9,7 @@ class Competicion extends Model
 {
     use HasFactory;
     protected $table = 'competiciones';
-    protected $fillable = ['id','nombre', 'publica', 'user_id', 'tandas', 'intentos', 'intentos_libres', 'puntos', 'participantes'];
+    protected $fillable = ['id','nombre', 'publica', 'user_id', 'tandas', 'intentos', 'intentos_libres', 'puntos', 'participantes', 'vehiculo_id', 'juego_id'];
 
     public function user()
     {

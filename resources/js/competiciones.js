@@ -234,7 +234,7 @@ $(document).ready(function () {
         window.history.replaceState({}, document.title, "/" + "competiciones/show/"+$('#comp_id').val());
     }
 
-    $('#delete_competicion').click(function () {
+    $('.delete_competicion').click(function () {
         let competicion = $(this).data('id');
 
         Swal.fire({
