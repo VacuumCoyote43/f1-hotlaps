@@ -121,6 +121,14 @@ class CompeticionController extends Controller
     public function update(Request $request)
     {
 
+
+
+        //revisar si el campo tags existe o hay que crearlo
+        $tags = $this->check_tags($request->input('tags'));
+
+        $competicion_id = $request->input('id');
+        $competicion = Competicion::find($competicion_id);
+
         //revisar si el campo vehiculo_id existe o hay que crearlo
         if(str_contains($request->input('vehiculo_id'), 'new:')){
             $vehiculo_id = str_replace('new:', '', $request->input('vehiculo'));
@@ -132,9 +140,7 @@ class CompeticionController extends Controller
                 ]);
             }
 
-            $request->merge([
-                'vehiculo_id' => $vehiculo->id,
-            ]);
+            $competicion->vehiculo_id = $vehiculo->id;
         }
 
         //revisar si el campo juego_id existe o hay que crearlo
@@ -149,16 +155,8 @@ class CompeticionController extends Controller
                 ]);
             }
 
-            $request->merge([
-                'juego_id' => $juego->id,
-            ]);
+            $competicion->juego_id = $juego->id;
         }
-
-        //revisar si el campo tags existe o hay que crearlo
-        $tags = $this->check_tags($request->input('tags'));
-
-        $competicion_id = $request->input('id');
-        $competicion = Competicion::find($competicion_id);
 
         //sync tags
         $competicion->tags()->sync($tags);
