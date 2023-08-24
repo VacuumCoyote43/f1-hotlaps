@@ -5,6 +5,7 @@
         <div class="card-body">
             <form class="form-user" novalidate="novalidate">
                 @csrf
+                <input type="hidden" name="id" value="{{@$user->id}}">
                 <div class="col-12">
                     <h4 class="mb-1">
                         <span class="align-middle">Información del piloto</span>

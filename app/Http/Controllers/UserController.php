@@ -26,10 +26,12 @@ class UserController extends Controller
 
         DB::beginTransaction();
         try {
+            $id = $request->input('id');
+
             $request->validate([
-                'name' => 'required|unique:users,name,id,'.$id,
-                'email' => 'required|unique:users,email,id,'.$id,
-                'dorsal' => 'required|unique:users,dorsal,id,'.$id,
+                'name' => 'required|unique:users,name,'.$id,
+                'email' => 'required|unique:users,email,'.$id,
+                'dorsal' => 'required|unique:users,dorsal,'.$id,
                 'piloto_id' => 'required',
             ]);
 
