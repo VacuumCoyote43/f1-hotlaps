@@ -25,7 +25,7 @@
             <p>Int. por tanda: {{$competicion->intentos}}</p>
         </div>
         <div class="col-6 col-sm-6 col-md-3 col-lg-3">
-            <a class="mostrarParticipantes nav-link" data-id="{{$competicion->id}}">Participantes: {{$competicion->users()->count()}}</a>
+            <a class="mostrarParticipantes text-white" data-id="{{$competicion->id}}">Participantes: {{$competicion->users()->count()}}</a>
         </div>
     </div>
     <div class="tags-list">

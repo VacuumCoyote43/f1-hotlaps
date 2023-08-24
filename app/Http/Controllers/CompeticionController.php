@@ -216,12 +216,23 @@ class CompeticionController extends Controller
                 $query->where('user_id', $user->id);
             })->first();
 
-            if($comp){
-                $mensaje = 'Ya estas en la competicion';
+            //revisar el cupo de la competicion
+            $competicion = Competicion::find($competicion_id);
+
+            if($competicion->participantes == $competicion->users->count()){
+                $mensaje = 'La competicion ya tiene el numero maximo de participantes';
+                if($competicion->publica == 0){
+                    return redirect()->route('competiciones.index', ['tipo' => 3, 'mensaje' => $mensaje]);
+                }
             }else{
-                $comp = Competicion::find($competicion_id);
-                $comp->users()->attach($user->id);
+                if($comp){
+                    $mensaje = 'Ya estas en la competicion';
+                }else{
+                    $comp = Competicion::find($competicion_id);
+                    $comp->users()->attach($user->id);
+                }
             }
+
 
         }
 
@@ -322,10 +333,13 @@ class CompeticionController extends Controller
         $user_id = $request->input('piloto');
 
         $competicion = Competicion::find($competicion_id);
+        if($competicion->participantes == $competicion->users->count()){
+            return response()->json(['error' => 'La competicion ya tiene el numero maximo de participantes'], 400);
+        }
 
         $competicion->users()->attach($user_id);
 
-        return response()->json(['success' => 'Piloto añadido correctamente']);
+        return response()->json(['success' => 'Piloto añadido correctamente'], 200);
     }
 
     //store

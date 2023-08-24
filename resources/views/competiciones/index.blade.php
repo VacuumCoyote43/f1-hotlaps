@@ -125,6 +125,9 @@
             @endif
         </div>
     </div>
+    @if(!empty($_GET['mensaje']))
+        <input type="hidden" id="mssg-listado" value="{{$_GET['mensaje']}}">
+    @endif
 </div>
 @endsection
 

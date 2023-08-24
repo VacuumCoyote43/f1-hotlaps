@@ -29,3 +29,23 @@
     }
 
 }
+
+@media (max-width: 900px) {
+    .driver-info {
+        flex-direction: row !important;
+        min-width: 16rem;
+        justify-content: space-evenly;
+        
+        .team{
+            font-size: 0.6rem !important;
+        }
+
+        .driver-surname{
+            font-size: 0.9rem !important;
+        }
+    }
+
+    .table-container tr.table-content td img {
+        height: 5rem !important;
+    }
+}

@@ -2,6 +2,7 @@
 
 @section('vite-css')
     @vite('resources/sass/preview-competicion.scss')
+    @vite('resources/sass/podio.scss')
 @endsection
 
 @section('content')

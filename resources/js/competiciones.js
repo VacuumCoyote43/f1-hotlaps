@@ -183,6 +183,7 @@ $(document).ready(function () {
             },
             error: function(response){
                 console.log(response);
+                toastr.error(response.responseJSON.error);
                 $('.loading-overlay').fadeOut();
             }
         });
@@ -232,6 +233,22 @@ $(document).ready(function () {
         toastr.success($('#mssg').val());
         //remove the message from the url
         window.history.replaceState({}, document.title, "/" + "competiciones/show/"+$('#comp_id').val());
+    }
+
+    if($('#mssg-listado').length){
+        Swal.fire({
+            title: 'Cupo de pilotos completado',
+            text: $('#mssg-listado').val(),
+            icon: 'warning',
+            theme: 'dark',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Ok'
+            }).then((result) => {
+                window.history.replaceState({}, document.title, "/" + "competiciones?tipo=3");
+            }
+        );
+
+        //remove the message from the url
     }
 
     $('.delete_competicion').click(function () {
