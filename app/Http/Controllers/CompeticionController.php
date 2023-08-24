@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Circuito;
 use App\Models\Competicion;
 use App\Models\Juego;
+use App\Models\Resultado;
 use App\Models\Tag;
 use App\Models\User;
 use App\Models\Vehiculo;
@@ -384,7 +385,7 @@ class CompeticionController extends Controller
                     'juego_id' => $juego->id,
                 ]);
             }
-            
+
             $tags = $this->check_tags($request->input('tags'));
 
             $competicion = Competicion::create($request->all());
@@ -407,6 +408,31 @@ class CompeticionController extends Controller
             $competicion->users()->detach($user_id);
             DB::commit();
             return response()->json(['mensaje' => 'Usuario eliminado correctamente'], 200);
+        } catch (\Exception $e) {
+            DB::rollback();
+            return response()->json($e->getMessage(), 500);
+        }
+
+    }
+
+    //delete_competicion
+    public function delete_competicion($competicion_id)
+    {
+        DB::beginTransaction();
+        try{
+            $competicion = Competicion::find($competicion_id);
+            //eliminar las vueltas de los circuitos de la competicion
+            $competicion->circuitos()->detach();
+            //eliminar los usuarios de la competicion
+            $competicion->users()->detach();
+            //eliminar los tags de la competicion
+            $competicion->tags()->detach();
+            //los registros de la tabla vueltas que esten en la competicion
+            $vueltas = Vuelta::where('competicion_id', $competicion_id)->delete();
+            $resultados = Resultado::where('competicion_id', $competicion_id)->delete();
+            $competicion->delete();
+            DB::commit();
+            return response()->json(['mensaje' => 'Competicion eliminada correctamente'], 200);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json($e->getMessage(), 500);

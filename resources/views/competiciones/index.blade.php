@@ -104,13 +104,13 @@
                                 @include('icons.arrow-right', ['color' => '#ffffff'])
                             </a>
                         @if($user_admin->id == $competition->user_id || $user_admin->es_admin)
-                        <a class="btn btn-warning" href="{{route('competiciones.edit', ['id' => $competition->id])}}">
+                            <a class="btn btn-warning" href="{{route('competiciones.edit', ['id' => $competition->id])}}">
                                 @include('icons.edit-circle', ['color' => '#000000'])
                             </a>
-                            <button type="submit" class="btn btn-danger">
+                            <a class="btn btn-danger" href="{{route('competiciones.delete_competicion', ['id' => $competition->id])}}">
                                 @include('icons.equis', ['color' => '#ffffff' , 'width' => '24', 'height' => '24'])
-                            </button>
-                            @endif
+                            </a>
+                        @endif
                         </div>
                     </td>
                 </tr>
