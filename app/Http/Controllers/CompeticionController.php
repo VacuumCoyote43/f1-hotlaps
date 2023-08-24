@@ -141,6 +141,8 @@ class CompeticionController extends Controller
             }
 
             $competicion->vehiculo_id = $vehiculo->id;
+        }else{
+            $competicion->vehiculo_id = $request->input('vehiculo_id');
         }
 
         //revisar si el campo juego_id existe o hay que crearlo
@@ -156,6 +158,8 @@ class CompeticionController extends Controller
             }
 
             $competicion->juego_id = $juego->id;
+        }else{
+            $competicion->juego_id = $request->input('juego_id');
         }
 
         //sync tags
