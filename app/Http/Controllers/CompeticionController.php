@@ -351,7 +351,45 @@ class CompeticionController extends Controller
                 'publica' => $request->input('publica') == 'publica' ? 1 : 0,
             ]);
 
+
+            //revisar si el campo vehiculo_id existe o hay que crearlo
+            if(str_contains($request->input('vehiculo_id'), 'new:')){
+                $vehiculo_id = str_replace('new:', '', $request->input('vehiculo'));
+                $vehiculo = Vehiculo::where('modelo', $vehiculo_id)->first();
+
+                if(!$vehiculo){
+                    $vehiculo = Vehiculo::create([
+                        'modelo' => $vehiculo_id,
+                    ]);
+                }
+
+                $request->merge([
+                    'vehiculo_id' => $vehiculo->id,
+                ]);
+            }
+
+            //revisar si el campo juego_id existe o hay que crearlo
+            if(str_contains($request->input('juego_id'), 'new:')){
+                $juego_id = str_replace('new:', '', $request->input('juego'));
+                $juego = Juego::where('nombre', $juego_id)->first();
+
+                if(!$juego){
+                    $juego = Juego::create([
+                        'nombre' => $juego_id,
+                        'slug' => Str::str_slug($juego_id),
+                    ]);
+                }
+
+                $request->merge([
+                    'juego_id' => $juego->id,
+                ]);
+            }
+            
+            $tags = $this->check_tags($request->input('tags'));
+
             $competicion = Competicion::create($request->all());
+            //sync tags
+            $competicion->tags()->sync($tags);
             DB::commit();
             return response()->json(['mensaje' => 'Competicion creada correctamente', 'competicion_id' => $competicion->id], 200);
         } catch (\Exception $e) {
