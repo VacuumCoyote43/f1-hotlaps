@@ -45,12 +45,12 @@
                             class="form-input text"/>
                     </div>
                     <div class="form-element">
-                        <span class="login-label">Password</span>
+                        <span class="login-label">Contraseña</span>
                         <input id="password" type="password" @error('password') is-invalid @enderror name="password"
                             class="form-input text" />
                     </div>
                     <div class="form-element">
-                        <span class="login-label">Confirmar password</span>
+                        <span class="login-label">Confirmar</span>
                         <input id="password_confirmation" type="password" @error('password') is-invalid @enderror name="password_confirmation"
                             class="form-input text" />
                     </div>
