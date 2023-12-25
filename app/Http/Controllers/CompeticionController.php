@@ -243,7 +243,7 @@ class CompeticionController extends Controller
                     ->select('users.name', 'users.dorsal', 'pilotos.src', 'resultados.*')
                     ->leftjoin('pilotos', 'pilotos.id', '=', 'users.piloto_id');
             }])->orderBy('circuitos.id', 'desc');
-        }])->find($competicion_id);
+        }])->with('users')->find($competicion_id);
 
         $resultados = DB::table('resultados_competicion')
         ->join('users', 'users.id', '=', 'user_id')

@@ -25,7 +25,7 @@
 <body>
     @if(!$isMobile)
         <video autoplay loop id="video-background" muted>
-            <source src="{{asset('video/f1_bg.mp4')}}" type="video/mp4">
+            <source src="{{asset('video/bg.mp4')}}" type="video/mp4">
             Tu navegador no soporta la reproducción de video.
         </video>
     @else
