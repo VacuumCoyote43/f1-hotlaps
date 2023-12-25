@@ -183,6 +183,7 @@ $(document).ready(function () {
             },
             error: function(response){
                 console.log(response);
+                toastr.error(response.responseJSON.error);
                 $('.loading-overlay').fadeOut();
             }
         });
@@ -233,7 +234,197 @@ $(document).ready(function () {
         //remove the message from the url
         window.history.replaceState({}, document.title, "/" + "competiciones/show/"+$('#comp_id').val());
     }
+
+    if($('#mssg-listado').length){
+        Swal.fire({
+            title: 'Cupo de pilotos completado',
+            text: $('#mssg-listado').val(),
+            icon: 'warning',
+            theme: 'dark',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Ok'
+            }).then((result) => {
+                window.history.replaceState({}, document.title, "/" + "competiciones?tipo=3");
+            }
+        );
+
+        //remove the message from the url
+    }
+
+    $('.delete_competicion').click(function () {
+        let competicion = $(this).data('id');
+
+        Swal.fire({
+            title: '¿Estas seguro?',
+            text: "No podras revertir esta acción",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Si, eliminar',
+            cancelButtonText: 'Cancelar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                $('#loading-overlay').fadeIn();
+                $.ajax({
+                    url: '/competiciones/delete_competicion/'+competicion,
+                    type: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response){
+                        //add timer to toast then reload
+                        toastr.success('Competicion eliminada correctamente');
+                        window.location.reload();
+                    },
+                    error: function(response){
+                        console.log(response);
+                        $('.loading-overlay').fadeOut();
+                    }
+                });
+            }
+        });
+    });
+
+
+    initSelect2();
 });
+
+function initSelect2(){
+    $('#vehiculo').select2({
+        placeholder: 'Selecciona un vehiculo',
+        containerCssClass: 'form-select',
+        ajax: {
+            url: '/vehiculos/search',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    search: params.term,
+                };
+            },
+            processResults: function (data) {
+                return {
+                    results:$.map(data, function (item) {
+                        return {
+                          id:item.id,
+                          text:item.text
+                        }
+                      })
+                };
+            }
+        },
+        createTag: function (params) {
+            var term = $.trim(params.term);
+
+            if (term === '') {
+              return null;
+            }
+
+            return {
+              id: 'new:'+term,
+              text: term,
+              newTag: true // add additional parameters
+            }
+        },
+        minimumInputLength: 2,
+        tags: $('#vehiculo').data('dynamic') == 1 ? true : false,
+    });
+
+    if($('#vehiculo').data('id') != ''){
+        let id = $('#vehiculo').data('id');
+        $('#vehiculo').val(id).trigger('change');
+    }
+
+    $('#juego').select2({
+        placeholder: 'Selecciona un juego',
+        containerCssClass: 'form-select',
+        ajax: {
+            url: '/juegos/search',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    search: params.term,
+                };
+            },
+            processResults: function (data) {
+                return {
+                    results:$.map(data, function (item) {
+                        console.log(item);
+                        return {
+                          id:item.id,
+                          text:item.text
+                        }
+                      })
+                };
+            },
+        },
+        createTag: function (params) {
+            var term = $.trim(params.term);
+
+            if (term === '') {
+              return null;
+            }
+
+            return {
+              id: 'new:'+term,
+              text: term,
+              newTag: true // add additional parameters
+            }
+        },
+        minimumInputLength: 3,
+        tags: $('#juego').data('dynamic') == 1 ? true : false,
+    });
+
+    if($('#juego').data('id') != ''){
+        let id = $('#juego').data('id');
+        $('#juego').val(id).trigger('change');
+    }
+
+    $('#tags').select2({
+        placeholder: 'Selecciona varios tags',
+        containerCssClass: 'form-select',
+        ajax: {
+            url: '/tags/search',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+                return {
+                    search: params.term,
+                };
+            },
+            processResults: function (data) {
+                return {
+                    results:$.map(data, function (item) {
+                        console.log(item);
+                        return {
+                          id:item.id,
+                          text:item.text
+                        }
+                      })
+                };
+            }
+        },
+        createTag: function (params) {
+            var term = $.trim(params.term);
+
+            if (term === '') {
+              return null;
+            }
+
+            return {
+              id: 'new:'+term,
+              text: term,
+              newTag: true // add additional parameters
+            }
+        },
+        minimumInputLength: 1,
+        tags: $('#tags').data('dynamic') == 1 ? true : false,
+        multiple: true,
+    });
+
+}
 
 
 function generarListadoPuntos(total){

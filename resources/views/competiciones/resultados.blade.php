@@ -41,13 +41,13 @@
                                     @php
                                         $target = 'lap-'.$resultado['user']->id.$i.$vuelta->id;
                                     @endphp
-                                    @if ($vuelta->tiempo < $personal_fastter[$resultado['user']->id]['lap'] || $personal_fastter[$resultado['user']->id]['lap'] == null && $vuelta->tiempo != 'DNF' && !$vuelta->dnf && !$vuelta->offtrack)
+                                    @if (($vuelta->tiempo < $personal_fastter[$resultado['user']->id]['lap'] || $personal_fastter[$resultado['user']->id]['lap'] == null) && $vuelta->tiempo != '9:99:998' && !$vuelta->dnf && !$vuelta->offtrack && $vuelta->tiempo != null)
                                         @php
                                             $personal_fastter[$resultado['user']->id]['lap'] = $vuelta->tiempo;
                                             $personal_fastter[$resultado['user']->id]['target'] = $target;
-                                        @endphp
+                                            @endphp
                                         @if($ab_fastter == null || $ab_fastter > $vuelta->tiempo)
-                                            @php
+                                        @php
                                                 $ab_fastter = $vuelta->tiempo;
                                                 $ab_fastter_target = $target;
                                             @endphp

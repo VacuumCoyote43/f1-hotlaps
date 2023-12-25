@@ -3,12 +3,6 @@
 
 @section('content')
 
-@if(!$isMobile)
-    <video autoplay loop id="video-background" muted>
-        <source src="{{asset('video/f1_bg.mp4')}}" type="video/mp4">
-        Tu navegador no soporta la reproducción de video.
-    </video>
-@endif
 {{-- login.css is in resources --}}
 <div class="icon-img">
     <img src="{{asset('img/logo.png')}}" alt="">
@@ -32,10 +26,15 @@
                         <input id="password" type="password" @error('password') is-invalid @enderror name="password"
                             class="form-input text" />
                     </div>
-                    <div class="form-element">
+                    <div class="form-element d-flex flex-column">
                         <button type="submit" class="form-input button">
                             {{ __('Login') }}
                         </button>
+                        {{-- forgot password --}}
+                        <a href="{{ route('password.request') }}" class="form-input button">
+                            {{ __('Forgot Your Password?') }}
+                        </a>
+
                     </div>
                 </div>
             </form>

@@ -25,8 +25,21 @@
             <p>Int. por tanda: {{$competicion->intentos}}</p>
         </div>
         <div class="col-6 col-sm-6 col-md-3 col-lg-3">
-            <a class="mostrarParticipantes nav-link" data-id="{{$competicion->id}}">Participantes: {{$competicion->users()->count()}}</a>
+            <a class="mostrarParticipantes text-white" data-id="{{$competicion->id}}">Participantes: {{$competicion->users()->count()}}</a>
         </div>
+    </div>
+    <div class="tags-list">
+        @foreach ($competicion->tags as $tag)
+            <a href="{{route('competiciones.index', ['tipo' => 3, 'tags' => [$tag->id]])}}">
+                <span class="badge tag">{{$tag->name}}</span>
+            </a>
+        @endforeach
+        <a href="{{route('competiciones.index', ['tipo' => 3, 'vehiculos_id' => [$competicion->vehiculo_id]])}}">
+            <span class="badge tag vehiculo">{{@$competicion->vehiculo->modelo}}</span>
+        </a>
+        <a href="{{route('competiciones.index', ['tipo' => 3, 'juegos_id' => [$competicion->juego_id]])}}">
+            <span class="badge tag vehiculo">{{@$competicion->juego->nombre}}</span>
+        </a>
     </div>
 </div>
 

@@ -61,7 +61,7 @@ $(document).ready(function() {
 
         let url ='';
 
-        if(typeof $('#password') == undefined){
+        if(typeof $('#password').val() == 'undefined'){
             url = '/user/update';
         }else{
             url = '/user/store';

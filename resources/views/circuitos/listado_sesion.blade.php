@@ -21,8 +21,10 @@
                         @endphp
                         @if ($vuelta->tiempo < $personal_fastter[$resultado['user']->id]['lap'] || $personal_fastter[$resultado['user']->id]['lap'] == null && $vuelta->tiempo != 'DNF' && !$vuelta->dnf && !$vuelta->offtrack)
                             @php
-                                $personal_fastter[$resultado['user']->id]['lap'] = $vuelta->tiempo;
-                                $personal_fastter[$resultado['user']->id]['target'] = $target;
+                                if(!isset($fastter_lap->user_id) || $vuelta->user_id != $fastter_lap->user_id){
+                                    $personal_fastter[$resultado['user']->id]['lap'] = $vuelta->tiempo;
+                                    $personal_fastter[$resultado['user']->id]['target'] = $target;
+                                }
                             @endphp
                         @endif
 

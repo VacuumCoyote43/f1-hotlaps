@@ -15,19 +15,31 @@
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    @if(str_contains(request()->url(),'competiciones'))
+        <link rel="stylesheet" href="https://www.formula1.com/etc/designs/fom-website/libs.min.css">
+    @endif
 
     @vite(['resources/sass/app.scss', 'resources/sass/footer.scss'])
     @yield('vite-css')
 </head>
 <body>
+    @if(!$isMobile)
+        <video autoplay loop id="video-background" muted>
+            <source src="{{asset('video/bg.mp4')}}" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+    @else
+        <img src="{{asset('img/screen-bg.jpg')}}" alt="" class="image-background">
+    @endif
     <div class="loading-overlay" style="display: none;">
         <div class="loading-spinner"></div>
     </div>
+    @auth
+        @include('layouts.navbar')
+    @endauth
     <div id="app">
         <main>
-            @auth
-                @include('layouts.navbar')
-            @endauth
+
             <div class="mt-4 app-content">
                 @yield('content')
             </div>

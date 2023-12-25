@@ -4,10 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Circuito;
 use App\Models\Competicion;
+use App\Models\Juego;
+use App\Models\Resultado;
+use App\Models\Tag;
 use App\Models\User;
+use App\Models\Vehiculo;
 use App\Models\Vuelta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 use function PHPSTORM_META\map;
 
@@ -25,8 +30,6 @@ class CompeticionController extends Controller
         if(!empty($request->input('nombre'))){
             $nombre = $request->input('nombre');
             $competiciones = $competiciones->where('nombre', 'like', '%'.$nombre.'%');
-        }else{
-            $nombre = '';
         }
 
         if(!empty($request->input('user.name'))){
@@ -34,8 +37,23 @@ class CompeticionController extends Controller
             $competiciones = $competiciones->whereHas('users', function ($query) use ($user_name) {
                 $query->where('name', 'like', '%'.$user_name.'%');
             });
-        }else{
-            $user_name = '';
+        }
+
+        if(!empty($request->input('vehiculos_id'))){
+            $vehiculos_id = $request->input('vehiculos_id');
+            $competiciones = $competiciones->whereIn('vehiculo_id', $vehiculos_id);
+        }
+
+        if(!empty($request->input('juegos_id'))){
+            $juego_id = $request->input('juegos_id');
+            $competiciones = $competiciones->whereIn('juego_id', $juego_id);
+        }
+
+        if(!empty($request->input('tags'))){
+            $tags = $request->input('tags');
+            $competiciones = $competiciones->whereHas('tags', function ($query) use ($tags) {
+                $query->whereIn('tag_id', $tags);
+            });
         }
 
 
@@ -78,7 +96,9 @@ class CompeticionController extends Controller
         }])->with(['users' => function($query){
             $query->with('piloto')
             ->with('resultados_competicion');
-        }])->find($competicion_id);
+        }])->with('vehiculo')
+        ->with('tags')
+        ->find($competicion_id);
 
         //obtener los circuitos que no estan en la competicion
         $circuitos = Circuito::whereDoesntHave('competicion', function ($query) use ($competicion_id) {
@@ -101,8 +121,50 @@ class CompeticionController extends Controller
     //update
     public function update(Request $request)
     {
+
+
+
+        //revisar si el campo tags existe o hay que crearlo
+        $tags = $this->check_tags($request->input('tags'));
+
         $competicion_id = $request->input('id');
         $competicion = Competicion::find($competicion_id);
+
+        //revisar si el campo vehiculo_id existe o hay que crearlo
+        if(str_contains($request->input('vehiculo_id'), 'new:')){
+            $vehiculo_id = str_replace('new:', '', $request->input('vehiculo'));
+            $vehiculo = Vehiculo::where('modelo', $vehiculo_id)->first();
+
+            if(!$vehiculo){
+                $vehiculo = Vehiculo::create([
+                    'modelo' => $vehiculo_id,
+                ]);
+            }
+
+            $competicion->vehiculo_id = $vehiculo->id;
+        }else{
+            $competicion->vehiculo_id = $request->input('vehiculo_id');
+        }
+
+        //revisar si el campo juego_id existe o hay que crearlo
+        if(str_contains($request->input('juego_id'), 'new:')){
+            $juego_id = str_replace('new:', '', $request->input('juego'));
+            $juego = Juego::where('nombre', $juego_id)->first();
+
+            if(!$juego){
+                $juego = Juego::create([
+                    'nombre' => $juego_id,
+                    'slug' => Str::str_slug($juego_id),
+                ]);
+            }
+
+            $competicion->juego_id = $juego->id;
+        }else{
+            $competicion->juego_id = $request->input('juego_id');
+        }
+
+        //sync tags
+        $competicion->tags()->sync($tags);
         //montar un json con los puntos
         $puntos = [];
         for($i=1; $i<=$request->input('participantes'); $i++){
@@ -114,6 +176,31 @@ class CompeticionController extends Controller
 
         $competicion->update($request->all());
         return response()->json(['success' => 'Competicion actualizada correctamente']);
+    }
+
+    //check_tags
+    public function check_tags($tags)
+    {
+        $tags = array_map(function ($tag) {
+            if(str_contains($tag, 'new:')){
+                $tag = str_replace('new:', '', $tag);
+                if(!Tag::where('name', $tag)->first()){
+                    $tag = Tag::create([
+                        'name' => $tag,
+                        'slug' => Str::slug($tag),
+                    ]);
+                }else{
+                    $tag = Tag::where('name', $tag)->first();
+                }
+
+                $tag_id = $tag->id;
+            }else{
+                $tag_id = $tag;
+            }
+            return $tag_id;
+        }, $tags);
+
+        return $tags;
     }
 
     //show
@@ -129,12 +216,23 @@ class CompeticionController extends Controller
                 $query->where('user_id', $user->id);
             })->first();
 
-            if($comp){
-                $mensaje = 'Ya estas en la competicion';
+            //revisar el cupo de la competicion
+            $competicion = Competicion::find($competicion_id);
+
+            if($competicion->participantes == $competicion->users->count()){
+                $mensaje = 'La competicion ya tiene el numero maximo de participantes';
+                if($competicion->publica == 0){
+                    return redirect()->route('competiciones.index', ['tipo' => 3, 'mensaje' => $mensaje]);
+                }
             }else{
-                $comp = Competicion::find($competicion_id);
-                $comp->users()->attach($user->id);
+                if($comp){
+                    $mensaje = 'Ya estas en la competicion';
+                }else{
+                    $comp = Competicion::find($competicion_id);
+                    $comp->users()->attach($user->id);
+                }
             }
+
 
         }
 
@@ -145,7 +243,7 @@ class CompeticionController extends Controller
                     ->select('users.name', 'users.dorsal', 'pilotos.src', 'resultados.*')
                     ->leftjoin('pilotos', 'pilotos.id', '=', 'users.piloto_id');
             }])->orderBy('circuitos.id', 'desc');
-        }])->find($competicion_id);
+        }])->with('users')->find($competicion_id);
 
         $resultados = DB::table('resultados_competicion')
         ->join('users', 'users.id', '=', 'user_id')
@@ -235,10 +333,13 @@ class CompeticionController extends Controller
         $user_id = $request->input('piloto');
 
         $competicion = Competicion::find($competicion_id);
+        if($competicion->participantes == $competicion->users->count()){
+            return response()->json(['error' => 'La competicion ya tiene el numero maximo de participantes'], 400);
+        }
 
         $competicion->users()->attach($user_id);
 
-        return response()->json(['success' => 'Piloto añadido correctamente']);
+        return response()->json(['success' => 'Piloto añadido correctamente'], 200);
     }
 
     //store
@@ -265,7 +366,45 @@ class CompeticionController extends Controller
                 'publica' => $request->input('publica') == 'publica' ? 1 : 0,
             ]);
 
+
+            //revisar si el campo vehiculo_id existe o hay que crearlo
+            if(str_contains($request->input('vehiculo_id'), 'new:')){
+                $vehiculo_id = str_replace('new:', '', $request->input('vehiculo'));
+                $vehiculo = Vehiculo::where('modelo', $vehiculo_id)->first();
+
+                if(!$vehiculo){
+                    $vehiculo = Vehiculo::create([
+                        'modelo' => $vehiculo_id,
+                    ]);
+                }
+
+                $request->merge([
+                    'vehiculo_id' => $vehiculo->id,
+                ]);
+            }
+
+            //revisar si el campo juego_id existe o hay que crearlo
+            if(str_contains($request->input('juego_id'), 'new:')){
+                $juego_id = str_replace('new:', '', $request->input('juego'));
+                $juego = Juego::where('nombre', $juego_id)->first();
+
+                if(!$juego){
+                    $juego = Juego::create([
+                        'nombre' => $juego_id,
+                        'slug' => Str::str_slug($juego_id),
+                    ]);
+                }
+
+                $request->merge([
+                    'juego_id' => $juego->id,
+                ]);
+            }
+
+            $tags = $this->check_tags($request->input('tags'));
+
             $competicion = Competicion::create($request->all());
+            //sync tags
+            $competicion->tags()->sync($tags);
             DB::commit();
             return response()->json(['mensaje' => 'Competicion creada correctamente', 'competicion_id' => $competicion->id], 200);
         } catch (\Exception $e) {
@@ -283,6 +422,31 @@ class CompeticionController extends Controller
             $competicion->users()->detach($user_id);
             DB::commit();
             return response()->json(['mensaje' => 'Usuario eliminado correctamente'], 200);
+        } catch (\Exception $e) {
+            DB::rollback();
+            return response()->json($e->getMessage(), 500);
+        }
+
+    }
+
+    //delete_competicion
+    public function delete_competicion($competicion_id)
+    {
+        DB::beginTransaction();
+        try{
+            $competicion = Competicion::find($competicion_id);
+            //eliminar las vueltas de los circuitos de la competicion
+            $competicion->circuitos()->detach();
+            //eliminar los usuarios de la competicion
+            $competicion->users()->detach();
+            //eliminar los tags de la competicion
+            $competicion->tags()->detach();
+            //los registros de la tabla vueltas que esten en la competicion
+            $vueltas = Vuelta::where('competicion_id', $competicion_id)->delete();
+            $resultados = Resultado::where('competicion_id', $competicion_id)->delete();
+            $competicion->delete();
+            DB::commit();
+            return response()->json(['mensaje' => 'Competicion eliminada correctamente'], 200);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json($e->getMessage(), 500);

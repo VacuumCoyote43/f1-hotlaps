@@ -1,6 +1,13 @@
+let piloto_selected = null;
+
 $(document).ready(function () {
     $('#add_time').click(function () {
         $('#modal_registro').modal('show');
+        $('#tiempo').attr('disabled',false);
+        $('#offtrack').attr('disabled',false);
+        if(piloto_selected != null){
+            $('#user_id').val(piloto_selected);
+        }
     });
 
     $('.btn-tab').click(function () {
@@ -13,19 +20,23 @@ $(document).ready(function () {
         cargarLeaderBoard(circuito,tanda,es_libre,competicion_id);
     });
 
+    $('#user_id').change(function () {
+        piloto_selected = $(this).val();
+    });
+
     $('#save_registro').click(function () {
         let data = $('#form-registro').serializeArray();
         let circuito = $(this).data('circuito');
         let competicion_id = $('#comp_id').val();
         console.log(data);
         $.ajax({
-            url: '/circuitos/'+circuito+'/registro',
+            url: '/circuitos/'+circuito+'/'+competicion_id+'/registro',
             type: 'POST',
             data: data,
             success: function (response) {
                 toastr.success('Registro añadido correctamente');
                 $('#modal_registro').modal('hide');
-                cargarLeaderBoard(circuito,response.tanda,response.es_libre ? true : false, competicion_id);
+                cargarLeaderBoard(circuito,response.tanda,response.es_libre == 1 ? true : false, competicion_id);
                 $('#form-registro')[0].reset();
             },
             error: function (response) {
@@ -60,9 +71,9 @@ $(document).ready(function () {
 
     $('#save_sesion').click(function () {
         let circuito = $(this).data('circuito');
-
+        let competicion_id = $(this).data('competicion');
         $.ajax({
-            url: '/circuitos/save_sesion/'+circuito,
+            url: '/circuitos/save_sesion/'+circuito+'/'+competicion_id,
             type: 'POST',
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -72,7 +83,7 @@ $(document).ready(function () {
                 toastr.success('Sesion guardada correctamente');
                 $('#modal_registro').modal('hide');
 
-                window.location.href = '/competiciones/'+response.competicion_id;
+                window.location.href = '/competiciones/show/'+response.competicion_id;
             },
             error: function (response) {
                 toastr.error(response.responseJSON.error);
@@ -85,6 +96,34 @@ $(document).ready(function () {
         $('#tiempo').attr('disabled',$(this).is(':checked'));
         $('#offtrack').attr('disabled',$(this).is(':checked'));
     });
+
+    $('#tiempo').change(function () {
+
+        if($(this).val() != ''){
+
+           //formatee el tiempo
+            let tiempo = $(this).val();
+            if(tiempo.includes('OT ')){
+                tiempo = tiempo.replace('OT ', '');
+                $('#offtrack').prop('checked',true);
+            }
+            let tiempo_array = tiempo.split(':');
+            let minutos = tiempo_array[0];
+            let segundos = tiempo_array[1].split('.');
+            let milisegundos = segundos[1];
+            segundos = segundos[0];
+
+            if(segundos.length == 1){
+                segundos = '0'+segundos;
+            }
+            if(milisegundos.length == 1){
+                milisegundos = '0'+milisegundos;
+            }
+
+            $(this).val(minutos+':'+segundos+':'+milisegundos);
+        }
+    });
+
 });
 
 

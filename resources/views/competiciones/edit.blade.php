@@ -68,6 +68,40 @@
                         <input id="participantes" name="participantes" type="text"class=" form-control form-control-sm" placeholder="participantes" value="{{@$competicion->participantes}}">
                     </div>
                 </div>
+                <div class="col-lg-2 col-md-8 col-12">
+                    <div class="form-group">
+                        <label for="vehiculo">Vehículo:</label>
+                        <select id="vehiculo" style="width: 100%;" name="vehiculo_id" data-id="{{@$competicion->vehiculo_id}}" data-name="{{@$competicion->vehiculo->modelo}}">
+                            @if(isset($competicion->vehiculo_id))
+                                <option value="{{$competicion->vehiculo_id}}" selected>{{$competicion->vehiculo->modelo}}</option>
+                            @endif
+                        </select>
+                      </div>
+                </div>
+                {{-- juegos --}}
+                <div class="col-lg-2 col-md-8 col-12">
+                    <div class="form-group">
+                        <label for="juego">Juego:</label>
+                        <select id="juego" style="width: 100%;" name="juego_id" data-id="{{@$competicion->juego_id}}">
+                            @if(isset($competicion->juego_id))
+                            <option value="{{$competicion->juego_id}}" selected>{{$competicion->juego->nombre}}</option>
+                            @endif
+                        </select>
+                    </div>
+                </div>
+                {{-- tags --}}
+                <div class="col-lg-2 col-md-8 col-12">
+                    <div class="form-group">
+                        <label for="tags">Tags:</label>
+                        <select id="tags" style="width: 100%;" name="tags[]" multiple>
+                            @if(isset($competicion->tags))
+                                @foreach ($competicion->tags as $tag)
+                                    <option value="{{$tag->id}}" selected>{{$tag->name}}</option>
+                                @endforeach
+                            @endif
+                        </select>
+                      </div>
+                </div>
             </div>
             <div class="mt-5 ">
                 <h3>Sistema de puntuación de pilotos</h3>

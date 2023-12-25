@@ -79,14 +79,18 @@ class CircuitoController extends Controller
             $tanda_actual['tanda']= 0;
         }
 
-        $fastter_lap = $circuito->vueltas()->with(['user' => function($query){ $query->with('piloto');}])->where('es_libre', 0)->orderBy('tiempo', 'asc')->first();
+        $fastter_lap = Vuelta::where('circuito_id', $circuito_id)->with(['user' => function($query){ $query->with('piloto');}])
+        ->where('es_libre', 0)
+        ->where('dnf', 0)
+        ->where('offtrack', 0)
+        ->orderBy('tiempo', 'asc')->first();
 
         return view('circuitos.sesion', compact('circuito', 'son_libres', 'tanda_actual', 'fastter_lap'));
     }
 
     //save_registro
 
-    public function save_registro(Request $request, $circuito_id)
+    public function save_registro(Request $request, $circuito_id, $competicion_id)
     {
         DB::beginTransaction();
         try {
@@ -98,9 +102,9 @@ class CircuitoController extends Controller
                 'es_libre' => 'required',
             ]);
 
-            $competicion = Competicion::find($request->competicion_id);
+            $competicion = Competicion::find($competicion_id);
             if(!$request->es_libre){
-                if($competicion->tandas <= $request->tanda){
+                if($competicion->tandas < $request->tanda){
                     DB::rollback();
                     return response()->json(['error' => 'No se puede guardar la vuelta, la tanda no existe'], 400);
                 }
@@ -174,7 +178,11 @@ class CircuitoController extends Controller
                     return $vuelta != null;
                 });
         }
-        $fastter_lap = Vuelta::where('circuito_id', $circuito_id)->with(['user' => function($query){ $query->with('piloto');}])->where('es_libre', 0)->orderBy('tiempo', 'asc')->first();
+        $fastter_lap = Vuelta::where('circuito_id', $circuito_id)->with(['user' => function($query){ $query->with('piloto');}])
+        ->where('es_libre', 0)
+        ->where('dnf', 0)
+        ->where('offtrack', 0)
+        ->orderBy('tiempo', 'asc')->first();
 
         $view = view('circuitos.listado_sesion', compact('resultados', 'fastter_lap'))->render();
 
@@ -207,11 +215,11 @@ class CircuitoController extends Controller
         }
     }
 
-    public function save_sesion(Request $request, $circuito_id)
+    public function save_sesion(Request $request, $circuito_id, $competicion_id)
     {
-        $circuito = Circuito::with('competicion')->find($circuito_id);
 
-        $puntos = json_decode($circuito->competicion->puntos);
+        $competicion = Competicion::find($competicion_id);
+        $puntos = json_decode($competicion->puntos);
         $mejoresVueltas = Vuelta::select('users.id AS id', DB::raw('MIN(vueltas.tiempo) AS mejor_tiempo'))
         ->join('users', 'users.id', '=', 'vueltas.user_id')
         ->where('vueltas.circuito_id', $circuito_id)
@@ -219,14 +227,13 @@ class CircuitoController extends Controller
         ->where('vueltas.es_libre', 0)
         ->where('vueltas.offtrack', 0)
         ->groupBy('users.id', 'vueltas.circuito_id')
-        ->orderBy('users.id', 'asc')
         ->orderBy('mejor_tiempo', 'asc')
         ->get();
 
         foreach($mejoresVueltas as $key => $mejorVuelta){
             $resultado = new Resultado();
             $resultado->user_id = $mejorVuelta->id;
-            $resultado->competicion_id = $circuito->competicion->id;
+            $resultado->competicion_id = $competicion->id;
             $resultado->circuito_id = $circuito_id;
             $resultado->tiempo = $mejorVuelta->mejor_tiempo;
             $index = ($key+1);
@@ -235,7 +242,7 @@ class CircuitoController extends Controller
             $resultado->save();
         }
 
-        return response()->json(['success' => 'Sesión guardada correctamente', 'competicion_id' => $circuito->competicion->id], 200);
+        return response()->json(['success' => 'Sesión guardada correctamente', 'competicion_id' => $competicion->id], 200);
     }
 
     public function generarVueltas($participantes, $competicion, $circuito_id, $tanda, $es_libre)
