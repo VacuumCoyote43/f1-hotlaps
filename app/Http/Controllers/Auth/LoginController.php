@@ -59,7 +59,7 @@ class LoginController extends Controller
     }
 
     public function updatePassword(Request $request)
-{
+    {
         # Validation
         $request->validate([
             'new_password' => 'required|confirmed',
@@ -71,6 +71,11 @@ class LoginController extends Controller
         ]);
 
         return back()->with("status", "Password changed successfully!");
-}
+    }
 
+    public function logout()
+    {
+        Auth::logout();
+        return redirect()->route('login');
+    }
 }

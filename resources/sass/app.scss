@@ -1,5 +1,63 @@
 // Fonts
-@import url('https://fonts.bunny.net/css?family=Nunito');
+// @import url('https://fonts.bunny.net/css?family=Nunito');
+// @font-face {
+//     font-family: F1;
+//     src: url('/public/fonts/Formula1-Bold_web_0.ttf') format('truetype');
+// }
+
+@font-face {
+    font-family: F1;
+    src: url('/public/fonts/Formula1-Regular_web_0.ttf') format('truetype');
+
+}
+
+// @font-face {
+//     font-family: F1;
+//     src: url('/public/fonts/Formula1-Wide_web_0.ttf') format('truetype');
+//
+// }
+  /* Establecer estilos básicos para el video de fondo */
+#video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Colocar el video detrás de otros elementos */
+    object-fit: cover;
+}
+
+.image-background{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Colocar el video detrás de otros elementos */
+    object-fit: cover;
+}
+
+.navbar-element{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    //añadir sobra al navbar
+    box-shadow: 0 0 0.5rem 0.2rem #000000;
+}
+
+main{
+    margin-top: 7rem;
+}
+
+.modal{
+    z-index: 9999;
+}
+
+img{
+    width: 100%;
+}
 
 // Variables
 @import 'variables';
@@ -7,13 +65,23 @@
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
 
+html{
+    height: 100%;
+}
+
 body {
     background-color: black;
+    font-family: 'F1';
+    height: calc(100% - 7rem);
 }
 
 .app-content{
-    max-width: 80%;
+    max-width: 95%;
     margin: auto;
+}
+
+#app{
+    min-height: calc(100% - 8rem);
 }
 
 .nav-link{
@@ -58,5 +126,115 @@ body {
 .competicion-element{
     border-color: #ff4500;
     border-width: 2px;
+}
+
+.icono-app{
+    height: 5rem;
+    display: flex;
+    justify-content: center;
+    float: left;
+
+    img{
+        max-width: 15rem;
+    }
+}
+
+.modal-completo{
+    --bs-modal-width: 90%;
+}
+
+.icon-tabler{
+    width: inherit !important;
+    height: inherit !important;
+}
+
+a{
+    text-decoration: none;
+}
+
+.paginador{
+    .active{
+        .page-link{
+            color: #b1b1b1;
+            background-color: #ff4500;
+            border-color: #1a1a1a;
+        }
+    }
+
+    .page-link{
+        color: #b1b1b1;
+        background-color: #1a1a1a;
+        border-color: #1a1a1a;
+
+
+
+        &:hover{
+            color: #b1b1b1;
+            background-color: #1a1a1a;
+            border-color: #1a1a1a;
+        }
+    }
+}
+
+.table-view{
+    overflow-x: hidden;
+}
+
+.btn-acciones{
+    display: flex;
+    justify-content: space-around;
+}
+
+.btn-option{
+    display: flex;
+    justify-content: start;
+
+    a{
+        margin-right: 1rem;
+    }
+
+}
+
+@media (max-width: 900px) {
+    .icono-app{
+        display: none;
+    }
+
+    .btn-option{
+        display: flex;
+        justify-content: space-around;
+
+        a{
+            margin-right: 0rem;
+        }
+    }
+
+    .table-view{
+        overflow-x: scroll;
+    }
+
+    .nav-link{
+        font-size: 0rem;
+
+        .icon-tabler{
+            width: 2rem !important;
+            height: 2rem !important;
+        }
+    }
+
+    .btn-acciones{
+        flex-direction: column;
+    }
+
+    .btn-option a{
+        font-size: 0.6rem;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    .modal-lg{
+        max-width: inherit !important;
+    }
 }
 

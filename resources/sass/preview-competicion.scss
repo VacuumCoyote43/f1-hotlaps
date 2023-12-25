@@ -1,0 +1,51 @@
+.opt-competicion{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: auto 0;
+}
+
+.tags-list{
+
+    justify-content: flex-start;
+    margin: 1rem 0;
+
+    .tag{
+        margin-left: 1rem;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+        // background-color: var(--mercedes-color);
+        color: white;
+        border-color: inherit;
+        box-shadow: var(--mercedes-color);
+
+        &:hover{
+            // background-color: var(--mercedes-color);
+            background: 0 0;
+            color: white;
+            border-color: #ff4500;
+            box-shadow: 0 0 0 2rem #ff4500 inset;
+        }
+    }
+
+}
+
+@media (max-width: 900px) {
+    .driver-info {
+        flex-direction: row !important;
+        min-width: 16rem;
+        justify-content: space-evenly;
+        
+        .team{
+            font-size: 0.6rem !important;
+        }
+
+        .driver-surname{
+            font-size: 0.9rem !important;
+        }
+    }
+
+    .table-container tr.table-content td img {
+        height: 5rem !important;
+    }
+}

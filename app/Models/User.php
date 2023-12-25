@@ -57,8 +57,32 @@ class User extends Authenticatable
     /**
      * Get the competiciones for the user.
      */
-    public function competiciones()
+    public function participaciones()
     {
         return $this->belongsToMany(Competicion::class, 'competiciones_has_users', 'user_id', 'competicion_id');
+    }
+
+    /**
+     * Get the inscripciones for the user.
+     */
+
+    public function competiciones()
+    {
+        return $this->hasMany(Competicion::class);
+    }
+
+    /**
+     * Get the resultados for the user.
+     */
+    public function resultados()
+    {
+        return $this->hasMany(Resultado::class);
+    }
+
+    //get resultados of view resultados_competicion
+    public function resultados_competicion()
+    {
+        return $this->hasMany(Resultado::class)->join('circuitos', 'circuitos.id', '=', 'resultados.circuito_id')
+            ->select('circuitos.nombre', 'circuitos.mapa', 'circuitos.pais', 'resultados.*');
     }
 }

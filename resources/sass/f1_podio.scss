@@ -1,0 +1,633 @@
+@import url(https://fonts.googleapis.com/css?family=Titillium+Web:400,400i,600,600i);@-ms-viewport {
+    width: device-width
+}
+
+.f1-podium--top-positions {
+    margin: 115px 0 10px
+}
+
+.f1-podium--top-positions .f1-podium--driver.f1--xs.driver-lastname-primary .f1-podium--surname {
+    display: inline-block
+}
+
+.f1-podium--top-positions .f1-podium--driver.f1--xs.driver-lastname-primary .f1-podium--name {
+    display: block
+}
+
+
+
+@media (min-width: 768px) {
+    .f1-podium--top-positions {
+        margin-left:10px;
+        margin-top: 90px;
+        margin-right: 10px;
+        padding: 0 10px
+    }
+}
+
+@media (min-width: 1024px) {
+    .f1-podium--top-positions {
+        margin-top:110px
+    }
+}
+
+@media (min-width: 1360px) {
+    .f1-podium--top-positions {
+        margin-top:160px
+    }
+}
+
+.f1-podium--top-positions.constructors {
+    margin-bottom: 0;
+    margin-top: 20px
+}
+
+@media (min-width: 768px) {
+    .f1-podium--top-positions.constructors {
+        margin-top:30px;
+        padding-bottom: 40px
+    }
+}
+
+.f1-podium--top-positions .f1-podium--driver.f1--xs.driver-lastname-primary .f1-podium--surname {
+    display: inline-block
+}
+
+.f1-podium--top-positions .f1-podium--driver.f1--xs.driver-lastname-primary .f1-podium--name {
+    display: block
+}
+
+.f1-podium--position {
+    margin-bottom: -20px;
+    margin-right: 10px;
+    margin-top: 30px;
+    vertical-align: top;
+    width: calc(31.7% - 10px)
+}
+
+@media (min-width: 768px) {
+    .f1-podium--position {
+        margin-bottom:0
+    }
+}
+
+.f1-podium--position:last-child {
+    margin-right: 0
+}
+
+.f1-podium--position.pos--1 {
+    margin-top: 0;
+    width: 35.4%
+}
+
+@media (max-width: 767px) {
+    .f1-podium--position.pos--1 {
+        height:auto;
+        width: 100%
+    }
+
+    .f1-podium--position.pos--1.d-none.d-md-inline-block {
+        display: block!important
+    }
+}
+
+.f1-podium--position.pos--1 .driver-rank {
+    height: 150px
+}
+
+@media (min-width: 768px) {
+    .f1-podium--position.pos--1 .driver-rank {
+        height:130px
+    }
+}
+
+@media (min-width: 1024px) {
+    .f1-podium--position.pos--1 .driver-rank {
+        height:170px
+    }
+}
+
+@media (min-width: 1360px) {
+    .f1-podium--position.pos--1 .driver-rank {
+        height:150px
+    }
+}
+
+@media (max-width: 767px) {
+    .f1-podium--position.pos--1 .driver-rank [class*=icon-slash] {
+        font-size:120px
+    }
+}
+
+.f1-podium--position.pos--1 .driver-rank .driver-image img {
+    max-width: 290px
+}
+
+@media (min-width: 768px) {
+    .f1-podium--position.pos--1 .driver-rank .driver-image img {
+        max-width:100%
+    }
+}
+
+.f1-podium--position .driver-rank {
+    border-radius: 15px 15px 0 0;
+    height: 100px;
+    position: relative
+}
+
+@media (min-width: 1024px) {
+    .f1-podium--position .driver-rank {
+        height:140px
+    }
+}
+
+@media (min-width: 1360px) {
+    .f1-podium--position .driver-rank {
+        height:120px
+    }
+}
+
+.f1-podium--position .driver-rank .team-border {
+    bottom: 0;
+    height: 10px;
+    left: 0;
+    position: absolute;
+    right: 0
+}
+
+.f1-podium--position .driver-rank [class*=icon-slash] {
+    font-size: 90px;
+    left: 15px;
+    position: absolute;
+    top: 10px
+}
+
+@media (min-width: 768px) {
+    .f1-podium--position .driver-rank [class*=icon-slash] {
+        top:-15px
+    }
+}
+
+@media (min-width: 1024px) {
+    .f1-podium--position .driver-rank [class*=icon-slash] {
+        font-size:100px
+    }
+}
+
+.f1-podium--position .driver-rank .driver-image img {
+    bottom: 0;
+    position: absolute;
+    right: 0
+}
+
+.f1-podium--position .driver-name {
+    border-radius: 0 0 15px 15px;
+    padding: 25px
+}
+
+.f1-podium--position .driver-name.driver-lastname-primary .f1-podium--driver {
+    display: flex;
+    flex-direction: column-reverse
+}
+
+.f1-podium--position .driver-name .f1-podium--surname {
+    font-family: F1Bold;
+    font-size: 18px;
+    line-height: 24px;
+    display: block
+}
+
+@media (min-width: 1024px) {
+    .f1-podium--position .driver-name .f1-podium--surname {
+        font-family:F1Bold;
+        font-size: 20px;
+        line-height: 24px
+    }
+}
+
+@media (min-width: 1024px) and (min-width:768px) {
+    .f1-podium--position .driver-name .f1-podium--surname {
+        font-size:25px;
+        line-height: 30px
+    }
+}
+
+.f1-podium--position .driver-name .f1-podium--flag {
+    display: inline-block;
+    width: 22px
+}
+
+.f1-podium--position .driver-name .f1-podium--flag img {
+    border-radius: 2px
+}
+
+.constructors .f1-podium--position {
+    position: relative
+}
+
+.constructors .f1-podium--position.pos--1 .constructor-rank {
+    margin-top: 0;
+    padding-bottom: 10px;
+    padding-top: 15px
+}
+
+.constructors .f1-podium--position .constructor-rank {
+    border-radius: 15px 15px 0 0;
+    padding-top: 15px
+}
+
+@media (min-width: 768px) {
+    .constructors .f1-podium--position .constructor-rank {
+        margin:0 20px
+    }
+}
+
+.constructors .f1-podium--position .constructor-rank .constructor-logo {
+    display: block
+}
+
+.constructors .f1-podium--position .constructor-rank .constructor-logo img {
+    display: inline-block;
+    max-width: 200px;
+    width: 85%
+}
+
+@media (min-width: 768px) {
+    .constructors .f1-podium--position .constructor-rank .constructor-logo img {
+        max-width:100%
+    }
+}
+
+.constructors .f1-podium--position [class*=icon-slash] {
+    font-size: 120px;
+    line-height: 0;
+    position: static
+}
+
+.constructors .f1-podium--position .constructors-car {
+    background-color: #fff;
+    margin-top: -50px;
+    padding-bottom: 10px
+}
+
+@media (min-width: 768px) {
+    .constructors .f1-podium--position .constructors-car {
+        background-color:transparent;
+        margin-top: 0;
+        padding-bottom: 0
+    }
+}
+
+.constructors .f1-podium--position .constructors-car img {
+    margin: 0 auto;
+    max-width: 290px
+}
+
+@media (min-width: 768px) {
+    .constructors .f1-podium--position .constructors-car img {
+        bottom:-30px;
+        max-width: 100%;
+        position: absolute
+    }
+}
+
+.icon,.link-list--items.keyfacts-list li a::after,.nav-mobile-header .nav-burger button.close,.nav-mobile-header .nav-burger button.open,.page-assembly-banner-video .close-btn {
+    font-family: icomoon!important;
+    speak: none;
+    font-style: normal;
+    font-weight: 400;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale
+}
+
+.icon-360:before {
+    content: "\e92a"
+}
+
+.icon-Season-Calendar:before {
+    content: "\e929"
+}
+
+.icon-Bullet:before {
+    content: "\e928"
+}
+
+.f1-tv-subscribe .f1-live--details-features li .tickList:before,.icon-Tick:before,.stf1-feature-listing .stf1-plan--details .features-bottom--live-timing .tickList:before,.stf1-feature-listing .stf1-plan--details-features li .tickList:before {
+    content: "\e925"
+}
+
+.icon-Arrow-down:before {
+    content: "\e926"
+}
+
+.icon-Map-pin:before {
+    content: "\e927"
+}
+
+.icon-Globe:before {
+    content: "\e924"
+}
+
+.icon-Flag:before {
+    content: "\e923"
+}
+
+.icon-warning:before {
+    content: "\e922"
+}
+
+.icon-Rain:before {
+    content: "\e91f"
+}
+
+.icon-sign-out:before {
+    content: "\e920"
+}
+
+.icon-finish-flag:before {
+    content: "\e921"
+}
+
+.icon-active-tick:before {
+    content: "\e90c"
+}
+
+.icon-plus-circle:before {
+    content: "\e91c"
+}
+
+.icon-minus-circle:before {
+    content: "\e91d"
+}
+
+.icon-speech-bubble:before {
+    content: "\e918"
+}
+
+.icon-slash-2:before {
+    content: "\e919"
+}
+
+.icon-slash-3:before {
+    content: "\e91a"
+}
+
+.icon-slash-1:before {
+    content: "\e91b"
+}
+
+.icon-stopwatch:before {
+    content: "\e916"
+}
+
+.icon-external-link:before {
+    content: "\e917"
+}
+
+.icon-breaking-news:before {
+    content: "\e915"
+}
+
+.icon-twitter:before {
+    content: "\e910"
+}
+
+.icon-google-plus:before {
+    content: "\e911"
+}
+
+.icon-facebook:before {
+    content: "\e912"
+}
+
+.icon-close:before {
+    content: "\e913"
+}
+
+.icon-Chevron-Left:before {
+    content: "\e91e"
+}
+
+.icon-chevron-right:before {
+    content: "\e914"
+}
+
+.icon-full-screen:before {
+    content: "\e90d"
+}
+
+.icon-arrow-left:before {
+    content: "\e90e"
+}
+
+.icon-arrow-right:before {
+    content: "\e90f"
+}
+
+.icon-star:before {
+    content: "\e908"
+}
+
+.icon-burger:before {
+    content: "\e909"
+}
+
+.icon-star-outline:before {
+    content: "\e90a"
+}
+
+.icon-snapchat:before {
+    content: "\e90b"
+}
+
+.icon-user:before {
+    content: "\e900"
+}
+
+.icon-share:before {
+    content: "\e901"
+}
+
+.icon-audio:before {
+    content: "\e902"
+}
+
+.icon-chevron-down:before {
+    content: "\e903"
+}
+
+.icon-camera:before {
+    content: "\e904"
+}
+
+.icon-link-arrow:before {
+    content: "\e905"
+}
+
+.icon-more:before {
+    content: "\e906"
+}
+
+.icon-play:before {
+    content: "\e907"
+}
+
+.icon-instagram:before {
+    content: "\ea92"
+}
+
+.icon-youtube:before {
+    content: "\ea9d"
+}
+
+.icon-tiktok:before {
+    content: "\e930"
+}
+
+.icon-next-chevron {
+    display: inline-block;
+    min-width: 22px
+}
+
+.icon-next-chevron .path1:before {
+    content: "\e92d"
+}
+
+.icon-next-chevron .path2:before {
+    content: "\e92e";
+    margin-left: -1.2861328125em;
+    opacity: .7
+}
+
+.icon-next-chevron .path3:before {
+    content: "\e92f";
+    margin-left: -1.2861328125em;
+    opacity: .4
+}
+
+.icon-prev-chevron {
+    display: inline-block;
+    min-width: 22px;
+    transform: rotate(-180deg)
+}
+
+.icon-prev-chevron .path1:before {
+    content: "\e92d"
+}
+
+.icon-prev-chevron .path2:before {
+    content: "\e92e";
+    margin-left: -1.2861328125em;
+    opacity: .7
+}
+
+.icon-prev-chevron .path3:before {
+    content: "\e92f";
+    margin-left: -1.2861328125em;
+    opacity: .4
+}
+
+.icon-down-chevron {
+    display: inline-block;
+    min-width: 22px;
+    transform: rotate(-270deg)
+}
+
+.icon-down-chevron .path1:before {
+    content: "\e92d"
+}
+
+.icon-down-chevron .path2:before {
+    content: "\e92e";
+    margin-left: -1.2861328125em;
+    opacity: .7
+}
+
+.icon-down-chevron .path3:before {
+    content: "\e92f";
+    margin-left: -1.2861328125em;
+    opacity: .4
+}
+
+.icon-up-chevron {
+    display: inline-block;
+    min-width: 22px;
+    transform: rotate(90deg)
+}
+
+.icon-up-chevron .path1:before {
+    content: "\e92d"
+}
+
+.icon-up-chevron .path2:before {
+    content: "\e92e";
+    margin-left: -1.2861328125em;
+    opacity: .7
+}
+
+.icon-up-chevron .path3:before {
+    content: "\e92f";
+    margin-left: -1.2861328125em;
+    opacity: .4
+}
+
+.f1-podium--position .driver-rank .team-border {
+    bottom: 0;
+    height: 10px;
+    left: 0;
+    position: absolute;
+    right: 0
+}
+
+.f1-podium--position .driver-name {
+    border-radius: 0 0 15px 15px;
+    padding: 25px
+}
+
+.f1-podium--position .driver-name.driver-lastname-primary .f1-podium--driver {
+    display: flex;
+    flex-direction: column-reverse
+}
+
+.f1-podium--position .driver-name .f1-podium--surname {
+    font-family: F1Bold;
+    font-size: 18px;
+    line-height: 24px;
+    display: block
+}
+
+@media (min-width: 1024px) {
+    .f1-podium--position .driver-name .f1-podium--surname {
+        font-family:F1Bold;
+        font-size: 20px;
+        line-height: 24px
+    }
+}
+
+@media (min-width: 1024px) and (min-width:768px) {
+    .f1-podium--position .driver-name .f1-podium--surname {
+        font-size:25px;
+        line-height: 30px
+    }
+}
+
+.f1-podium--position .driver-name .f1-podium--flag {
+    display: inline-block;
+    width: 22px
+}
+
+.f1-podium--position .driver-name .f1-podium--flag img {
+    border-radius: 2px
+}
+
+.f1-podium--driver.post-race-driver-name.driver-lastname-primary {
+    display: flex;
+    flex-direction: row-reverse
+}
+
+.f1-podium--driver.post-race-driver-name.driver-lastname-primary .f1-podium--name {
+    margin-left: 5px
+}

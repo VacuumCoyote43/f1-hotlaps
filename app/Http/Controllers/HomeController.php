@@ -24,10 +24,10 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $mis_competiciones = Competicion::where('user_id', auth()->user()->id)->get();
-        $competiciones_participacion = Competicion::whereHas('participantes', function ($query) {
+        $mis_competiciones = Competicion::where('user_id', auth()->user()->id)->with('tags')->orderBy('id','desc')->limit(5)->get();
+        $competiciones_participacion = Competicion::whereHas('users', function ($query) {
             $query->where('user_id', auth()->user()->id);
-        })->get();
+        })->with('tags')->orderBy('id','desc')->limit(5)->get();
 
         return view('home', compact('mis_competiciones', 'competiciones_participacion'));
     }

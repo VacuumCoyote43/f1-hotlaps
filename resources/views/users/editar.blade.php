@@ -5,6 +5,7 @@
         <div class="card-body">
             <form class="form-user" novalidate="novalidate">
                 @csrf
+                <input type="hidden" name="id" value="{{@$user->id}}">
                 <div class="col-12">
                     <h4 class="mb-1">
                         <span class="align-middle">Información del piloto</span>
@@ -29,11 +30,17 @@
                             <label for="foto">Foto de piloto</label>
                             <select id="foto" class="form-select form-select-sm" aria-label=".form-select-sm example">
                                 <option disabled selected>Selecciona una foto</option>
-                                @forelse ($pilotos as $piloto)
-                                    <option data-id="{{$piloto->id}}"  value="{{$piloto->src}}" @if($piloto->id == $user->piloto->id) selected @endif>{{$piloto->nombre}}</option>
-                                @empty
-
-                                @endforelse
+                                @if(isset($crear))
+                                    @forelse ($pilotos as $piloto)
+                                        <option data-id="{{$piloto->id}}"  value="{{$piloto->src}}" >{{$piloto->nombre}}</option>
+                                    @empty
+                                    @endforelse
+                                @else
+                                    @forelse ($pilotos as $piloto)
+                                        <option data-id="{{$piloto->id}}"  value="{{$piloto->src}}" @if($piloto->id == $user->piloto->id) selected @endif>{{$piloto->nombre}}</option>
+                                    @empty
+                                    @endforelse
+                                @endif
                             </select>
                         </div>
 
@@ -50,12 +57,31 @@
                                 <input id="email" name="email" type="text"class=" form-control form-control-sm" placeholder="email"value="{{@$user->email}}">
                             </div>
                         </div>
+                        @isset($crear)
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="password">Contraseña</label>
+                                    <input id="password" name="password" type="password" class=" form-control form-control-sm" placeholder="contraseña">
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="password_repeat">Repetir contraseña</label>
+                                    <input id="password_repeat" name="password_repeat" type="password" class=" form-control form-control-sm" placeholder="contraseña">
+                                </div>
+                            </div>
+                        @endisset
+
+
 
                         <div class="col-12 mt-3 d-flex justify-content-around">
                             {{-- btn cambiar contraseña --}}
-                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalchangepassword" id="changepasswordModal">
-                                Cambiar contraseña
-                            </button>
+                            @if(!isset($crear))
+                                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalchangepassword" id="changepasswordModal">
+                                    Cambiar contraseña
+                                </button>
+                            @endif
 
                             {{-- btn guardar --}}
                             <button type="button" class="btn btn-primary btn-sm" id="save">

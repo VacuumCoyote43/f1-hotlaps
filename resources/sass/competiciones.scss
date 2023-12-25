@@ -8,8 +8,115 @@
 .multicolumn-list {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(5, 1fr);
+    grid-template-rows: repeat(5, minmax(0, 1fr));
     grid-column-gap: 0px;
     grid-row-gap: 0px;
+}
+
+.circuito-element{
+    font-size: medium;
+}
+
+.select-circuitos, .select-pilotos{
+    max-width: 16rem;
+}
+
+.display-info{
+    display: flex;
+    justify-content: space-between;
+}
+
+.titulo{
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.fastter{
+    //yellow bg
+    background-color: #008000 !important;
+    color: #ffffff !important;
+}
+
+.ab_fastter{
+    //purple
+    background-color: #800080 !important;
+    color: #ffffff !important;
+}
+
+.personal_best{
+    background-color: #008000 !important;
+    color: #ffffff !important;
+}
+
+.lap{
+    //green
+    border-radius: 50px;
+    font-size: 1.1rem;
+    padding: 0 10px;
+    //bg yellow
+    background-color: #fdf900;
+    color: #000000;
+}
+
+.dnf{
+    //red
+    background-color: #750000 !important;
+    color: #ffffff !important;
+}
+
+.of{
+    //red
+    background-color: #727272 !important;
+    color: #750000 !important;
+}
+
+.dsq{
+    //red
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+.btn-competicion{
+    display: flex;
+    justify-content: space-around;
+}
+
+.tags-list{
+
+    //cuando no tenga -table en la clase usar display: flex
+    justify-content: flex-start;
+    margin: 1rem 0;
+    height: 100%;
+
+    .tag{
+        
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+        // background-color: var(--mercedes-color);
+        color: white;
+        border-color: inherit;
+        box-shadow: inherit;
+
+        &:hover{
+            // background-color: var(--mercedes-color);
+            background: 0 0;
+            color: white;
+            border-color: #ff4500;
+            box-shadow: 0 0 0 2rem #ff4500 inset;
+        }
+    }
+
+}
+
+//media 900px
+@media (max-width: 900px) {
+    .display-info{
+        flex-direction: column;
+    }
+
+    .btn-competicion{
+        flex-direction: column;
+    }
 }
 
