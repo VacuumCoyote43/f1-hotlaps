@@ -10,7 +10,7 @@
                     $personal_fastter[$resultado['user']->id]['target'] = null;
                 }
             @endphp
-            <tr class="table-content my-2 {{$resultado['user']->piloto->team}}">
+            <tr class="table-content my-2">
                 <td>
                     <span class="driver-surname">{{$resultado['user']->name}}</span>
                 </td>
@@ -46,5 +46,12 @@
                 $('#'+value.target).addClass('personal_best');
             }
         }
+
+
+        $('.lap').on('click', function() {
+            var id = $(this).attr('id');
+
+            //edit
+        });
     });
 </script>

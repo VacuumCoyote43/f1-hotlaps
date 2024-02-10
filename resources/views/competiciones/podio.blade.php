@@ -18,8 +18,8 @@
         </a>
         <a class="f1-podium--position pos--1 d-none d-md-inline-block">
             <div class="driver-rank f1-bg--white">
-                <i class="icon icon-slash-1 {{@$resultados[1]->team}}-color"></i>
-                <div class="team-border {{@$resultados[1]->team}}-bg"></div>
+                <i class="icon icon-slash-1 {{@$resultados[0]->team}}-color"></i>
+                <div class="team-border {{@$resultados[0]->team}}-bg"></div>
                 <picture class="driver-image">
                     <img data-src="/img/f1_src/max.avif" alt="M. VERSTAPPEN" class="lazy loaded" src="{{@$resultados[0]->src}}" data-was-processed="true">
                 </picture>

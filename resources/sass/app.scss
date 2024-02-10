@@ -37,15 +37,35 @@
     object-fit: cover;
 }
 
-.navbar-element{
+.navbar-element {
+    margin: auto;
     position: fixed;
     top: 0;
-    left: 0;
+    left: 50%;
+    transform: translateX(-50%);
     width: 100%;
     z-index: 999;
-    //añadir sobra al navbar
+    // añadir sobra al navbar
     box-shadow: 0 0 0.5rem 0.2rem #000000;
+    transition: all 0.3s linear;
+
+    .cont{
+        display:block;
+        z-index: -1;
+        // width: 100rem;
+    }
 }
+
+.nav-small{
+    width: 38rem !important;
+    top: 1rem;
+
+
+    border-radius: 0.5rem;
+    height: 6rem;
+}
+
+
 
 main{
     margin-top: 7rem;
@@ -92,6 +112,11 @@ body {
     }
 }
 
+.img-icono{
+    margin-top: 0.5rem;
+    width: 4rem;
+}
+
 .loading-overlay {
     position: fixed;
     top: 0;
@@ -129,14 +154,15 @@ body {
 }
 
 .icono-app{
-    height: 5rem;
+    width: 4rem;
     display: flex;
     justify-content: center;
     float: left;
-
+    background-color: --bs-dark-rgb;
     img{
-        max-width: 15rem;
+        max-width: 5rem;
     }
+    z-index: 1;
 }
 
 .modal-completo{
@@ -196,9 +222,6 @@ a{
 }
 
 @media (max-width: 900px) {
-    .icono-app{
-        display: none;
-    }
 
     .btn-option{
         display: flex;
@@ -217,8 +240,8 @@ a{
         font-size: 0rem;
 
         .icon-tabler{
-            width: 2rem !important;
-            height: 2rem !important;
+            width: 3rem !important;
+            height: 3rem !important;
         }
     }
 

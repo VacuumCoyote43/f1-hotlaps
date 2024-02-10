@@ -1,9 +1,8 @@
 <div class="px-3 py-2 bg-dark text-white navbar-element">
-    <div class="icono-app">
-        {{-- icon --}}
-        <img src="{{asset('img/logo.png')}}" alt="">
+    <div class="icono-app bg-dark">
+        <img src="/img/icono.png" alt="" class="img-icono">
     </div>
-    <div class="container">
+    <div class="cont">
         <div class="d-flex flex-wrap align-items-center justify-content-center">
             <ul class="nav col-12 col-lg-auto my-2 justify-content-center my-md-0 text-small">
                 <li>

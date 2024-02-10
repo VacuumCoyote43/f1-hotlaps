@@ -247,7 +247,7 @@ html {
     align-items: center;
     &-text{
         display: flex;
-        align-items: center;
+        align-items: start;
         text-shadow: 0px 0px 5px #000000;
 
         span{
@@ -332,6 +332,10 @@ html {
                 font-size: 0.8rem !important;
             }
         }
+    }
+
+    .table-container {
+        width: 100%;
     }
 
     .table-container tr.table-content {

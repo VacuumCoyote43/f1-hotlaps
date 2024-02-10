@@ -8,6 +8,7 @@
     <img src="{{asset('img/logo.png')}}" alt="">
 </div>
 <div id="root">
+    {{-- si da error el login --}}
 
     <div class="bg-cover flex-center">
         <!-- login container -->
@@ -44,10 +45,15 @@
 @endsection
 
 @section('vite-script')
-
-<script>
-    $('#video-background').attr('volume', '0.23');
-</script>
+@if ($errors->any())
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: '{{$errors->first()}}',
+        })
+    </script>
+@endif
 
 
 @endsection
