@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             VehiculoSeeder::class,
             JuegoSeeder::class,
+            PilotosSeeder::class,
         ]);
     }
 

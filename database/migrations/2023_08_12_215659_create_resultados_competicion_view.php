@@ -18,14 +18,14 @@ return new class extends Migration
             FROM resultados
             JOIN users ON users.id = user_id
             JOIN pilotos ON pilotos.id = users.piloto_id
-            GROUP BY user_id, competicion_id, users.name;
+            GROUP BY user_id, competicion_id, users.name, pilotos.team
 
             UNION ALL
 
-            SELECT `users`.`id` AS `user_id`,0 AS `puntos`,`chu`.`competicion_id` AS `competicion_id`,`pilotos`.`team` AS `team`
+            SELECT `users`.`id` AS `user_id`,0 AS `puntos`,`competiciones_has_users`.`competicion_id` AS `competicion_id`,`pilotos`.`team` AS `team`
             FROM users
             LEFT JOIN resultados r ON users.id = r.user_id
-            JOIN competiciones_has_users AS chu ON users.id = chu.user_id
+            JOIN competiciones_has_users ON users.id = competiciones_has_users.user_id
             JOIN pilotos  ON pilotos.id = users.piloto_id
             WHERE r.user_id IS NULL; '
         );
