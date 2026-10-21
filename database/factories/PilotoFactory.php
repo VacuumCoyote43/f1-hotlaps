@@ -5,7 +5,7 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Model>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Piloto>
  */
 class PilotoFactory extends Factory
 {
@@ -17,7 +17,9 @@ class PilotoFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'nombre' => $this->faker->name(),
+            'src' => '/img/f1_src/max.avif',
+            'dorsal' => $this->faker->numberBetween(1, 99),
         ];
     }
 }

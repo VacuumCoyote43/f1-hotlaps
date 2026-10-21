@@ -1,3 +1,296 @@
-body{
-    background-color: black !important;
+@import 'tailwindcss';
+
+@source '../views';
+
+@theme {
+    --font-sans: 'Titillium Web', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+    --color-carbon-950: #060609;
+    --color-carbon-900: #0b0b10;
+    --color-carbon-850: #101017;
+    --color-carbon-800: #15151e;
+    --color-carbon-700: #1d1d29;
+    --color-carbon-600: #2a2a3a;
+    --color-carbon-500: #3b3b50;
+
+    --color-ink: #f3f3f6;
+    --color-ink-soft: #b9b9c6;
+    --color-ink-muted: #7d7d8f;
+
+    --color-brand: #e10600;
+    --color-brand-400: #ff3b30;
+    --color-brand-600: #b30500;
+
+    /* Colores de cronometraje de la F1 */
+    --color-lap-purple: #b14bff;
+    --color-lap-green: #22d36b;
+    --color-lap-yellow: #f5c518;
+
+    --color-gold: #f5c84c;
+    --color-silver: #c9ced8;
+    --color-bronze: #d58b4a;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --animate-fade-up: fade-up 0.7s var(--ease-out-expo) both;
+    --animate-shimmer: shimmer 2.4s linear infinite;
+    --animate-pulse-ring: pulse-ring 1.8s var(--ease-out-expo) infinite;
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+            filter: blur(4px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+    }
+
+    @keyframes shimmer {
+        from {
+            background-position: -200% 0;
+        }
+        to {
+            background-position: 200% 0;
+        }
+    }
+
+    @keyframes pulse-ring {
+        0% {
+            box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 55%, transparent);
+        }
+        100% {
+            box-shadow: 0 0 0 10px transparent;
+        }
+    }
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-carbon-950 font-sans text-ink antialiased;
+        background-image:
+            radial-gradient(1200px 600px at 85% -10%, rgb(225 6 0 / 0.12), transparent 60%),
+            radial-gradient(900px 500px at -10% 110%, rgb(177 75 255 / 0.07), transparent 60%);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background: rgb(225 6 0 / 0.45);
+        color: white;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-400);
+        outline-offset: 2px;
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-carbon-600) transparent;
+    }
+
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type='number'] {
+        -moz-appearance: textfield;
+    }
+}
+
+@layer components {
+    /* Superficie base de tarjetas con borde degradado y foco de luz que sigue al ratón (v-spotlight) */
+    .panel {
+        @apply relative rounded-2xl border border-white/[0.07] bg-carbon-850/80 backdrop-blur-xl;
+        box-shadow:
+            0 1px 0 0 rgb(255 255 255 / 0.04) inset,
+            0 20px 40px -24px rgb(0 0 0 / 0.8);
+    }
+
+    .spotlight {
+        isolation: isolate;
+    }
+
+    .spotlight::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.06), transparent 45%);
+    }
+
+    .spotlight::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        pointer-events: none;
+        padding: 1px;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgb(255 59 48 / 0.55), transparent 50%);
+        mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+        mask-composite: exclude;
+    }
+
+    .spotlight:hover::before,
+    .spotlight:hover::after {
+        opacity: 1;
+    }
+
+    .lift {
+        transition:
+            transform 0.5s var(--ease-out-expo),
+            box-shadow 0.5s var(--ease-out-expo);
+    }
+
+    .lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 30px 60px -30px rgb(225 6 0 / 0.35);
+    }
+
+    .eyebrow {
+        @apply text-[0.7rem] font-bold tracking-[0.2em] text-ink-muted uppercase;
+    }
+
+    .field {
+        @apply w-full rounded-xl border border-white/10 bg-carbon-900/70 px-3.5 py-2.5 text-ink placeholder:text-ink-muted/70 transition duration-200 outline-none;
+    }
+
+    .field:hover {
+        @apply border-white/20;
+    }
+
+    .field:focus {
+        @apply border-brand-400/70 bg-carbon-900;
+        box-shadow: 0 0 0 4px rgb(225 6 0 / 0.15);
+    }
+
+    .field[aria-invalid='true'] {
+        @apply border-brand-400/80;
+    }
+
+    .time {
+        @apply font-mono tabular-nums tracking-tight;
+        font-feature-settings: 'zero' 1;
+    }
+
+    .skew-tag {
+        @apply inline-flex -skew-x-12 items-center rounded-[3px] px-2 py-0.5 text-[0.7rem] font-bold tracking-wider uppercase;
+    }
+
+    .skew-tag > * {
+        @apply skew-x-12;
+    }
+
+    /* Franja diagonal tipo kerb para fondos decorativos */
+    .kerb {
+        background: repeating-linear-gradient(-45deg, var(--color-brand) 0 10px, #fff 10px 20px);
+    }
+
+    .shimmer {
+        background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.08), transparent);
+        background-size: 200% 100%;
+        @apply animate-shimmer;
+    }
+
+    .stagger > * {
+        animation: var(--animate-fade-up);
+        animation-delay: calc(var(--i, 0) * 60ms);
+    }
+}
+
+/* Transición de página (ver AppLayout) */
+.page-enter-active {
+    transition:
+        opacity 0.45s var(--ease-out-expo),
+        transform 0.55s var(--ease-out-expo),
+        filter 0.45s var(--ease-out-expo);
+}
+
+.page-leave-active {
+    transition:
+        opacity 0.18s ease,
+        transform 0.18s ease;
+}
+
+.page-enter-from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.995);
+    filter: blur(6px);
+}
+
+.page-leave-to {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+/* Listas animadas (TransitionGroup name="list") con FLIP al reordenar */
+.list-move,
+.list-enter-active,
+.list-leave-active {
+    transition: all 0.6s var(--ease-out-expo);
+}
+
+.list-enter-from,
+.list-leave-to {
+    opacity: 0;
+    transform: translateX(-16px);
+}
+
+.list-leave-active {
+    position: absolute;
+    width: 100%;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.25s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+/* Barra de progreso de Inertia */
+#nprogress .bar {
+    background: linear-gradient(90deg, var(--color-brand), var(--color-lap-purple)) !important;
+    height: 3px !important;
+    box-shadow: 0 0 12px var(--color-brand);
+}
+
+#nprogress .peg {
+    box-shadow:
+        0 0 12px var(--color-brand),
+        0 0 6px var(--color-brand) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

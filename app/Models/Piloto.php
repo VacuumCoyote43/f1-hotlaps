@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Piloto extends Model
 {
@@ -16,13 +17,14 @@ class Piloto extends Model
      */
     protected $fillable = [
         'nombre',
-        'src'
+        'src',
+        'dorsal',
     ];
 
     /**
-     * Get the user associated with the piloto.
+     * Get the users associated with the piloto.
      */
-    public function user()
+    public function users(): HasMany
     {
         return $this->hasMany(User::class);
     }

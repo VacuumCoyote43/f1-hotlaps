@@ -18,20 +18,20 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
-        //obtener un piloto aleatorio de la base de datos y que no se repita
-        $piloto = Piloto::inRandomOrder()->first();
-        
         return [
-            'name' => $piloto->nombre,
-            'piloto_id' => $piloto->id,
-            'es_admin' => false,
-            'dorsal' => $piloto->dorsal,
-            'email' => $this->faker->unique()->safeEmail,
+            'name' => Str::slug($this->faker->unique()->userName(), '_'),
+            'piloto_id' => fn () => Piloto::inRandomOrder()->value('id') ?? Piloto::factory(),
+            'dorsal' => $this->faker->numberBetween(1, 99),
+            'email' => $this->faker->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'password' => bcrypt('password'),
+            'password' => 'password',
             'remember_token' => Str::random(10),
-
         ];
+    }
+
+    public function admin(): static
+    {
+        return $this->afterMaking(fn ($user) => $user->es_admin = true);
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -16,58 +17,24 @@ class CompeticionFactory extends Factory
      */
     public function definition(): array
     {
-
-        //crea un array con nombres de campeonatos de carreras
-        $nombres = [
-            'Campeonato de España de Velocidad',
-            'Campeonato de España de Resistencia',
-            'Campeonato de España de Superbikes',
-            'Campeonato de España de Supermotard',
-            'Campeonato de España de Velocidad Clásicas',
-            'Campeonato de España de Velocidad Femenino',
-            'Campeonato de España de Velocidad Junior',
-            'Campeonato de España de Velocidad Open',
-            'Campeonato de España de Velocidad PreMoto3',
-            'Campeonato de España de Velocidad Superstock 600',
-            'Campeonato de España de Velocidad Superstock 1000',
-            'Campeonato de España de Velocidad Supersport 300',
-            'Campeonato de España de Velocidad Supersport 600'
-        ];
-
-        $puntos = [
-            1 => 25,
-            2 => 20,
-            3 => 16,
-            4 => 13,
-            5 => 11,
-            6 => 10,
-            7 => 9,
-            8 => 8,
-            9 => 7,
-            10 => 6,
-            11 => 5,
-            12 => 4,
-            13 => 3,
-            14 => 2,
-            15 => 1,
-            16 => 0,
-            17 => 0,
-            18 => 0,
-            19 => 0,
-            20 => 0,
-        ];
-
-        $puntos = json_encode($puntos);
-
         return [
-            'nombre' => $this->faker->unique()->randomElement($nombres),
-            'publica' => $this->faker->boolean(),
-            'user_id' => 1,
-            'tandas' => $this->faker->numberBetween(1, 10),
-            'intentos' => $this->faker->numberBetween(1, 10),
-            'intentos_libres' => $this->faker->numberBetween(1, 10),
-            'puntos' => $puntos,
-            'participantes' => $this->faker->numberBetween(1, 10),
+            'nombre' => $this->faker->randomElement([
+                'Liga Hotlaps', 'Copa Sprint', 'Trofeo Pole Position', 'Gran Premio de Invierno',
+                'Campeonato Clásico', 'Desafío Time Attack', 'Copa de Constructores',
+            ]).' '.$this->faker->unique()->numberBetween(2024, 2099),
+            'descripcion' => $this->faker->optional()->sentence(),
+            'publica' => true,
+            'user_id' => User::factory(),
+            'tandas' => 3,
+            'intentos' => 3,
+            'intentos_libres' => 5,
+            'puntos' => [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
+            'max_participantes' => 20,
         ];
+    }
+
+    public function privada(): static
+    {
+        return $this->state(fn () => ['publica' => false]);
     }
 }
